@@ -5,6 +5,7 @@
 避免第三方符号格式差异带来的连接问题。
 """
 import os
+from pathlib import Path
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,18 +18,49 @@ TWO_PIN = {
     "L": [("1", "~", 0, 5.08, "up"), ("2", "~", 0, -5.08, "down")],
     "F": [("1", "~", 0, 5.08, "up"), ("2", "~", 0, -5.08, "down")],
     "D": [("1", "K", 0, 5.08, "up"), ("2", "A", 0, -5.08, "down")],
-    "TVS": [("1", "~", 0, 5.08, "up"), ("2", "~", 0, -5.08, "down")],
-    "LED": [("1", "A", 0, 5.08, "up"), ("2", "K", 0, -5.08, "down")],
-    # 比较器单元与电源单元（LM2903 拆成三块，避免多单元符号）
-    "CMP": [("3", "PLUS", -10.16, 2.54, "right"), ("2", "MINUS", -10.16, -2.54, "right"), ("1", "OUT", 10.16, 0, "left")],
-    "VCC": [("8", "VPLUS", -2.54, 5.08, "down"), ("4", "VMINUS", -2.54, -5.08, "up")],
+    "TP": [("1", "TP", 0, 0, "down")],
+    "DC005": [("1", "SLEEVE", 10.16, 2.54, "right"), ("2", "SWITCH", 10.16, 0, "right"),
+              ("3", "CENTER", 10.16, -2.54, "right")],
+    "MOUNT": [],
+    "TLV3011B": [
+        ("1", "OUT", 10.16, 5.08, "right"), ("2", "GND", -10.16, -5.08, "left"),
+        ("3", "IN+", -10.16, 5.08, "left"), ("4", "IN-", -10.16, 0, "left"),
+        ("5", "REF", 10.16, -5.08, "right"), ("6", "VDD", 10.16, 0, "right"),
+    ],
+    "TPS22918": [
+        ("1", "VIN", -10.16, 5.08, "left"), ("2", "GND", -10.16, 0, "left"),
+        ("3", "ON", -10.16, -5.08, "left"), ("4", "CT", 10.16, -5.08, "right"),
+        ("5", "QOD", 10.16, 0, "right"), ("6", "VOUT", 10.16, 5.08, "right"),
+    ],
+    "TPS3700": [
+        ("1", "OUTA", 10.16, 5.08, "right"), ("2", "GND", -10.16, -5.08, "left"),
+        ("3", "INA+", -10.16, 5.08, "left"), ("4", "INB-", -10.16, 0, "left"),
+        ("5", "VDD", 10.16, 0, "right"), ("6", "OUTB", 10.16, -5.08, "right"),
+    ],
+    "BAT54S": [("1", "A1", -10.16, 2.54, "left"), ("2", "K2", 10.16, 2.54, "right"),
+               ("3", "K1/A2", 0, -5.08, "down")],
+    "LM2903": [
+        ("1", "OUT1", 10.16, 5.08, "right"), ("2", "IN1-", -10.16, 5.08, "left"),
+        ("3", "IN1+", -10.16, 2.54, "left"), ("4", "GND", 10.16, -5.08, "right"),
+        ("5", "IN2+", -10.16, -2.54, "left"), ("6", "IN2-", -10.16, -5.08, "left"),
+        ("7", "OUT2", 10.16, -2.54, "right"), ("8", "VCC", 10.16, 2.54, "right"),
+    ],
     "GND": [("1", "GND", 0, 0, "down")],
-    "REF": [("1", "K", -7.62, 2.54, "right"), ("2", "A", -7.62, -2.54, "right")],
+    "REF": [("1", "K", -7.62, 2.54, "left"), ("2", "A", -7.62, -2.54, "left")],
 }
+# RHF0024A, TI 数据手册表 6；每个 NC 仍保留真实焊盘号。
+efuse_pins = ["NC"] * 7 + ["IN", "IN", "UVLO", "NC", "OVP", "MODE", "SHDN", "RTN",
+                          "NC", "GND", "IMON", "ILIM", "DVDT", "NC", "~FLT", "OUT", "OUT", "EP"]
+TWO_PIN["TPS26601"] = [
+    (str(i + 1), name, -12.7 if i < 12 else 12.7, 15.24 - (i if i < 12 else i - 12) * 2.54,
+     "left" if i < 12 else "right") for i, name in enumerate(efuse_pins)
+]
+for diode in ("TVS", "LED", "ZENER"):
+    TWO_PIN[diode] = TWO_PIN["D"]
 
 
 def _blocks(path):
-    txt = open(path, encoding="utf-8").read()
+    txt = Path(path).read_text(encoding="utf-8")
     out = {}
     for m in re.finditer(r'\n  \(symbol "([^"]+)"\n', txt):
         name = m.group(1)
@@ -68,6 +100,8 @@ def blackbox(pins):
         # 没有左右引脚：在左右两侧平均分配
         half = (len(pins) + 1) // 2
         left, right = [(p[0], p[1]) for p in pins[:half]], [(p[0], p[1]) for p in pins[half:]]
+        groups["up"].clear()
+        groups["down"].clear()
     out = []
     half_w = 10.16
     for side, items in (("left", left), ("right", right)):
@@ -75,13 +109,13 @@ def blackbox(pins):
         for i, (num, name) in enumerate(items):
             y = (n - 1) * 1.27 - i * 2.54
             x = -half_w if side == "left" else half_w
-            out.append((num, name, x, y, "right" if side == "left" else "left"))
+            out.append((num, name, x, y, side))
     for side, items in (("down", groups["down"]), ("up", groups["up"])):
         n = len(items)
         for i, (num, name) in enumerate(items):
             x = (n - 1) * 1.27 - i * 2.54
             y = -half_w if side == "down" else half_w
-            out.append((num, name, x, y, "up" if side == "down" else "down"))
+            out.append((num, name, x, y, side))
     return out
 
 

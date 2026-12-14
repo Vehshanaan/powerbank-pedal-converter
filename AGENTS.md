@@ -7,27 +7,27 @@
 - `docs/01-需求/`：用户原始需求。
 - `docs/02-方案/`：架构与安全设计（早期稿，最终以 PCB 与 `generator/design.py` 为准）。
 - `docs/03-原理设计/`：电气指标、器件、保护行为。
-- `docs/04-元件与BOM/`：BOM 相关说明（实际 BOM 在 release）。
+- 当前 BOM 随每次构建写入 `build/run-*/review-*/`。
 - `docs/05-PCB与下单/`：嘉立创下单参数、组装与上电检查。
 - `docs/06-测试与验收/`：测试步骤与记录模板。
 - `docs/07-评审/`：独立评审的原始意见与处理结论。
 - `hardware/v1-usbc-9v/generator/`：**设计源与构建脚本**（唯一真相）。
-- `hardware/v1-usbc-9v/V1_USBC_9V/`：生成的 KiCad 工程（原理图、PCB、DRC 报告）。
-- `hardware/v1-usbc-9v/release/`：投板文件包（gerber/、坐标、BOM）。
-- `hardware/v1-usbc-9v/route/`：自动布线的 DSN/SES 与日志。
+- `hardware/v1-usbc-9v/V1_USBC_9V/`：旧工程和现用的项目配置、设计规则模板。
+- `hardware/v1-usbc-9v/release/`：已停用的历史包。
+- `hardware/v1-usbc-9v/build/run-*/`：当前 KiCad 工程、布线日志和审阅文件。
 
 ## 构建命令
 
 必须用 KiCad 自带 Python（有 pcbnew）：
 
-```bash
-cd hardware/v1-usbc-9v
-"C:/Users/yuanrunze.vdi/AppData/Local/Programs/KiCad/10.0/bin/python.exe" generator/build_all.py
+```powershell
+.\setup.ps1
+.\.venv\Scripts\python.exe hardware/v1-usbc-9v/generator/build_all.py
 ```
 
-它会依次：生成未布线 PCB → 导出 DSN → Freerouting 自动布线 → 回注 → 铺铜/丝印/NPTH → DRC（必须 0 违规 0 未连接）→ 出 Gerber/钻孔/坐标/BOM。
+当前 Rev C 的工程、使用边界和台架条件见仓库 README 与 PROGRESS。参考 SES 仅在设计源、封装内容、规则和 KiCad 版本匹配时复用；`--reroute` 强制运行 Freerouting。每次构建在独立的 `hardware/v1-usbc-9v/build/run-*/` 生成工程，执行网表核对、布线、ERC 和含原理图一致性检查的 DRC。通过后在本次运行目录内导出工程审阅文件。旧 `release/` 暂停投板。
 
-单独步骤：
+单独步骤在 `hardware/v1-usbc-9v/` 下使用同一虚拟环境运行。检查某次完整构建时，将 `PEDAL_BUILD_DIR` 指向对应的 `run-*`。
 
 ```bash
 python generator/gen_sch.py      # 原理图（仅供阅读，不作为网表来源）
@@ -38,7 +38,7 @@ python generator/geometry_check.py
 
 ## 关键约束
 
-- **网表唯一来源是 `generator/design.py`**。KiCad 原理图的标签网表在本机 KiCad 10 上会丢电源网络，不可作为判据。
+- **功能网络的唯一设计源是 `generator/design.py`**。构建逐脚对比实际导出的原理图网表、PCB 和设计源，未接脚由 KiCad 独立命名。
 - 自动布线只允许 `Freerouting 2.1.0` + `-Djava.awt.headless=true`；2.5 版会弹窗，禁止使用。
 - 设计规则：间距 0.1 mm、线宽 ≥ 0.15 mm（嘉立创经济型能力），见 `V1_USBC_9V.kicad_dru`。
 - 本机有 ESAFENET 透明加密驱动：**不要用内联 python 打补丁修改脚本**，改文件用 Write/Edit 整段替换，改完立即 `ast.parse` 校验。
