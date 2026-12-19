@@ -1,47 +1,121 @@
-"""几何自检：检查走线是否侵入异网焊盘 / 异网走线。
-用法：KiCad 自带 python geometry_check.py [pcb]
-输出：违规条数与前若干条明细（坐标、两个对象）。
-"""
+"""在 KiCad DRC 之外，检查实际板子的层叠、机械尺寸、焊盘、走线和地铜。"""
+from collections import Counter
+from pathlib import Path
 import sys
 
-import pcbnew
+import pcbnew as pcb
 
-PCB = sys.argv[1] if len(sys.argv) > 1 else r"../V1_USBC_9V/V1_USBC_9V.kicad_pcb"
+import design
+import gen_pcb
+from toolchain import PROJ, ROOT
 
-
-def box_of(item):
-    bb = item.GetBoundingBox()
-    return (bb.GetPosition().x, bb.GetPosition().y,
-            bb.GetPosition().x + bb.GetSize().x, bb.GetPosition().y + bb.GetSize().y)
+MM = pcb.FromMM
 
 
-def overlap(a, b, tol=0):
-    return a[0] < b[2] - tol and b[0] < a[2] - tol and a[1] < b[3] - tol and b[1] < a[3] - tol
+def xy(point):
+    return point.x, point.y
 
 
-def main():
-    b = pcbnew.LoadBoard(PCB)
-    pads = []
-    for fp in b.GetFootprints():
-        for pad in fp.Pads():
-            if pad.GetNetCode():
-                pads.append((fp.GetReference(), pad.GetNumber(), pad.GetNetCode(), pad.GetNetname(), box_of(pad)))
-    tracks = []
-    for t in b.GetTracks():
-        if isinstance(t, pcbnew.PCB_VIA):
-            continue
-        tracks.append((t.GetNetCode(), t.GetNetname(), box_of(t), t.GetStart(), t.GetEnd()))
-    bad = []
-    for code, name, tb, s, e in tracks:
-        for ref, num, pcode, pname, pb in pads:
-            if pcode == code:
-                continue
-            if overlap(tb, pb):
-                bad.append((name, f"{ref}.{num}({pname})", s.x / 1e6, s.y / 1e6, e.x / 1e6, e.y / 1e6))
-    print("track-in-foreign-pad:", len(bad))
-    for x in bad[:25]:
-        print("   ", x)
+def _pads(fp):
+    return Counter(
+        (pad.GetNumber(), pad.GetNetname(), pad.GetAttribute(), pad.GetShape(),
+         pad.GetLayerSet().FmtHex(), xy(pad.GetPosition()), xy(pad.GetSize()),
+         pad.GetOrientationDegrees() % 360, pad.GetDrillShape(), xy(pad.GetDrillSize()))
+        for pad in fp.Pads()
+    )
+
+
+def _footprints(board, reference):
+    actual = {fp.GetReference(): fp for fp in board.GetFootprints()}
+    expected = {fp.GetReference(): fp for fp in reference.GetFootprints()}
+    if actual.keys() != expected.keys() or len(actual) != len(board.GetFootprints()):
+        raise ValueError(f"PCB 位号重复或不全 {actual.keys() ^ expected.keys()}")
+    for part in design.PARTS:
+        ref = part["ref"]
+        fp, template = actual[ref], expected[ref]
+        if (fp.GetLayer() != pcb.F_Cu or fp.GetFPIDAsString() != design.footprint_id(part)
+                or fp.GetValue() != part["value"] or fp.GetPosition() != template.GetPosition()
+                or (fp.GetOrientationDegrees() - template.GetOrientationDegrees()) % 360):
+            raise ValueError(f"{ref} 封装、面别、位置、角度或元件值异常")
+        if part["lcsc"] and (not fp.HasFieldByName("LCSC") or fp.GetFieldText("LCSC") != part["lcsc"]):
+            raise ValueError(f"{ref} PCB 料号异常")
+        if _pads(fp) != _pads(template):
+            raise ValueError(f"{ref} 焊盘、引脚网络或钻孔与源封装不符")
+    # 即使误把旧版同名连接器放回库中，也不能放行。
+    for ref, sizes in {
+        "J1": {"1": (.6, 1.7), "4": (.6, 1.7), "2": (.6, 1.4), "3": (.6, 1.4)},
+        "J2": {"1": (.8, 3), "2": (3, .8), "3": (.8, 3)},
+    }.items():
+        for n, (w, h) in sizes.items():
+            pad = actual[ref].FindPadByNumber(n)
+            if (pad.GetAttribute() != pcb.PAD_ATTRIB_PTH or pad.GetDrillShape() != pcb.PAD_DRILL_SHAPE_OBLONG
+                    or xy(pad.GetDrillSize()) != (MM(w), MM(h))):
+                raise ValueError(f"{ref}.{n} 镀槽应为 {w} × {h} mm")
+
+
+def _edges(board):
+    edges = []
+    for item in board.GetDrawings():
+        if item.GetLayer() == pcb.Edge_Cuts:
+            if not isinstance(item, pcb.PCB_SHAPE) or item.GetShape() != pcb.SHAPE_T_SEGMENT:
+                raise ValueError("板框含不支持的图形")
+            edges.append((xy(item.GetStart()), xy(item.GetEnd()), item.GetWidth()))
+    return Counter(edges)
+
+
+def _tracks(board):
+    entries = []
+    for item in board.GetTracks():
+        name = item.GetNetname()
+        if isinstance(item, pcb.PCB_VIA):
+            entries.append((name, "via", xy(item.GetPosition()), item.GetDrillValue(),
+                            item.GetWidth(pcb.F_Cu), item.TopLayer(), item.BottomLayer()))
+        elif type(item) is pcb.PCB_TRACK and item.GetLayer() in (pcb.F_Cu, pcb.B_Cu):
+            entries.append((name, "line", xy(item.GetStart()), xy(item.GetEnd()),
+                            item.GetLayer(), item.GetWidth()))
+        else:
+            raise ValueError(f"{name} 有非预期的铜层或线段")
+    return Counter(entries)
+
+
+def _zones(board):
+    zones = list(board.Zones())
+    if len(zones) != 2 or {z.GetLayer() for z in zones} != {pcb.F_Cu, pcb.B_Cu}:
+        raise ValueError("必须保留正反两面的 GND 铜区")
+    for z in zones:
+        if z.GetIsRuleArea() or z.GetNetname() != "GND" or not z.HasFilledPolysForLayer(z.GetLayer()):
+            raise ValueError("GND 铜区未填充或网络错误")
+        if z.GetLayer() == pcb.B_Cu and z.GetFilledArea() < .9 * MM(76) * MM(32):
+            raise ValueError("底面地铜覆盖不足板面积的 90%")
+    # KiCad 9 CLI 不会自动重新铺铜。只在内存中重填并对照，防止导出旧填充。
+    def copper():
+        return [z.GetFilledPolysList(z.GetLayer()).Format() for z in zones]
+
+    saved = copper()
+    pcb.ZONE_FILLER(board).Fill(board.Zones())
+    if saved != copper():
+        raise ValueError("保存的 GND 铺铜已过期，请完整重建")
+
+
+def check(board):
+    if board is None or board.GetCopperLayerCount() != 2:
+        raise ValueError("只允许双层板，禁止丢弃内层铜")
+    settings = board.GetDesignSettings()
+    if settings.GetBoardThickness() != MM(1.6):
+        raise ValueError("板厚必须为 1.6 mm")
+    for name, value in gen_pcb.RULES.items():
+        if getattr(settings, name) != MM(value):
+            raise ValueError(f"设计规则不符 {name} 应为 {value} mm")
+    reference = gen_pcb.routed_board()
+    if _edges(board) != _edges(reference):
+        raise ValueError("板框与 Rev C 不一致")
+    _footprints(board, reference)
+    if _tracks(board) != _tracks(reference):
+        raise ValueError("走线或过孔与布局源不一致，请核对 U2/U4 六处散热过孔")
+    _zones(board)
 
 
 if __name__ == "__main__":
-    main()
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / PROJ / (PROJ + ".kicad_pcb")
+    check(pcb.LoadBoard(str(path.resolve())))
+    print("Rev C 几何复核通过。请另行运行 release.py 检查 DRC 和原理图一致性。")
