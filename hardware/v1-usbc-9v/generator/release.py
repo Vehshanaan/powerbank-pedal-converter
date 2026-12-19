@@ -1,4 +1,4 @@
-"""仅为通过独立复核的 Rev C 工程生成审阅资料。任何失败都不得替换上一份包。"""
+"""仅为通过独立复核的 Rev C-76 工程生成审阅资料。任何失败都不得替换上一份包。"""
 import csv
 import hashlib
 import json
@@ -327,7 +327,7 @@ def _digest(path):
 
 
 def _manifest(destination, count, inputs):
-    (destination / "README.md").write_text(f"""# Rev C 设计审阅包 · 暂停投板
+    (destination / "README.md").write_text(f"""# Rev C-76 设计审阅包 · 暂停投板
 
 **请勿下单、上电或连接效果器。** 静态检查无法验证保护动作、实际极性、噪声、温升和器件选型。
 目标为 USB-C 5 V 输入、非隔离、9 V 中心负单口输出，额定负载目标上限 200 mA。

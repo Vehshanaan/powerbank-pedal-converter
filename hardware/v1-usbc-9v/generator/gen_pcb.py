@@ -16,7 +16,7 @@ RULES = {"m_MinClearance": 0.1, "m_TrackMinWidth": 0.15, "m_ViasMinSize": 0.5,
          "m_MinThroughDrill": 0.2, "m_ViasMinAnnularWidth": 0.1, "m_HoleClearance": 0.25,
          "m_HoleToHoleMin": 0.25, "m_CopperEdgeClearance": 0.3}
 DRU = """(version 1)
-(rule "Rev C 2-layer"
+(rule "Rev C-76 2-layer"
   (constraint track_width (min 0.15mm))
   (constraint clearance (min 0.1mm))
   (constraint hole_clearance (min 0.25mm))

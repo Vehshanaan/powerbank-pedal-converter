@@ -1,4 +1,4 @@
-"""V1 Rev C 电路入口。原理图、PCB 和物料表共用这份器件定义。"""
+"""V1 Rev C-76 电路入口。原理图、PCB 和物料表共用这份器件定义。"""
 import uuid
 
 import boost
@@ -43,7 +43,7 @@ P("R26", "4.7k", "SELF:R", R, "C23162", **{"1": "PEDAL_OUT", "2": "LED_OUT"})
 P("D10", "Red", "SELF:LED", "LED_0603_1608Metric", "C2286", **{"1": "EF_FLT", "2": "LED_FLT"})
 P("R27", "4.7k", "SELF:R", R, "C23162", **{"1": "EF_IN", "2": "LED_FLT"})
 
-for i, net in enumerate(("VBST", "PEDAL_OUT", "VIN", "GND", "EF_IN", "EF_FLT"), 1):
+for i, net in enumerate(("VBST", "PEDAL_OUT", "GND", "VIN", "EF_IN", "EF_FLT"), 1):
     P(f"TP{i}", net, "SELF:TP", "TestPoint_Pad_D1.5mm", "", **{"1": net})
 for i in range(1, 5):
     P(f"H{i}", "M2.5", "SELF:HOLE", "MountingHole_2.7mm_M2.5", "")

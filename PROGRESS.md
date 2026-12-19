@@ -1,6 +1,19 @@
-# V1 Rev C 进度
+# V1 Rev C-76 进度
 
-2026-12-19 · **仅供审阅，暂停投板、上电及真实效果器联调。** 从 `bb2ec38` 重做。参考 [Issue #2](https://github.com/Vehshanaan/powerbank-pedal-converter/issues/2) 的故障场景独立实现，未取得该帖所述本地工程。以本仓库实际位号、网表和门限为准。
+2026-12-19 · **仅供审阅，暂停投板、上电及真实效果器联调。** 从 `bb2ec38` 重做。参考 [Issue #2](https://github.com/Vehshanaan/powerbank-pedal-converter/issues/2) 的故障场景独立实现。
+
+## 识别两个候选方案
+
+本版丝印为 **REV C-76**。另有 [PR #3 的 Rev C](https://github.com/Vehshanaan/powerbank-pedal-converter/pull/3)，对照其 `d5ab734` 的电路定义与提交说明，两者独立，不能叠加合并或互换图纸、钢网、BOM、坐标和验收记录。
+
+| 核对项 | Rev C-76 | PR #3 的 Rev C |
+|---|---|---|
+| 输入 | 需预先确认 5 V / 1.5 A，TPS2553DBVR-1 限流 | 比较器检测两路 CC 电流广告，TPS22918 软启动 |
+| 升压 | 15 µH，3.3 kΩ + 10 nF | 10 µH，10 kΩ + 10 nF，另有并联 10 pF |
+| U4 过压静态上界估算 | 10.114 V | 10.401 V |
+| 完整装配 / 首件 SMT | 43 / 41 个位号 | 60 / 58 个位号 |
+
+TP1–TP5 的含义已对齐，依次为 VBST、PEDAL_OUT、GND、VIN、EF_IN。C-76 另有 TP6 测 FLT。**本分支早期快照 `ba72453` 的 TP3、TP4 定义相反，已撤回。** 使用前必须按板面丝印、工程和断电通断测量确认。
 
 ## 对原版安全评审的处理
 

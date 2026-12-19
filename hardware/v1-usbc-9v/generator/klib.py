@@ -1,4 +1,4 @@
-"""Rev C 自包含符号库。图纸坐标以 50 mil 为网格，转换为库坐标时反转 Y。"""
+"""Rev C-76 自包含符号库。图纸坐标以 50 mil 为网格，转换为库坐标时反转 Y。"""
 from dataclasses import dataclass
 import json
 

@@ -1,4 +1,4 @@
-"""按 design.py 生成 Rev C 单页原理图、可编辑的项目符号库和库表。"""
+"""按 design.py 生成 Rev C-76 单页原理图、可编辑的项目符号库和库表。"""
 from pathlib import Path
 import uuid
 
@@ -96,7 +96,7 @@ class Sheet:
         path.write_text("\n".join([
             '(kicad_sch (version 20231120) (generator "gen_sch")',
             f'(uuid {D.ROOT_UUID}) (paper "A3")',
-            '(title_block (title "USB-C 5 V to 9 V pedal supply") (rev "C") '
+            '(title_block (title "USB-C 5 V to 9 V pedal supply") (rev "C-76") '
             '(comment 1 "Review only | Do not fabricate or connect pedals"))',
             '(lib_symbols', *(s.render(True) for s in self.symbols.values()), ')',
             *self.items, '(sheet_instances (path "/" (page "1")))\n)\n',
@@ -106,7 +106,7 @@ class Sheet:
 def generate(path):
     sheet = Sheet()
     sheet.caption(14, 17, "V1   /   USB-C  5 V    →    9 V DC   ·   单路 200 mA    ·    中心负极", 3)
-    sheet.caption(207, 17, "REV C    /    仅供审阅    ·    暂停投板和连接效果器", 2.25, "160 62 28")
+    sheet.caption(207, 17, "REV C-76    /    仅供审阅    ·    暂停投板和连接效果器", 2.25, "160 62 28")
 
     sheet.panel(14, 25, 110, 108, "01    USB-C 输入与限流")
     sheet.place("J1", 38, 56)

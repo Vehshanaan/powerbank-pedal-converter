@@ -1,4 +1,4 @@
-"""Rev C 设计约束与静态预算。仅依赖 Python 标准库，不能验证瞬态和热行为。"""
+"""Rev C-76 设计约束与静态预算。仅依赖 Python 标准库，不能验证瞬态和热行为。"""
 import boost
 import design
 import protection
@@ -31,7 +31,7 @@ def check():
         if actual != set(expected.split()):
             raise ValueError(f"{net} 端点异常 {actual ^ set(expected.split())}")
     grounds = ("J1.A1B12 J1.B1A12 J1.1 J1.2 J1.3 J1.4 R1.2 R2.2 U4.15 U4.17 U4.25 "
-               "R12.2 R14.2 R15.2 C11.2 C12.2 C13.2 D9.1 R21.2 J2.3 TP4.1")
+               "R12.2 R14.2 R15.2 C11.2 C12.2 C13.2 D9.1 R21.2 J2.3 TP3.1")
     for endpoint in grounds.split():
         ref, pin = endpoint.split(".")
         if parts[ref]["pins"].get(pin) != "GND":

@@ -3,11 +3,13 @@
 一端接 5 V USB-C 充电宝，另一端接一块 **9 V 直流、中心负极**的效果器。目标是插电自动启动，单口连续负载最高 200 mA，无内置电池。整板 76 × 32 mm。
 
 > [!WARNING]
-> **Rev C 仅供工程审阅，暂停投板、上电和接入效果器。** 尚未打样或实测。首件计划不装 R20，先在受控台架上分别用假负载验证升压和输出保护。不能依据绿灯或 DRC 报告判断设备安全。
+> **Rev C-76 仅供工程审阅，暂停投板、上电和接入效果器。** 尚未打样或实测。首件计划不装 R20，先在受控台架上分别用假负载验证升压和输出保护。不能依据绿灯或 DRC 报告判断设备安全。
+>
+> 请认准板面 `REV C-76` 和同一提交的成套资料。与 [PR #3 的 Rev C](https://github.com/Vehshanaan/powerbank-pedal-converter/pull/3) 是[两个独立方案](PROGRESS.md)，不可混用。
 
 [原理图 PDF](hardware/v1-usbc-9v/release/schematic.pdf) · [位号及测试点](hardware/v1-usbc-9v/release/assembly.svg) · [外壳模型](hardware/v1-usbc-9v/enclosure/) · [验收计划](docs/06-测试与验收/20261219%20测试与验收步骤.md) · [设计文档](docs/README.md)
 
-![Rev C 裸板顶视图，左侧 USB-C 输入，右侧 DC 输出](hardware/v1-usbc-9v/release/preview.png)
+![Rev C-76 裸板顶视图，左侧 USB-C 输入，右侧 DC 输出](hardware/v1-usbc-9v/release/preview.png)
 
 ## 适用边界
 

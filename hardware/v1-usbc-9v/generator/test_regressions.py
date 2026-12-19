@@ -60,7 +60,7 @@ class Board(unittest.TestCase):
             geometry_check.check(pcb.LoadBoard(filename))
             for fault, expected in (("thickness", "板厚"), ("outline", "板框"),
                                     ("ep", "过孔"), ("zone", "铜区"), ("part", "U2"),
-                                    ("net", "D3")):
+                                    ("net", "D3"), ("revision", "丝印")):
                 with self.subTest(fault=fault):
                     board = pcb.LoadBoard(filename)
                     if fault == "thickness":
@@ -76,6 +76,9 @@ class Board(unittest.TestCase):
                         board.FindFootprintByReference("U2").SetField("LCSC", "C1")
                     elif fault == "net":
                         board.FindFootprintByReference("D3").FindPadByNumber("1").SetNet(board.FindNet("SW"))
+                    elif fault == "revision":
+                        next(t for t in board.GetDrawings() if isinstance(t, pcb.PCB_TEXT)
+                             and "REV C-76" in t.GetText()).SetText("REV C")
                     with self.assertRaisesRegex(ValueError, expected):
                         geometry_check.check(board)
 

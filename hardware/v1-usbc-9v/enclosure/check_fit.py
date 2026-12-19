@@ -1,4 +1,4 @@
-"""用 OpenSCAD 检查 Rev C 试装壳。仅需 Python 标准库，不影响电路构建。"""
+"""用 OpenSCAD 检查 Rev C-76 试装壳。仅需 Python 标准库，不影响电路构建。"""
 import os
 from pathlib import Path
 import struct

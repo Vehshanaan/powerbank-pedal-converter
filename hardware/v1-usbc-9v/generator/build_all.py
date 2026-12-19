@@ -21,7 +21,7 @@ def build():
         gen_sch.generate(project / (name + ".kicad_sch"))
         release.export(project, package)
         toolchain.publish({project: root / name, package: root / "release"})
-    print("Rev C 审阅包生成完成。暂停投板、上电和接入效果器。")
+    print("Rev C-76 审阅包生成完成。暂停投板、上电和接入效果器。")
 
 
 if __name__ == "__main__":

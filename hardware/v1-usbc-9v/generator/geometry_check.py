@@ -107,8 +107,13 @@ def check(board):
         if getattr(settings, name) != MM(value):
             raise ValueError(f"设计规则不符 {name} 应为 {value} mm")
     reference = gen_pcb.routed_board()
+    def labels(source):
+        return Counter((t.GetText(), t.GetLayer(), xy(t.GetPosition())) for t in source.GetDrawings()
+                       if isinstance(t, pcb.PCB_TEXT))
+    if labels(board) != labels(reference):
+        raise ValueError("丝印与布局源不符，请核对版本、测试点及极性")
     if _edges(board) != _edges(reference):
-        raise ValueError("板框与 Rev C 不一致")
+        raise ValueError("板框与 Rev C-76 不一致")
     _footprints(board, reference)
     if _tracks(board) != _tracks(reference):
         raise ValueError("走线或过孔与布局源不一致，请核对 U2/U4 六处散热过孔")
@@ -118,4 +123,4 @@ def check(board):
 if __name__ == "__main__":
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / PROJ / (PROJ + ".kicad_pcb")
     check(pcb.LoadBoard(str(path.resolve())))
-    print("Rev C 几何复核通过。请另行运行 release.py 检查 DRC 和原理图一致性。")
+    print("Rev C-76 几何复核通过。请另行运行 release.py 检查 DRC 和原理图一致性。")

@@ -13,7 +13,7 @@
 - `docs/07-评审/`：独立评审的原始意见与处理结论。
 - `hardware/v1-usbc-9v/generator/`：**设计源与构建脚本**（唯一真相）。
 - `hardware/v1-usbc-9v/V1_USBC_9V/`：生成的 KiCad 工程和工程级符号、封装库。
-- `hardware/v1-usbc-9v/release/`：审阅包，含制造资料和 reports/。Rev C 暂停投板。
+- `hardware/v1-usbc-9v/release/`：审阅包，含制造资料和 reports/。Rev C-76 暂停投板。
 - `hardware/v1-usbc-9v/enclosure/`：绝缘外壳参数模型及干涉检查。
 
 ## 构建命令
@@ -26,7 +26,7 @@ cd hardware/v1-usbc-9v/generator
 /usr/bin/python3 build_all.py
 ```
 
-在 Windows 上从仓库根目录运行 `.\setup.ps1 -Build`。Rev C 使用 layout.py 中逐段指定的走线，不再运行自动布线。按设计源重新生成图板，ERC、DRC、原理图一致性必须 0 异常，网表、孔位、图层、物料及坐标均需核对后才能更新审阅包。
+在 Windows 上从仓库根目录运行 `.\setup.ps1 -Build`。Rev C-76 使用 layout.py 中逐段指定的走线，不再运行自动布线。按设计源重新生成图板，ERC、DRC、原理图一致性必须 0 异常，网表、孔位、图层、物料及坐标均需核对后才能更新审阅包。
 
 单独步骤：
 

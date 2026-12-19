@@ -1,4 +1,4 @@
-"""Rev C 的 USB 输入保护、升压与独立监控。由 design.py 组合进整板。"""
+"""Rev C-76 的 USB 输入保护、升压与独立监控。由 design.py 组合进整板。"""
 
 PIN_NAMES = {
     "U1": {"1": "IN", "2": "GND", "3": "EN", "4": "FAULT", "5": "ILIM", "6": "OUT"},
@@ -58,7 +58,7 @@ def check_boost(parts):
         "FUSE_OUT": "F1.2 D1.2",
         "FUSED": "D1.1 C1.1 U1.1 U1.3",
         "IN_ILIM": "U1.5 R3.1",
-        "VIN": "U1.6 U2.6 U3.5 C2.1 C3.1 C4.1 L1.1 R7.1 R8.1 TP3.1",
+        "VIN": "U1.6 U2.6 U3.5 C2.1 C3.1 C4.1 L1.1 R7.1 R8.1 TP4.1",
         "SW": "U2.4 L1.2 D3.2",
         "VBST": "D3.1 C5.1 C6.1 R5.1 R10.1 TP1.1 R20.1",
         "FB": "U2.1 R4.1 R5.2",

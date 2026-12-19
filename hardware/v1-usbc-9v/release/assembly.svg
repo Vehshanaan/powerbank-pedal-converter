@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1023" width="1680" height="1023">
-<title>Rev C 顶面位号图，仅供审阅。首件不装 R20。</title>
+<title>Rev C-76 顶面位号图，仅供审阅。首件不装 R20。</title>
 <style>text{font-family:Arial,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}</style>
 <rect width="1680" height="1023" fill="#f7f8f6"/>
-<text transform="translate(80.0 42.0) rotate(0)" y="6.6" font-size="19" fill="#536b73" font-weight="bold" text-anchor="start">USB-C  /  9 V DC     •     REV C</text>
+<text transform="translate(80.0 42.0) rotate(0)" y="6.6" font-size="19" fill="#536b73" font-weight="bold" text-anchor="start">USB-C  /  9 V DC     •     REV C-76</text>
 <text transform="translate(80.0 91.0) rotate(0)" y="12.9" font-size="37" fill="#112f3c" font-weight="bold" text-anchor="start">顶面装配定位图</text>
 <text transform="translate(380.0 96.0) rotate(0)" y="7.3" font-size="21" fill="#536b73" font-weight="bold" text-anchor="start">正视元件面   ·   左侧 USB-C 输入   /   右侧 DC 输出</text>
 <rect x="1254.0" y="50.0" width="346.0" height="57.0" rx="8" fill="#fae6e0"/>
@@ -276,13 +276,13 @@
 <circle cx="1259.4" cy="380.7" r="16.0" fill="#73e9c6"/>
 <text transform="translate(1259.4 380.7) rotate(0)" y="4.2" font-size="12" fill="#112f3c" font-weight="bold" text-anchor="middle">TP2</text>
 </g>
-<g id="TP3"><title>TP3 · VIN</title>
-<circle cx="554.4" cy="262.9" r="16.0" fill="#73e9c6"/>
-<text transform="translate(554.4 262.9) rotate(0)" y="4.2" font-size="12" fill="#112f3c" font-weight="bold" text-anchor="middle">TP3</text>
-</g>
-<g id="TP4"><title>TP4 · GND</title>
+<g id="TP3"><title>TP3 · GND</title>
 <circle cx="764.1" cy="590.4" r="16.0" fill="#73e9c6"/>
-<text transform="translate(764.1 590.4) rotate(0)" y="4.2" font-size="12" fill="#112f3c" font-weight="bold" text-anchor="middle">TP4</text>
+<text transform="translate(764.1 590.4) rotate(0)" y="4.2" font-size="12" fill="#112f3c" font-weight="bold" text-anchor="middle">TP3</text>
+</g>
+<g id="TP4"><title>TP4 · VIN</title>
+<circle cx="554.4" cy="262.9" r="16.0" fill="#73e9c6"/>
+<text transform="translate(554.4 262.9) rotate(0)" y="4.2" font-size="12" fill="#112f3c" font-weight="bold" text-anchor="middle">TP4</text>
 </g>
 <g id="TP5"><title>TP5 · EF_IN</title>
 <circle cx="939.9" cy="334.8" r="16.0" fill="#73e9c6"/>
@@ -361,10 +361,10 @@
 <text transform="translate(521.0 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">PEDAL_OUT</text>
 <rect x="675.0" y="822.2" width="63.0" height="36.0" rx="5" fill="#c2f3e5"/>
 <text transform="translate(706.0 839.2) rotate(0)" y="5.9" font-size="17" fill="#112f3c" font-weight="bold" text-anchor="middle">TP3</text>
-<text transform="translate(751.0 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">VIN</text>
+<text transform="translate(751.0 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">GND</text>
 <rect x="905.0" y="822.2" width="63.0" height="36.0" rx="5" fill="#c2f3e5"/>
 <text transform="translate(936.0 839.2) rotate(0)" y="5.9" font-size="17" fill="#112f3c" font-weight="bold" text-anchor="middle">TP4</text>
-<text transform="translate(981.0 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">GND</text>
+<text transform="translate(981.0 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">VIN</text>
 <rect x="1135.0" y="822.2" width="63.0" height="36.0" rx="5" fill="#c2f3e5"/>
 <text transform="translate(1166.0 839.2) rotate(0)" y="5.9" font-size="17" fill="#112f3c" font-weight="bold" text-anchor="middle">TP5</text>
 <text transform="translate(1211.0 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">EF_IN</text>
