@@ -1,11 +1,20 @@
 # 充电宝给单块效果器供电
 
-一端接 5 V USB-C 充电宝，另一端接一块 **9 V 直流、中心负极**的效果器。目标是插电自动启动，单口连续负载最高 200 mA，无内置电池。整板 76 × 32 mm。
+一端接 5 V USB-C 充电宝，另一端接一块 **9 V 直流、中心负极**的效果器。目标是插电自动启动，单口连续负载最高 200 mA，无内置电池。
 
 > [!WARNING]
-> **Rev C-76 仅供工程审阅，暂停投板、上电和接入效果器。** 尚未打样或实测。首件计划不装 R20，先在受控台架上分别用假负载验证升压和输出保护。不能依据绿灯或 DRC 报告判断设备安全。
->
-> 请认准板面 `REV C-76` 和同一提交的成套资料。与 [PR #3 的 Rev C](https://github.com/Vehshanaan/powerbank-pedal-converter/pull/3) 是[两个独立方案](PROGRESS.md)，不可混用。
+> **两款候选板均仅供工程审阅，暂停投板、上电和接入效果器。** 请按丝印和尺寸选定一行，整套使用同一提交的 PCB、BOM、贴片坐标、外壳和验收计划。两版电路及机械尺寸不同，不能混用。
+
+| 板面丝印及尺寸 | 工程与构建入口 | 审阅资料 | 验收 |
+| --- | --- | --- | --- |
+| `REV C-76` · 76 × 32 mm | [根目录工程](hardware/v1-usbc-9v/) · KiCad 9 | [审阅目录](hardware/v1-usbc-9v/release/) | [C-76 验收计划](docs/06-测试与验收/20261219%20测试与验收步骤.md) |
+| `REV C` · 56 × 30 mm | [variants/rev-c](variants/rev-c/README.md) · KiCad 10 | [完整工程 ZIP](variants/rev-c/hardware/v1-usbc-9v/RevC-engineering.zip) | [Rev C 首件验收](variants/rev-c/docs/06-测试与验收/20261211%20Rev%20C%20首件验收.md) |
+
+[两版电路与保护差异](PROGRESS.md) · 下文仅适用于 **Rev C-76**。构建 56 mm 板时，请先进入 `variants/rev-c/`，使用该目录下的 `setup.ps1` 和生成器。
+
+## Rev C-76 工程概览
+
+尚未打样或实测。首件计划不装 R20，先在受控台架上分别用假负载验证升压和输出保护。不能依据绿灯或 DRC 报告判断设备安全。
 
 [原理图 PDF](hardware/v1-usbc-9v/release/schematic.pdf) · [位号及测试点](hardware/v1-usbc-9v/release/assembly.svg) · [外壳模型](hardware/v1-usbc-9v/enclosure/) · [验收计划](docs/06-测试与验收/20261219%20测试与验收步骤.md) · [设计文档](docs/README.md)
 
