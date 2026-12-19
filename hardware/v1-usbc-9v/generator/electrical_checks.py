@@ -1,123 +1,67 @@
-"""Rev C 静态筛查。阈值按硅片数据表极值计算，环路和负载瞬态需台架实测。"""
-import cmath
-import math
-import argparse
-from pathlib import Path
-
+"""Rev C-76 设计约束与静态预算。仅依赖 Python 标准库，不能验证瞬态和热行为。"""
+import boost
 import design
+import protection
 
 
-def quantities():
+def check():
     parts = {p["ref"]: p for p in design.PARTS}
+    if len(parts) != len(design.PARTS):
+        raise ValueError("重复位号")
+    for ref, pin in design.NC_PINS:
+        if pin in parts[ref]["pins"]:
+            raise ValueError(f"{ref}.{pin} 同时被定义为未接和已接")
+    for ref, names in design.PIN_NAMES.items():
+        present = set(parts[ref]["pins"]) | {n for r, n in design.NC_PINS if r == ref}
+        if present != names.keys():
+            raise ValueError(f"{ref} 引脚定义不完整 {present ^ names.keys()}")
 
-    def value(ref, suffix, scale):
-        text = parts[ref]["value"]
-        if not text.endswith(suffix):
-            raise ValueError(f"{ref} 的预期单位为 {suffix}")
-        return float(text.removesuffix(suffix)) * scale
+    upstream = boost.check_boost(parts)
+    # 直接约束输出级所有电源端点，包含分级测试的边界。
+    for net, expected in {
+        "CC1": "J1.A5 R1.1", "CC2": "J1.B5 R2.1",
+        "EF_IN": "R20.2 U4.8 U4.9 R11.1 R13.1 C11.1 R27.1 TP5.1",
+        "EF_UV": "R11.2 R12.1 U4.10", "EF_OV": "R13.2 R14.1 U4.12",
+        "EF_ILIM": "R15.1 U4.19", "EF_DVDT": "C12.1 U4.20",
+        "EF_FLT": "U4.22 D10.1 TP6.1", "LED_FLT": "D10.2 R27.2",
+        "PEDAL_OUT": "U4.23 U4.24 C13.1 R21.1 R26.1 J2.1 TP2.1",
+        "LED_OUT": "D9.2 R26.2",
+    }.items():
+        actual = {f"{r}.{n}" for r, p in parts.items() for n, node in p["pins"].items() if node == net}
+        if actual != set(expected.split()):
+            raise ValueError(f"{net} 端点异常 {actual ^ set(expected.split())}")
+    grounds = ("J1.A1B12 J1.B1A12 J1.1 J1.2 J1.3 J1.4 R1.2 R2.2 U4.15 U4.17 U4.25 "
+               "R12.2 R14.2 R15.2 C11.2 C12.2 C13.2 D9.1 R21.2 J2.3 TP3.1")
+    for endpoint in grounds.split():
+        ref, pin = endpoint.split(".")
+        if parts[ref]["pins"].get(pin) != "GND":
+            raise ValueError(f"{endpoint} 必须接地")
+    if not {("U4", "13"), ("U4", "14"), ("J2", "2")} <= design.NC_PINS:
+        raise ValueError("U4 MODE、SHDN 及 J2 开关脚应悬空")
 
-    def resistance(ref):
-        return value(ref, "k", 1e3)
-
-    def threshold(top, bottom, vlo, vhi, tol, leakage):
-        hi, lo = resistance(top), resistance(bottom)
-        return (vlo * (1 + hi * (1 - tol) / (lo * (1 + tol))) - leakage * hi * (1 + tol),
-                vhi * (1 + hi * (1 + tol) / (lo * (1 - tol))) + leakage * hi * (1 + tol))
-
-    # 包含参考、电阻初始精度和偏流界限，尚未包含布线、温漂、动态响应。
-    result = {
-        "VBST steady (V)": threshold("R5", "R4", 1.204, 1.254, 0.001, 200e-9),
-        "VIN enable rising (V)": threshold("R8", "R9", .396, .404, .01, 25e-9),
-        "VIN inhibit falling (V)": threshold("R8", "R9", .387, .400, .01, 25e-9),
-        "Boost OVP rising (V)": threshold("R10", "R11", .396, .404, .01, 15e-9),
-        "Output enable rising (V)": threshold("R12", "R13", 1.175, 1.225, .01, 100e-9),
-        "Output UVLO falling (V)": threshold("R12", "R13", 1.080, 1.125, .01, 100e-9),
-        "Output OVP rising (V)": threshold("R14", "R15", 1.170, 1.225, .01, 100e-9),
-        "Output OVP release (V)": threshold("R14", "R15", 1.085, 1.125, .01, 100e-9),
-    }
-    if not (result["Output enable rising (V)"][1] < result["VBST steady (V)"][0]
-            and result["VBST steady (V)"][1] < result["Output OVP rising (V)"][0]
-            and result["Output OVP rising (V)"][1] < min(10.5, result["Boost OVP rising (V)"][0])):
-        raise ValueError("输出工作窗口与保护阈值重叠")
-
-    # 每路独立基准，±23 mV 预算含失调 9 mV、全宽迟滞 8 mV 和 6 mV 的共模/电源影响。
-    # 25°C 参考极值，再按 100 ppm/°C 对 0–40°C 范围保守外扩；非 USB-IF 一致性认证。
-    for top, bottom in (("R31", "R32"), ("R33", "R34")):
-        a, b = resistance(top), resistance(bottom)
-        lo = 1.223 * .9975 * (.9975*b) / (1.0025*a + .9975*b) - .023
-        hi = 1.260 * 1.0025 * (1.0025*b) / (.9975*a + 1.0025*b) + .023
-        if not (.61 < lo < hi < .70):
-            raise ValueError("CC 判别门限越过默认/1.5 A 广播边界")
-        result[f"CC threshold {top}/{bottom} (V)"] = lo, hi
-
-    # TI TPS61170 §9.2.2.6 的 CCM 小信号模型。C8 增加高频极点。
-    vout = 1.229 * (1 + resistance("R5") / resistance("R4"))
-    load = vout / .2
-    rc = resistance("R6")
-    cc = value("C7", "nF", 1e-9)
-    chf = value("C8", "pF", 1e-12)
-    inductor = value("L1", "uH", 1e-6)
-    margins = []
-    crosses = []
-    for vin in (3.65, 4.5, 5.25):
-        for cout in (10e-6, 26.7e-6, 131.4e-6):
-            for gm in (240e-6, 400e-6):
-                gain = (1.229 / vout) * gm * 6e6 * (vin / vout) * load / .2
-                def loop(f):
-                    w = 2j * math.pi * f
-                    return (gain * (1 + w * rc * cc) * (1 - w * inductor / (load * (vin / vout)**2))
-                            / ((1 + w * 6e6 * cc) * (1 + w * load * cout / 2) * (1 + w * rc * chf)))
-                a, b = 1., 500e3
-                for _ in range(40):
-                    f = math.sqrt(a * b)
-                    if abs(loop(f)) > 1:
-                        a = f
-                    else:
-                        b = f
-                crosses.append(f / 1e3)
-                margins.append(180 + math.degrees(cmath.phase(loop(f))))
-    result["CCM model crossover (kHz)"] = min(crosses), max(crosses)
-    result["CCM model phase margin (deg)"] = min(margins), max(margins)
-    result["ICB nominal only, Eq.4 (A)"] = (12e3 / resistance("R16") + .03,)
-    return result
-
-
-def boost_step_bench():
-    """供原厂模型交叉核验的 U2 单级测试输入；不含保护器及充电宝模型。"""
-    values = {p["ref"]: p["value"] for p in design.PARTS}
-    cout = sum(float(values[ref].removesuffix("uF")) for ref in ("C5", "C6"))
-    return f"""Rev C isolated boost stage, normal vendor model, 5-200-5 mA
-* TI SLVM100A; supply TPS61170_TRANS.lib separately. No hardware acceptance implied.
-.include TPS61170_TRANS.lib
-Vvin vin 0 4.5
-Vctrl ctrl 0 PWL(0 0 5u 0 6u 4.5)
-Rcoil vin lx 0.18
-L1 lx sw {values["L1"].removesuffix("H")}
-D3 sw vbst schottky
-.model schottky d(is=8u n=1.12 rs=0.042 cjo=250p)
-Rcap vbst cout 0.01
-Cout cout 0 {cout:g}u
-R5 vbst fb {values["R5"]}
-R4 fb 0 {values["R4"]}
-R6 comp comp_rc {values["R6"]}
-C7 comp_rc 0 {values["C7"].removesuffix("F")}
-C8 comp 0 {values["C8"].removesuffix("F")}
-Rlight vbst 0 1.8k
-Istep vbst 0 PWL(0 0 8.5m 0 8.51m .195 10m .195 10.01m 0)
-XU2 vin ctrl comp 0 fb sw 0 TPS61170_TRANS PARAMS: FAST_MODE=0
-.options reltol=0.001 abstol=10n vntol=10u itl1=1500 itl4=100 method=trap
-.save time v(vbst) v(fb) v(comp) i(l1) v(sw)
-.tran 20n 12m 0 20n
-.end
-"""
+    for refs, value, lcsc in (
+        ("J1", "TYPE-C-31-M-12", "C165948"), ("J2", "DC005", "C431533"),
+        ("R1 R2", "5.1k", "C23186"), ("R20", "0R", "C21189"),
+        ("U4", "TPS26601RHFR", "C1849471"), ("R11", "59k 0.1%", "C705787"),
+        ("R12 R14", "10k 0.1%", "C95204"), ("R13", "72k 0.1%", "C2828635"),
+        ("R15", "43k 0.1%", "C326726"), ("C12", "220nF 25V", "C21120"),
+        ("C11 C13", "1uF 50V", "C90540"), ("R21", "10k", "C25804"),
+        ("R26 R27", "4.7k", "C23162"), ("D9", "Green", "C12624"), ("D10", "Red", "C2286"),
+    ):
+        for ref in refs.split():
+            if (parts[ref]["value"], parts[ref]["lcsc"]) != (value, lcsc):
+                raise ValueError(f"{ref} 预期 {value} / {lcsc}，需重新核算")
+    efuse = protection.protection_metrics(design.PARTS)
+    if not (efuse["uv_rising"][2] < upstream["vbst"][0] < upstream["vbst"][2]
+            < efuse["ov_rising"][0] < efuse["ov_rising"][2] < 10.5):
+        raise ValueError("稳压范围、U4 导通窗口或过压停测线之间的静态余量不足")
+    return upstream, efuse
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write-boost-bench", type=Path, metavar="FILE", help="导出 U2 瞬态试验网表")
-    args = parser.parse_args()
-    if args.write_boost_bench:
-        args.write_boost_bench.write_text(boost_step_bench(), encoding="ascii")
-    else:
-        for label, numbers in quantities().items():
-            print(label, " / ".join(f"{n:.3f}" for n in numbers))
+    front, output = check()
+    for device, info in (("U1–U3", front), ("U4", output)):
+        for key, value in info.items():
+            values = value if isinstance(value, tuple) else [value]
+            print(device, key, "/".join(f"{v:.4f}" for v in values))
+    print("静态复核通过。U4 断路器两种估算存在冲突，过流、瞬态峰值和温升均需实测。")

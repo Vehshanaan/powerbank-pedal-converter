@@ -1,81 +1,89 @@
-"""KiCad 10 工具定位与工程目录。所有新产物位于 build/。"""
-import hashlib
+"""KiCad Python / CLI / 封装库定位，构建成功后替换成套生成文件。"""
 import os
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
-GENERATOR = Path(__file__).resolve().parent
-ROOT = GENERATOR.parent
-TOOLS = ROOT.parents[1] / ".tools"
-NAME = "V1_USBC_9V"
-BUILD = Path(os.environ.get("PEDAL_BUILD_DIR", ROOT / "build")).resolve()
-PROJECT = BUILD / NAME
-PCB = PROJECT / (NAME + ".kicad_pcb")
-NETLIST = PROJECT / (NAME + "_netlist.net")
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+PROJ = "V1_USBC_9V"
+BIN = Path(sys.executable).parent
+KCLI = os.environ.get("KICAD_CLI") or shutil.which("kicad-cli", path=str(BIN)) or "kicad-cli"
 
 
-def executable(variable, name, candidates):
-    override = os.environ.get(variable)
-    for candidate in ([override] if override else [*candidates, name]):
-        found = shutil.which(str(candidate))
-        if found:
-            return Path(found).resolve()
-    raise SystemExit(f"找不到 {name}，请设置 {variable}")
-
-
-def kicad_cli():
-    name = "kicad-cli.exe" if os.name == "nt" else "kicad-cli"
-    return executable("KICAD_CLI", name, [
-        Path(sys.executable).parent / name,
-        TOOLS / "kicad/bin" / name,
-        Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "KiCad/10.0/bin" / name,
-    ])
+def version():
+    import pcbnew
+    major = pcbnew.GetBuildVersion().split(".")[0]
+    if major not in ("9", "10"):
+        raise RuntimeError("需要 KiCad 9 或 10 的 pcbnew")
+    return major
 
 
 def footprints():
-    override = os.environ.get("KICAD10_FOOTPRINT_DIR")
-    candidates = [Path(override)] if override else [
-        kicad_cli().parents[1] / "share/kicad/footprints", Path("/usr/share/kicad/footprints"),
-    ]
-    for path in candidates:
-        if (path / "Resistor_SMD.pretty").is_dir():
-            return path
-    raise SystemExit("缺少 KiCad 标准封装库，请设置 KICAD10_FOOTPRINT_DIR")
+    major = version()
+    configured = os.environ.get("KICAD_FOOTPRINT_DIR") or os.environ.get(f"KICAD{major}_FOOTPRINT_DIR")
+    candidates = ([Path(configured)] if configured else
+                  [BIN.parent / "share/kicad/footprints", Path("/usr/share/kicad/footprints")])
+    for directory in candidates:
+        if (directory / "Resistor_SMD.pretty").is_dir():
+            return directory.resolve()
+    raise FileNotFoundError("找不到 KiCad 官方封装库，请设置 KICAD_FOOTPRINT_DIR")
 
 
-def router():
-    name = "java.exe" if os.name == "nt" else "java"
-    candidates = sorted(TOOLS.glob(f"jdk-*-jre/bin/{name}"))
-    if os.environ.get("JAVA_HOME"):
-        candidates.append(Path(os.environ["JAVA_HOME"]) / "bin" / name)
-    java = executable("FREEROUTING_JAVA", name, candidates)
-    version = subprocess.check_output([java, "-version"], stderr=subprocess.STDOUT, text=True)
-    major = re.search(r'version "(\d+)', version)
-    if not major or int(major[1]) < 21:
-        raise SystemExit(f"Freerouting 需要 Java 21 或更高版本，当前为 {version.splitlines()[0]}")
-    jar = Path(os.environ.get("FREEROUTING_JAR", TOOLS / "freerouting-2.1.0.jar")).resolve()
-    if not jar.is_file() or hashlib.sha256(jar.read_bytes()).hexdigest() != (
-        "2c07d58f75dac03782664081e7a58b41c25400d871a9fcf166a2ea6fe60d5def"
-    ):
-        raise SystemExit(f"需要官方 Freerouting 2.1.0 JAR，请检查 {jar}")
-    return java, jar
+def check():
+    try:
+        major = version()
+    except ImportError as exc:
+        raise SystemExit("请用带 pcbnew 的 KiCad Python 运行，Linux 通常为 /usr/bin/python3") from exc
+    cli = subprocess.check_output([KCLI, "version"], text=True).strip()
+    if cli.split(".")[0] != major:
+        raise RuntimeError(f"pcbnew {major} 与 kicad-cli {cli} 不匹配，请设置 KICAD_CLI")
+    directory = footprints()
+    os.environ[f"KICAD{major}_FOOTPRINT_DIR"] = str(directory)
+    print(f"KiCad {cli} · Python {sys.executable} · {directory}")
+    import design
+    for part in design.PARTS:
+        lib, name = design.footprint_id(part).split(":")
+        root = HERE / "libs/easyeda_lcsc.pretty" if lib == "RevC" else directory / (lib + ".pretty")
+        if not (root / (name + ".kicad_mod")).is_file():
+            raise FileNotFoundError(f"{part['ref']}: {root / name}.kicad_mod")
 
 
-def prepare_project():
-    PROJECT.mkdir(parents=True, exist_ok=True)
-    for suffix in (".kicad_pro", ".kicad_dru"):
-        shutil.copyfile(ROOT / NAME / (NAME + suffix), PROJECT / (NAME + suffix))
+def publish(outputs):
+    """同一文件系统内重命名。任一目录安装失败时按相反顺序恢复旧目录。"""
+    originals = {}
+    installed = {}
+    for new, dest in outputs.items():
+        if not new.is_dir() or new.is_symlink() or dest.is_symlink():
+            raise ValueError(f"无效发布目录 {new} -> {dest}")
+        if dest.exists() and not dest.is_dir():
+            raise NotADirectoryError(dest)
+    backup = Path(tempfile.mkdtemp(prefix=".previous-", dir=ROOT))
+    try:
+        for new, dest in outputs.items():
+            if dest.exists():
+                old = backup / dest.name
+                dest.rename(old)
+                originals[dest] = old
+            new.rename(dest)
+            installed[dest] = new
+    except BaseException:
+        for dest, new in reversed(list(installed.items())):
+            dest.rename(new)
+        for dest, old in reversed(list(originals.items())):
+            old.rename(dest)
+        backup.rmdir()
+        raise
+    # 工程备份、局部配置和人工笔记可能只存在于旧目录，不应随更新删除。
+    for dest, old in originals.items():
+        for previous in old.rglob("*"):
+            if previous.is_file() and not (dest / previous.relative_to(old)).is_file():
+                print(f"旧目录含额外文件，完整保留于 {backup}")
+                return
+    shutil.rmtree(backup)
 
 
 if __name__ == "__main__":
-    import pcbnew
-    cli = kicad_cli()
-    version = subprocess.check_output([cli, "version"], text=True).strip()
-    if not version.startswith("10.") or not pcbnew.Version().startswith("10."):
-        raise SystemExit("需要 KiCad 10 的 CLI 和 pcbnew")
-    java, jar = router()
-    print(f"KiCad CLI {version}: {cli}\npcbnew {pcbnew.Version()}\n封装: {footprints()}")
-    print(f"Java: {java}\nFreerouting 2.1.0: {jar}")
+    check()

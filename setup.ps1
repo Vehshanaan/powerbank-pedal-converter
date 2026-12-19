@@ -1,70 +1,37 @@
-﻿# Windows x64 项目工具链。压缩包和运行时均保存在仓库内。
+﻿# Windows PowerShell 5.1 / PowerShell 7。只使用已安装的 KiCad 和官方封装库。
 [CmdletBinding()]
-param([string]$SevenZip)
-
+param(
+    [string]$KiCadBin = $env:KICAD_BIN,
+    [switch]$Build
+)
 $ErrorActionPreference = 'Stop'
-if ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -ne 'X64' -or [Environment]::OSVersion.Platform -ne 'Win32NT') {
-    throw '此初始化脚本适用于 Windows x64。'
-}
-$toolDir = Join-Path $PSScriptRoot '.tools'
-New-Item -ItemType Directory -Force $toolDir | Out-Null
-
-function Get-Archive([string]$Name, [string]$Url, [string]$Hash) {
-    $path = Join-Path $toolDir $Name
-    if ((Test-Path -LiteralPath $path) -and (Get-FileHash -LiteralPath $path).Hash -eq $Hash) {
-        return $path
-    }
-    $pending = "$path.$([guid]::NewGuid()).part"
-    try {
-        & curl.exe --fail --silent --show-error --location --retry 2 $Url -o $pending
-        if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $pending).Hash -ne $Hash) {
-            throw "下载失败或 SHA-256 不匹配 $Name"
+$gen = Join-Path $PSScriptRoot 'hardware\v1-usbc-9v\generator'
+if (!$KiCadBin) {
+    $bins = foreach ($version in @('9.0','10.0')) {
+        foreach ($dir in @($env:ProgramFiles, "$env:LOCALAPPDATA\Programs")) {
+            Join-Path $dir "KiCad\$version\bin"
         }
-        Move-Item -LiteralPath $pending -Destination $path -Force
-    } finally {
-        if (Test-Path -LiteralPath $pending) { Remove-Item -LiteralPath $pending }
     }
-    return $path
+    $KiCadBin = $bins | Where-Object {
+        (Test-Path -LiteralPath (Join-Path $_ 'python.exe')) -and
+        (Test-Path -LiteralPath (Join-Path $_ 'kicad-cli.exe'))
+    } | Select-Object -First 1
 }
-
-$kicad = Join-Path $toolDir 'kicad'
-$python = Join-Path $kicad 'bin/python.exe'
-$kicadReady = Join-Path $kicad '.extracted-10.0.8'
-if (-not (Test-Path -LiteralPath $kicadReady)) {
-    if (-not $SevenZip) {
-        $cmd = Get-Command 7z.exe -ErrorAction SilentlyContinue
-        if ($cmd) { $SevenZip = $cmd.Source }
+if (!$KiCadBin) { throw '未找到完整的 KiCad。请安装官方封装库并用 -KiCadBin 指定 bin 目录。' }
+$python = Join-Path $KiCadBin 'python.exe'
+$oldCli = $env:KICAD_CLI
+try {
+    $env:KICAD_CLI = Join-Path $KiCadBin 'kicad-cli.exe'
+    & $python (Join-Path $gen 'toolchain.py')
+    if ($LASTEXITCODE) { throw 'KiCad 工具链检查未通过' }
+    & $python (Join-Path $gen 'electrical_checks.py')
+    if ($LASTEXITCODE) { throw '电路检查未通过' }
+    & $python -m unittest discover -s $gen -v
+    if ($LASTEXITCODE) { throw '回归测试未通过' }
+    if ($Build) {
+        & $python (Join-Path $gen 'build_all.py')
+        if ($LASTEXITCODE) { throw '生成审阅包失败' }
     }
-    if (-not $SevenZip) {
-        $installed = Get-ItemPropertyValue 'HKLM:\SOFTWARE\7-Zip' Path -ErrorAction SilentlyContinue
-        if ($installed) { $SevenZip = Join-Path $installed '7z.exe' }
-    }
-    if (-not $SevenZip -or -not (Test-Path -LiteralPath $SevenZip -PathType Leaf)) {
-        throw '需要 7-Zip。可用 .\setup.ps1 -SevenZip 指定 7z.exe 的完整路径。'
-    }
-    $installer = Get-Archive 'kicad-10.0.8-x86_64.exe' 'https://github.com/KiCad/kicad-source-mirror/releases/download/10.0.8/kicad-10.0.8-x86_64.exe' '5652b9ed52fca4aa63ec2ec61c8bfd4fab4f6a2fbfdb441def2972b0e9b2dfc7'
-    & $SevenZip x -y -bso0 -bsp0 $installer "-o$kicad" 'bin/*' 'lib/*' 'etc/*' 'share/*' '-xr!3dmodels' '-xr!doc' '-xr!demos'
-    if ($LASTEXITCODE -ne 0) { throw 'KiCad 解包失败' }
-    New-Item -ItemType File -Force $kicadReady | Out-Null
+} finally {
+    $env:KICAD_CLI = $oldCli
 }
-
-$jre = Join-Path $toolDir 'jdk-21.0.13.1+2-jre'
-$java = Join-Path $jre 'bin/java.exe'
-$jreReady = Join-Path $jre '.extracted'
-if (-not (Test-Path -LiteralPath $jreReady -PathType Leaf) -or -not (Test-Path -LiteralPath $java -PathType Leaf)) {
-    $zip = Get-Archive 'jre21.zip' 'https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip' 'e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1'
-    if (Test-Path -LiteralPath $jreReady) { Remove-Item -LiteralPath $jreReady }
-    & tar.exe -xf $zip -C $toolDir
-    if ($LASTEXITCODE -ne 0) { throw 'JRE 解包失败' }
-    New-Item -ItemType File -Force $jreReady | Out-Null
-}
-$null = Get-Archive 'freerouting-2.1.0.jar' 'https://github.com/freerouting/freerouting/releases/download/v2.1.0/freerouting-2.1.0.jar' '2c07d58f75dac03782664081e7a58b41c25400d871a9fcf166a2ea6fe60d5def'
-
-$venv = Join-Path $PSScriptRoot '.venv'
-if (-not (Test-Path -LiteralPath $venv)) {
-    & $python -m venv --system-site-packages --without-pip $venv
-    if ($LASTEXITCODE -ne 0) { throw 'KiCad Python 虚拟环境创建失败' }
-}
-$venvPython = Join-Path $venv 'Scripts/python.exe'
-& $venvPython (Join-Path $PSScriptRoot 'hardware/v1-usbc-9v/generator/toolchain.py')
-if ($LASTEXITCODE -ne 0) { throw '工具链自检失败。已有 .venv 时，请确认它能导入 KiCad 10 的 pcbnew。' }

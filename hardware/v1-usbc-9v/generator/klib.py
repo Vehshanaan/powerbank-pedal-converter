@@ -1,135 +1,141 @@
-"""元件库辅助：立创 .kicad_sym 解析 + 统一黑盒引脚布局。
+"""Rev C-76 自包含符号库。图纸坐标以 50 mil 为网格，转换为库坐标时反转 Y。"""
+from dataclasses import dataclass
+import json
 
-坐标：符号库内 Y 向上；direction 表示引脚朝外的方向。
-所有器件在原理图中都使用本模块生成的统一符号（矩形黑盒或两引脚符号），
-避免第三方符号格式差异带来的连接问题。
-"""
-import os
-from pathlib import Path
-import re
+import design as D
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-LIBS = os.path.join(HERE, "libs")
 
-# 两引脚件：(号, 名, 端点x, 端点y, 朝外方向)
-TWO_PIN = {
-    "R": [("1", "~", 0, 5.08, "up"), ("2", "~", 0, -5.08, "down")],
-    "C": [("1", "~", 0, 5.08, "up"), ("2", "~", 0, -5.08, "down")],
-    "L": [("1", "~", 0, 5.08, "up"), ("2", "~", 0, -5.08, "down")],
-    "F": [("1", "~", 0, 5.08, "up"), ("2", "~", 0, -5.08, "down")],
-    "D": [("1", "K", 0, 5.08, "up"), ("2", "A", 0, -5.08, "down")],
-    "TP": [("1", "TP", 0, 0, "down")],
-    "DC005": [("1", "SLEEVE", 10.16, 2.54, "right"), ("2", "SWITCH", 10.16, 0, "right"),
-              ("3", "CENTER", 10.16, -2.54, "right")],
-    "MOUNT": [],
-    "TLV3011B": [
-        ("1", "OUT", 10.16, 5.08, "right"), ("2", "GND", -10.16, -5.08, "left"),
-        ("3", "IN+", -10.16, 5.08, "left"), ("4", "IN-", -10.16, 0, "left"),
-        ("5", "REF", 10.16, -5.08, "right"), ("6", "VDD", 10.16, 0, "right"),
-    ],
-    "TPS22918": [
-        ("1", "VIN", -10.16, 5.08, "left"), ("2", "GND", -10.16, 0, "left"),
-        ("3", "ON", -10.16, -5.08, "left"), ("4", "CT", 10.16, -5.08, "right"),
-        ("5", "QOD", 10.16, 0, "right"), ("6", "VOUT", 10.16, 5.08, "right"),
-    ],
-    "TPS3700": [
-        ("1", "OUTA", 10.16, 5.08, "right"), ("2", "GND", -10.16, -5.08, "left"),
-        ("3", "INA+", -10.16, 5.08, "left"), ("4", "INB-", -10.16, 0, "left"),
-        ("5", "VDD", 10.16, 0, "right"), ("6", "OUTB", 10.16, -5.08, "right"),
-    ],
-    "BAT54S": [("1", "A1", -10.16, 2.54, "left"), ("2", "K2", 10.16, 2.54, "right"),
-               ("3", "K1/A2", 0, -5.08, "down")],
-    "LM2903": [
-        ("1", "OUT1", 10.16, 5.08, "right"), ("2", "IN1-", -10.16, 5.08, "left"),
-        ("3", "IN1+", -10.16, 2.54, "left"), ("4", "GND", 10.16, -5.08, "right"),
-        ("5", "IN2+", -10.16, -2.54, "left"), ("6", "IN2-", -10.16, -5.08, "left"),
-        ("7", "OUT2", 10.16, -2.54, "right"), ("8", "VCC", 10.16, 2.54, "right"),
-    ],
-    "GND": [("1", "GND", 0, 0, "down")],
-    "REF": [("1", "K", -7.62, 2.54, "left"), ("2", "A", -7.62, -2.54, "left")],
+def mm(grid):
+    return f"{grid * 1.27:.4f}".rstrip("0").rstrip(".")
+
+
+def quote(text):
+    return json.dumps(text, ensure_ascii=False)
+
+
+def field(name, value, x, y, hidden=False):
+    visibility = "(hide yes)" if hidden else ""
+    return (f'(property "{name}" {quote(value)} (at {mm(x)} {mm(y)} 0) '
+            f'(effects (font (size 1.27 1.27)) {visibility}))')
+
+
+# 以引脚功能排布，左右两列分别从上到下；电气连接始终读 design.PARTS。
+COLUMNS = {
+    "J1": ("A6 B6 A7 B7 A8 B8 1 2", "A4B9 B4A9 A5 B5 A1B12 B1A12 3 4"),
+    "J2": ("1 3 2", ""),
+    "U1": ("1 3 2", "6 5 4"),
+    "U2": ("6 5 3 7", "4 1 2"),
+    "U3": ("5 3 4", "1 6 2"),
+    "U4": ("8 9 10 12 19 20 15 17 25 1 2 3 4", "23 24 22 13 14 18 5 6 7 11 16 21"),
 }
-# RHF0024A, TI 数据手册表 6；每个 NC 仍保留真实焊盘号。
-efuse_pins = ["NC"] * 7 + ["IN", "IN", "UVLO", "NC", "OVP", "MODE", "SHDN", "RTN",
-                          "NC", "GND", "IMON", "ILIM", "DVDT", "NC", "~FLT", "OUT", "OUT", "EP"]
-TWO_PIN["TPS26601"] = [
-    (str(i + 1), name, -12.7 if i < 12 else 12.7, 15.24 - (i if i < 12 else i - 12) * 2.54,
-     "left" if i < 12 else "right") for i, name in enumerate(efuse_pins)
-]
-for diode in ("TVS", "LED", "ZENER"):
-    TWO_PIN[diode] = TWO_PIN["D"]
+# 多个并联电源脚只指定一个驱动端。无源供电支路以网表及电气专项检查为准。
+ELECTRICAL = {
+    "U1": {"1": "input", "3": "input", "4": "open_collector", "6": "power_out"},
+    "U2": {"1": "input", "2": "output", "4": "open_collector", "5": "input", "6": "power_in"},
+    "U3": {"1": "open_collector", "3": "input", "4": "input", "5": "power_in", "6": "open_collector"},
+    "U4": {"8": "input", "9": "input", "10": "input", "12": "input", "13": "input",
+           "14": "input", "18": "output", "22": "open_collector", "23": "power_out"},
+}
 
 
-def _blocks(path):
-    txt = Path(path).read_text(encoding="utf-8")
-    out = {}
-    for m in re.finditer(r'\n  \(symbol "([^"]+)"\n', txt):
-        name = m.group(1)
-        i = m.start() + 1
-        depth, j = 0, i
-        while j < len(txt):
-            if txt[j] == "(":
-                depth += 1
-            elif txt[j] == ")":
-                depth -= 1
-                if depth == 0:
-                    break
-            j += 1
-        out[name] = txt[i:j + 1]
-    return out
+@dataclass(frozen=True)
+class Pin:
+    number: str
+    name: str
+    x: int
+    y: int
+    length: float
+    kind: str = "passive"
+
+    def render(self):
+        angle = 0 if self.x < 0 else 180
+        font = "(effects (font (size 1.016 1.016)))"
+        return (f'(pin {self.kind} line (at {mm(self.x)} {mm(-self.y)} {angle}) '
+                f'(length {mm(self.length)}) (name {quote(self.name)} {font}) '
+                f'(number {quote(self.number)} {font}))')
 
 
-def _easy_pins(block):
-    """返回 [(num, name, x, y, 朝外方向)]，坐标取 (at) 处，网格对齐到 1.27。"""
-    pins = []
-    for pm in re.finditer(
-            r'\(pin\s+\w+\s+\w+\s*\(at\s+([-\d.]+)\s+([-\d.]+)\s+(\d+)\)\s*\(length\s+[-\d.]+\)'
-            r'[\s\S]*?\(name\s+"([^"]*)"[\s\S]*?\(number\s+"([^"]*)"', block):
-        x, y, rot = float(pm.group(1)), float(pm.group(2)), int(pm.group(3))
-        d = {0: "left", 90: "down", 180: "right", 270: "up"}[rot]
-        pins.append((pm.group(5), pm.group(4), round(x / 1.27) * 1.27, round(y / 1.27) * 1.27, d))
-    return pins
+STROKE = "(stroke (width 0.254) (type default))"
 
 
-def blackbox(pins):
-    """把任意引脚集合排成矩形：左侧多的一边放左边，其余依次右、下、上。"""
-    groups = {"left": [], "right": [], "up": [], "down": []}
-    for num, name, _x, _y, d in pins:
-        groups[d].append((num, name))
-    left, right = groups["left"], groups["right"]
-    if not left and not right:
-        # 没有左右引脚：在左右两侧平均分配
-        half = (len(pins) + 1) // 2
-        left, right = [(p[0], p[1]) for p in pins[:half]], [(p[0], p[1]) for p in pins[half:]]
-        groups["up"].clear()
-        groups["down"].clear()
-    out = []
-    half_w = 10.16
-    for side, items in (("left", left), ("right", right)):
-        n = len(items)
-        for i, (num, name) in enumerate(items):
-            y = (n - 1) * 1.27 - i * 2.54
-            x = -half_w if side == "left" else half_w
-            out.append((num, name, x, y, side))
-    for side, items in (("down", groups["down"]), ("up", groups["up"])):
-        n = len(items)
-        for i, (num, name) in enumerate(items):
-            x = (n - 1) * 1.27 - i * 2.54
-            y = -half_w if side == "down" else half_w
-            out.append((num, name, x, y, side))
-    return out
+def _line(*points):
+    pts = " ".join(f"(xy {mm(x)} {mm(y)})" for x, y in points)
+    return f"(polyline (pts {pts}) {STROKE} (fill (type none)))"
 
 
-class Libraries:
-    def __init__(self):
-        self.easy = {}
-        for fn in os.listdir(LIBS):
-            if fn.endswith(".kicad_sym"):
-                self.easy.update(_blocks(os.path.join(LIBS, fn)))
+def _circle(radius):
+    return f"(circle (center 0 0) (radius {mm(radius)}) {STROKE} (fill (type none)))"
 
-    def pins(self, lib):
-        if lib.startswith("SELF:"):
-            return TWO_PIN[lib[5:]]
-        key = lib[5:]
-        if key not in self.easy:
-            raise KeyError(f"library symbol {key} not found")
-        return blackbox(_easy_pins(self.easy[key]))
+
+def _passive(kind):
+    if kind == "TP":
+        return [Pin("1", "~", -3, 0, 2)], [_circle(1)]
+    if kind == "HOLE":
+        return [], [_circle(1.6), _circle(1.1)]
+    if kind in ("D", "LED"):
+        # 左阳极右阴极。阴极竖线和 1 号焊盘同侧。
+        pins = [Pin("2", "A", -4, 0, 2.5), Pin("1", "K", 4, 0, 2.5)]
+        marks = [_line((-1.5, 1.5), (1.5, 0), (-1.5, -1.5), (-1.5, 1.5)),
+                 _line((1.5, -1.5), (1.5, 1.5))]
+        if kind == "LED":
+            for x in (-1, 0.5):
+                marks += [_line((x, -1.5), (x + 1, -2.5), (x + 0.5, -2.5)),
+                          _line((x + 1, -2), (x + 1, -2.5))]
+        return pins, marks
+    if kind == "C":
+        marks = [_line((x, -1.5), (x, 1.5)) for x in (-0.4, 0.4)]
+        length = 3.6
+    elif kind == "L":
+        marks = [f"(arc (start {mm(x - 0.6)} 0) (mid {mm(x)} {mm(0.6)}) (end {mm(x + 0.6)} 0) "
+                 f"{STROKE} (fill (type none)))" for x in (-1.8, -0.6, 0.6, 1.8)]
+        length = 1.6
+    elif kind in ("R", "F"):
+        marks = [_line((-2, 0.8), (2, 0.8), (2, -0.8), (-2, -0.8), (-2, 0.8))]
+        if kind == "F":
+            marks.append(_line((-2, 0), (2, 0)))
+        length = 2
+    else:
+        raise ValueError(f"未定义图形 {kind}")
+    return [Pin("1", "~", -4, 0, length), Pin("2", "~", 4, 0, length)], marks
+
+
+class Symbol:
+    def __init__(self, part):
+        ref = part["ref"]
+        self.name = part["lib"].split(":")[-1]
+        self.prefix = ref.rstrip("0123456789")
+        self.in_bom = "no" if self.prefix in ("H", "TP") else "yes"
+        self.box = ref in COLUMNS
+        if self.box:
+            self.pins = []
+            self.margin = 0
+            width = 8 if ref != "J2" else 5
+            for side, numbers in zip((-1, 1), COLUMNS[ref]):
+                rows = numbers.split()
+                for i, number in enumerate(rows):
+                    y = (2 * i + 1 - len(rows)) * 2
+                    self.margin = max(self.margin, abs(y) + 5)
+                    self.pins.append(Pin(number, D.PIN_NAMES[ref][number], side * (width + 4), y,
+                                         4, ELECTRICAL.get(ref, {}).get(number, "passive")))
+            w, h = mm(width), mm(self.margin - 3)
+            self.marks = [f"(rectangle (start -{w} {h}) (end {w} -{h}) {STROKE} (fill (type background)))"]
+        else:
+            self.pins, self.marks = _passive(self.name)
+            self.margin = 3 if self.name != "LED" else 4
+
+        wanted = set(part["pins"]) | {pin for r, pin in D.NC_PINS if r == ref}
+        if {p.number for p in self.pins} != wanted or len(self.pins) != len(wanted):
+            raise ValueError(f"{ref} 符号与设计引脚不一致")
+
+    def render(self, embedded):
+        name = ("RevC:" if embedded else "") + self.name
+        style = "(pin_names (offset 1.016))" if self.box else "(pin_numbers hide) (pin_names hide)"
+        return "\n".join([
+            f'(symbol {quote(name)} {style} (exclude_from_sim no) (in_bom {self.in_bom}) (on_board yes)',
+            field("Reference", self.prefix, 0, self.margin),
+            field("Value", self.name, 0, -self.margin),
+            field("Footprint", "", 0, 0, True),
+            field("Datasheet", "", 0, 0, True),
+            f'(symbol "{self.name}_0_1"', *self.marks, ')',
+            f'(symbol "{self.name}_1_1"', *(p.render() for p in self.pins), '))',
+        ])

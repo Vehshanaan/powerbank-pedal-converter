@@ -1,213 +1,172 @@
-"""从 design.py 生成 KiCad 10 原理图，并调用 check_netlist.py 自检连通性。
-
-所有器件都用本文件生成的统一符号（两引脚或矩形黑盒），引脚端点处接一段导线 + 标签。
-GND 用 global label "GND"（不叠加电源符号，避免同一坐标多重对象）。
-"""
-import os
-import subprocess
-import sys
+"""按 design.py 生成 Rev C-76 单页原理图、可编辑的项目符号库和库表。"""
+from pathlib import Path
 import uuid
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import design as D  # noqa: E402
-import klib  # noqa: E402
-import toolchain
-import footprints
-
-OUT = toolchain.PROJECT
-PROJ = "V1_USBC_9V"
-ROOT = str(uuid.uuid5(uuid.NAMESPACE_URL, "v1-usbc-9v/root"))
-LIBS = klib.Libraries()
-STUB = 6.35
+import design as D
+from klib import Symbol, field, mm, quote
+from toolchain import PROJ, ROOT
 
 
-def uid(s):
-    return str(uuid.uuid5(uuid.NAMESPACE_URL, "v1-usbc-9v/" + s))
+def uid(key):
+    return uuid.uuid5(uuid.UUID(D.ROOT_UUID), key)
 
 
-def q(v):
-    return f"{round(v, 3):g}"
+class Sheet:
+    def __init__(self):
+        self.parts = {p["ref"]: p for p in D.PARTS}
+        self.symbols = {}
+        self.items = []
+
+    def caption(self, x, y, text, size=1.5, color="29 82 100"):
+        bold = "(bold yes)" if size >= 2 else ""
+        self.items.append(
+            f'(text {quote(text)} (exclude_from_sim no) (at {mm(x)} {mm(y)} 0) '
+            f'(effects (font (size {size} {size}) {bold} (color {color} 1)) (justify left)) '
+            f'(uuid {uid("text/" + text)}))')
+
+    def panel(self, x, y, right, bottom, title):
+        self.items.append(
+            f'(rectangle (start {mm(x)} {mm(y)}) (end {mm(right)} {mm(bottom)}) '
+            f'(stroke (width 0.2) (type default) (color 100 145 154 1)) (fill (type none)) '
+            f'(uuid {uid("panel/" + title)}))')
+        self.caption(x + 3, y + 5, title, 2.2)
+
+    def wire(self, x, y, x2, y2):
+        self.items.append(
+            f'(wire (pts (xy {mm(x)} {mm(y)}) (xy {mm(x2)} {mm(y2)})) '
+            f'(stroke (width 0) (type default)) (uuid {uid(f"wire/{x}/{y}/{x2}/{y2}")}))')
+
+    def label(self, name, x, y, left=False):
+        angle, align = (180, "right") if left else (0, "left")
+        self.items.append(
+            f'(global_label {quote(name)} (shape passive) (at {mm(x)} {mm(y)} {angle}) '
+            f'(effects (font (size 1.143 1.143)) (justify {align})) (uuid {uid(f"label/{x}/{y}")}))')
+
+    def place(self, ref, x, y, skip=()):
+        p = self.parts.pop(ref)
+        s = Symbol(p)
+        if self.symbols.setdefault(s.name, s).render(True) != s.render(True):
+            raise ValueError(f"{ref} 符号名冲突：{s.name}")
+        self.items.append("\n".join([
+            f'(symbol (lib_id "RevC:{s.name}") (at {mm(x)} {mm(y)} 0) (unit 1)',
+            f'(exclude_from_sim no) (in_bom {s.in_bom}) (on_board yes) (dnp no) (uuid {D.symbol_uuid(ref)})',
+            field("Reference", ref, x, y - s.margin),
+            field("Value", p["value"], x, y + s.margin, s.name == "TP"),
+            field("Footprint", D.footprint_id(p), x, y, True),
+            field("Datasheet", "", x, y, True),
+            field("LCSC", p["lcsc"], x, y, True),
+            *(f'(pin "{pin.number}" (uuid {uid(f"pin/{ref}/{pin.number}")}))' for pin in s.pins),
+            f'(instances (project "{PROJ}" (path "/{D.ROOT_UUID}" (reference "{ref}") (unit 1)))))',
+        ]))
+        for pin in s.pins:
+            px, py = x + pin.x, y + pin.y
+            if (ref, pin.number) in D.NC_PINS:
+                self.items.append(f'(no_connect (at {mm(px)} {mm(py)}) (uuid {uid(f"nc/{ref}/{pin.number}")}))')
+            elif pin.number not in skip:
+                end = px + (3 if pin.x > 0 else -3)
+                self.wire(px, py, end, py)
+                self.label(p["pins"][pin.number], end, py, pin.x < 0)
+
+    def branch(self, ref1, ref2, x1, x2, y):
+        """水平串联，分压点或 SW 通过全局标签接到上方芯片。"""
+        net = self.parts[ref1]["pins"]["2"]
+        if self.parts[ref2]["pins"]["1" if not ref2.startswith("D") else "2"] != net:
+            raise ValueError(f"原理图布局不匹配：{ref1} 与 {ref2} 未串联")
+        self.place(ref1, x1, y, ("2",))
+        self.place(ref2, x2, y, ("2",) if ref2.startswith("D") else ("1",))
+        mid = (x1 + x2) // 2 - 3
+        self.wire(x1 + 4, y, mid, y)
+        self.wire(mid, y, x2 - 4, y)
+        self.wire(mid, y, mid, y + 3)
+        self.label(net, mid, y + 3)
+        self.items.append(
+            f'(junction (at {mm(mid)} {mm(y)}) (diameter 0) (color 0 0 0 0) (uuid {uid("j/" + ref1)}))')
+
+    def save(self, path):
+        if self.parts:
+            raise ValueError(f"原理图漏放 {sorted(self.parts)}")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        (path.parent / "sym-lib-table").write_text(
+            '(sym_lib_table (version 7)\n  (lib (name "RevC")(type "KiCad")'
+            '(uri "${KIPRJMOD}/RevC.kicad_sym")(options "")(descr ""))\n)\n', encoding="utf-8")
+        (path.parent / "RevC.kicad_sym").write_text("\n".join([
+            '(kicad_symbol_lib (version 20231120) (generator "gen_sch")',
+            *(s.render(False) for s in self.symbols.values()), ')\n',
+        ]), encoding="utf-8")
+        path.write_text("\n".join([
+            '(kicad_sch (version 20231120) (generator "gen_sch")',
+            f'(uuid {D.ROOT_UUID}) (paper "A3")',
+            '(title_block (title "USB-C 5 V to 9 V pedal supply") (rev "C-76") '
+            '(comment 1 "Review only | Do not fabricate or connect pedals"))',
+            '(lib_symbols', *(s.render(True) for s in self.symbols.values()), ')',
+            *self.items, '(sheet_instances (path "/" (page "1")))\n)\n',
+        ]), encoding="utf-8")
 
 
-def sym_name(lib):
-    return lib.replace(":", "")
+def generate(path):
+    sheet = Sheet()
+    sheet.caption(14, 17, "V1   /   USB-C  5 V    →    9 V DC   ·   单路 200 mA    ·    中心负极", 3)
+    sheet.caption(207, 17, "REV C-76    /    仅供审阅    ·    暂停投板和连接效果器", 2.25, "160 62 28")
 
+    sheet.panel(14, 25, 110, 108, "01    USB-C 输入与限流")
+    sheet.place("J1", 38, 56)
+    sheet.place("U1", 86, 53)
+    sheet.place("R1", 38, 85)
+    sheet.place("R2", 38, 100)
+    sheet.place("F1", 86, 71)
+    sheet.place("D1", 86, 85)
+    sheet.place("C1", 69, 100)
+    sheet.place("R3", 96, 100)
 
-def graphics(name):
-    if name == "SELFR":
-        return ["(rectangle (start -1.016 -2.54) (end 1.016 2.54) (stroke (width 0.254) (type default)) (fill (type none)))"]
-    if name == "SELFC":
-        return ["(polyline (pts (xy -1.778 -0.508) (xy 1.778 -0.508)) (stroke (width 0.4) (type default)) (fill (type none)))",
-                "(polyline (pts (xy -1.778 0.508) (xy 1.778 0.508)) (stroke (width 0.4) (type default)) (fill (type none)))"]
-    if name == "SELFL":
-        return ["(rectangle (start -0.762 -1.524) (end 0.762 1.524) (stroke (width 0.254) (type default)) (fill (type none)))"]
-    if name == "SELFF":
-        return ["(rectangle (start -1.016 -2.54) (end 1.016 2.54) (stroke (width 0.254) (type default)) (fill (type none)))",
-                "(polyline (pts (xy 0 -2.54) (xy 0 2.54)) (stroke (width 0.254) (type default)) (fill (type none)))"]
-    if name in ("SELFD", "SELFTVS", "SELFLED", "SELFZENER"):
-        g = ["(polyline (pts (xy -1.524 -1.27) (xy 1.524 -1.27) (xy 0 1.27) (xy -1.524 -1.27)) (stroke (width 0.254) (type default)) (fill (type none)))",
-             "(polyline (pts (xy -1.524 1.27) (xy 1.524 1.27)) (stroke (width 0.254) (type default)) (fill (type none)))"]
-        if name == "SELFTVS":
-            g.append("(polyline (pts (xy -2.032 1.905) (xy -2.032 0.635) (xy -0.762 0.635)) (stroke (width 0.254) (type default)) (fill (type none)))")
-        if name == "SELFLED":
-            g.append("(polyline (pts (xy 1.524 1.905) (xy 2.794 3.175)) (stroke (width 0.254) (type default)) (fill (type none)))")
-        return g
-    return []
+    sheet.panel(113, 25, 226, 108, "02    升压与反馈补偿")
+    sheet.branch("L1", "D3", 140, 199, 41)
+    sheet.place("U2", 169, 63)
+    sheet.place("C3", 129, 56)
+    sheet.place("C4", 129, 70)
+    sheet.place("C5", 210, 56)
+    sheet.place("C6", 210, 70)
+    sheet.branch("R5", "R4", 140, 199, 86)
+    sheet.place("R6", 140, 100)
+    sheet.place("C7", 199, 100)
 
+    sheet.panel(229, 25, 317, 108, "03    输入欠压与升压过压监测")
+    sheet.place("U3", 273, 46)
+    sheet.place("C2", 251, 61)
+    sheet.place("R7", 294, 61)
+    sheet.place("R31", 273, 74)
+    sheet.branch("R8", "R9", 251, 294, 87)
+    sheet.branch("R10", "R30", 251, 294, 100)
 
-def box_of(lib, pins):
-    if lib in ("SELF:TP", "SELF:MOUNT"):
-        return (-1.27, -1.27, 1.27, 1.27)
-    bounds = {side: (x, y) for _, _, x, y, side in pins}
-    return (bounds.get("left", (-10.16, 0))[0] + 2.54,
-            bounds["down"][1] + 2.54 if "down" in bounds else min(p[3] for p in pins) - 1.27,
-            bounds.get("right", (10.16, 0))[0] - 2.54,
-            bounds["up"][1] - 2.54 if "up" in bounds else max(p[3] for p in pins) + 1.27)
+    sheet.panel(14, 111, 172, 195, "04    独立输出保护与分级测试")
+    sheet.place("U4", 49, 155)
+    sheet.place("R20", 102, 129)
+    sheet.caption(121, 129, "首件暂不装 R20", 1.7, "160 62 28")
+    sheet.branch("R11", "R12", 102, 149, 144)
+    sheet.branch("R13", "R14", 102, 149, 158)
+    sheet.place("R15", 102, 172)
+    sheet.place("C12", 149, 172)
+    sheet.place("C11", 102, 186)
+    sheet.place("C13", 149, 186)
 
+    sheet.panel(175, 111, 317, 195, "05    输出、泄放与指示")
+    sheet.caption(183, 128, "绿灯   /   输出端有电")
+    sheet.place("R26", 202, 138)
+    sheet.place("D9", 246, 138)
+    sheet.caption(183, 151, "红灯   /   故障信号拉低")
+    sheet.place("R27", 202, 161)
+    sheet.place("D10", 246, 161)
+    sheet.place("R21", 202, 181)
+    sheet.place("J2", 300, 148)
+    sheet.caption(231, 179, "核对线缆远端中心负极、外筒正极。", 1.7)
+    sheet.caption(231, 186, "非隔离输出。指示灯不能代替测量。", 1.7)
 
-def lib_symbol(lib):
-    name = sym_name(lib)
-    pins = LIBS.pins(lib)
-    box = None if len(pins) == 2 and lib.startswith("SELF:") and name in (
-        "SELFR", "SELFC", "SELFL", "SELFF", "SELFD", "SELFTVS", "SELFLED", "SELFZENER") else box_of(lib, pins)
-    gfx = graphics(name)
-    if box:
-        gfx = [f"(rectangle (start {q(box[0])} {q(box[3])}) (end {q(box[2])} {q(box[1])}) "
-               f"(stroke (width 0.254) (type default)) (fill (type none)))"]
-    pin_lines = []
-    for num, pname, x, y, dirn in pins:
-        rot = {"left": 0, "up": 270, "right": 180, "down": 90}[dirn]
-        if lib == "SELF:TP":
-            length = 0
-        elif box:
-            length = 2.54
-        else:
-            body = {"SELFR": 2.54, "SELFF": 2.54, "SELFC": .508, "SELFL": 1.524}.get(name, 1.27)
-            length = 5.08 - body
-        pin_lines.append(f'(pin passive line (at {q(x)} {q(y)} {rot}) (length {q(length)}) '
-                         f'(name "{pname}" (effects (font (size 1.016 1.016)))) '
-                         f'(number "{num}" (effects (font (size 1.016 1.016)))))')
-    ymax = box[3] if box else 5.08
-    ymin = box[1] if box else -5.08
-    return "\n".join([
-        f'    (symbol "{name}" (exclude_from_sim no) (in_bom yes) (on_board yes)',
-        f'      (property "Reference" "U" (at 0 {q(ymax + 3.81)} 0) (effects (font (size 1.27 1.27))))',
-        f'      (property "Value" "{name}" (at 0 {q(ymin - 3.81)} 0) (effects (font (size 1.27 1.27))))',
-        '      (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))',
-        '      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))',
-        f'      (property "Description" "{lib}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))',
-        f'      (symbol "{name}_0_1"', *("        " + g for g in gfx), "      )",
-        f'      (symbol "{name}_1_1"', *("        " + p for p in pin_lines), "      )",
-        "    )",
-    ])
-
-
-def resolve(pins, want):
-    out = {}
-    for key, net in want.items():
-        hit = [p for p in pins if p[0] == key]
-        if not hit:
-            hit = [p for p in pins if p[1] == key or p[1].replace("~", "") == key]
-        if not hit:
-            raise SystemExit(f"pin {key} not found among {[p[0] + ':' + p[1] for p in pins]}")
-        out[hit[0][0]] = net
-    return out
-
-
-def main():
-    libs = sorted({p["lib"] for p in D.PARTS})
-    symbols = [lib_symbol(lib) for lib in libs]
-    lib_text = "\n".join(s.replace('(symbol "', '(symbol "Pedal:', 1) for s in symbols)
-    groups = [
-        ("USB-C current detection", "J1 U5 U6 R1 R2 R31 R32 R33 R34 C12 C13"),
-        ("Input protection and controlled start", "U1 Q1 F1 D11 D1 C1 C2 R35 R36 TP4"),
-        ("Boost converter and feedback", "U2 L1 D3 C3 C4 C5 C6 R4 R5 R6 C7 C8 D6 TP1"),
-        ("Independent voltage supervision", "U3 C9 R7 R8 R9 R10 R11"),
-        ("Output window and latched circuit breaker", "U4 R20 C10 R12 R13 R14 R15 R16 R17 R18 C11 TP5"),
-        ("Pedal output, indicators and mounting", "J2 F2 D7 C15 R19 D9 R26 D10 R27 TP2 TP3 H1 H2"),
-    ]
-    parts = {p["ref"]: p for p in D.PARTS}
-    pos, items = {}, []
-    for i, (heading, refs) in enumerate(groups):
-        x0, y0 = 12.7 + i % 3 * 270.51, 12.7 + i // 3 * 269.24
-        items.append(f'  (text "{heading}" (at {q(x0 + 5.08)} {q(y0 + 10.16)} 0) '
-                     f'(effects (font (size 3.81 3.81)) (justify left)) (uuid {uid(heading)}))')
-        x1, y1 = x0 + 262.89, y0 + 256.54
-        items.append(f'  (rectangle (start {q(x0)} {q(y0)}) (end {q(x1)} {q(y1)}) '
-                     f'(stroke (width 0.254) (type default)) (fill (type none)) (uuid {uid(heading + "/box")}))')
-        big = small = 0
-        for ref in refs.split():
-            if ref in pos:
-                raise ValueError(f"重复原理图位号 {ref}")
-            if len(LIBS.pins(parts[ref]["lib"])) > 2:
-                pos[ref] = x0 + 41.91 + big * 88.9, y0 + 53.34
-                big += 1
-            else:
-                pos[ref] = x0 + 22.86 + small % 5 * 50.8, y0 + 109.22 + small // 5 * 52.07
-                small += 1
-    if pos.keys() != parts.keys():
-        raise ValueError("原理图分区缺少器件")
-
-    for p in D.PARTS:
-        lib, name = p["lib"], sym_name(p["lib"])
-        pins = LIBS.pins(lib)
-        x, y = pos[p["ref"]]
-        # 字段避开竖直电源标签及高引脚数器件。
-        field_x = x + 8.89 if len(pins) <= 2 or any(pin[4] == "up" for pin in pins) else x
-        field_y = y - max((pin[3] for pin in pins), default=0) - 6.35 if len(pins) > 2 else y
-        s = [f'  (symbol (lib_id "Pedal:{name}") (at {q(x)} {q(y)} 0) (unit 1)',
-             f"    (exclude_from_sim no) (in_bom {'no' if lib in D.NON_ASSEMBLED else 'yes'}) (on_board yes) (dnp no)",
-             f"    (uuid {uid('sym/' + p['ref'] + '/' + name)})",
-             f'    (property "Reference" "{p["ref"]}" (at {q(field_x)} {q(field_y - 2.54)} 0) (effects (font (size 1.27 1.27))))',
-             f'    (property "Value" "{p["value"]}" (at {q(field_x)} {q(field_y)} 0) (effects (font (size 1.27 1.27))))',
-             f'    (property "Footprint" "Pedal:{footprints.name(p["unit"])}" (at {q(x)} {q(y)} 0) (effects (font (size 1.27 1.27)) (hide yes)))',
-             '    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))',
-             f'    (property "LCSC" "{p["lcsc"]}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))']
-        for pn in pins:
-            s.append(f'    (pin "{pn[0]}" (uuid {uid("pin/" + p["ref"] + "/" + name + "/" + pn[0])}))')
-        s.append(f'    (instances (project "{PROJ}" (path "/{ROOT}" (reference "{p["ref"]}") (unit 1))))')
-        s.append("  )")
-        items.append("\n".join(s))
-
-        pmap = resolve(pins, p["pins"])
-        for num, pname, px, py, dirn in pins:
-            ex, ey = x + px, y - py
-            node_id = p["ref"] + "/" + num
-            if num not in pmap:
-                items.append(f'  (no_connect (at {q(ex)} {q(ey)}) (uuid {uid("nc/" + node_id)}))')
-                continue
-            dx, dy = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}[dirn]
-            sx, sy = ex + dx * STUB, ey + dy * STUB
-            items.append(f'  (wire (pts (xy {q(ex)} {q(ey)}) (xy {q(sx)} {q(sy)})) (stroke (width 0) (type default)) '
-                         f'(uuid {uid("w/" + node_id)}))')
-            net = pmap[num]
-            rot = {"right": 0, "left": 180, "up": 90, "down": 270}[dirn]
-            just = "(justify left)" if rot in (0, 90) else "(justify right)"
-            items.append(f'  (global_label "{net}" (shape passive) (at {q(sx)} {q(sy)} {rot}) '
-                         f'(effects (font (size 1.016 1.016)) {just}) (uuid {uid("l/" + node_id)}))')
-
-    doc = ['(kicad_sch (version 20231120) (generator "gen_sch")',
-           f'  (uuid {ROOT})', '  (paper "A1")',
-           '  (title_block (title "V1 USB-C to 9V pedal supply - engineering review") (rev "C"))',
-           '  (lib_symbols', lib_text, '  )', *items,
-           '  (sheet_instances (path "/" (page "1")))', ')']
-    toolchain.prepare_project()
-    footprints.install()
-    (OUT / "Pedal.kicad_sym").write_text(
-        '(kicad_symbol_lib (version 20231120) (generator "gen_sch")\n'
-        + "\n".join(symbols) + "\n)\n", encoding="utf-8")
-    (OUT / "sym-lib-table").write_text(
-        '(sym_lib_table (version 7) (lib (name "Pedal")(type "KiCad")'
-        '(uri "${KIPRJMOD}/Pedal.kicad_sym")(options "")(descr "")))\n', encoding="utf-8")
-    path = OUT / (PROJ + ".kicad_sch")
-    path.write_text("\n".join(doc) + "\n", encoding="utf-8")
-    print("wrote", path, "libs", len(libs), "parts", len(D.PARTS), "items", len(items))
-    net_path = os.path.join(OUT, PROJ + "_netlist.net")
-    subprocess.run([toolchain.kicad_cli(), "sch", "export", "netlist", "--format",
-                    "kicadsexpr", "-o", net_path, path], check=True)
-    subprocess.run([sys.executable, os.path.join(HERE, "check_netlist.py"), net_path], check=True)
+    sheet.panel(14, 198, 232, 219, "06    测试点与安装孔")
+    for i in range(1, 7):
+        sheet.place(f"TP{i}", 33 + (i - 1) * 26, 212)
+    for i in range(1, 5):
+        sheet.place(f"H{i}", 180 + (i - 1) * 14, 210)
+    sheet.save(Path(path))
 
 
 if __name__ == "__main__":
-    main()
+    generate(ROOT / PROJ / f"{PROJ}.kicad_sch")

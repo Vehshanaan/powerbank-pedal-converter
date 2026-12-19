@@ -1,36 +1,63 @@
-# 充电宝 USB-C 转效果器 9 V 电源板
+# 充电宝给单块效果器供电
 
-**Rev C 工程候选，暂停生产投板和真实效果器联调。** 设计目标为给一块中心负极、9 V DC、连续电流 ≤200 mA 的效果器供电，无内置电池。工程已实现输入受控启动、独立过压/欠压隔离、过载锁断和可独立测试的输出级。型号兼容性和保护动作仍需样板实测。
+一端接 5 V USB-C 充电宝，另一端接一块 **9 V 直流、中心负极**的效果器。目标是插电自动启动，单口连续负载最高 200 mA，无内置电池。
 
-## 使用条件
+> [!WARNING]
+> **两款候选板均仅供工程审阅，暂停投板、上电和接入效果器。** 请按丝印和尺寸选定一行，整套使用同一提交的 PCB、BOM、贴片坐标、外壳和验收计划。两版电路及机械尺寸不同，不能混用。
 
-选择明确支持 5 V Type-C 1.5 A / 3 A 广播的充电宝和 C–C 线。普通 USB-A 转接线、默认电流广播不放行。输出需要适配的 5.5 × 2.1 mm 双公头直通线，首件须核实远端中心负极。输出与输入共地。
+| 板面丝印及尺寸 | 工程与构建入口 | 审阅资料 | 验收 |
+| --- | --- | --- | --- |
+| `REV C-76` · 76 × 32 mm | [根目录工程](hardware/v1-usbc-9v/) · KiCad 9 | [审阅目录](hardware/v1-usbc-9v/release/) | [C-76 验收计划](docs/06-测试与验收/20261219%20测试与验收步骤.md) |
+| `REV C` · 56 × 30 mm | [variants/rev-c](variants/rev-c/README.md) · KiCad 10 | [完整工程 ZIP](variants/rev-c/hardware/v1-usbc-9v/RevC-engineering.zip) | [Rev C 首件验收](variants/rev-c/docs/06-测试与验收/20261211%20Rev%20C%20首件验收.md) |
 
-通过首件验收后，断电接好效果器再插入充电宝。绿灯 OUT 取自输出端，红灯 FAULT 来自保护器，可在启动或故障时亮起。持续红灯或输出异常时断开 USB，移除负载并查明原因，待电容放电后再试。两灯均灭时，检查供电广播、线缆和充电宝小电流模式。当前请仅按台架计划使用假负载。
+[两版电路与保护差异](PROGRESS.md) · 下文仅适用于 **Rev C-76**。构建 56 mm 板时，请先进入 `variants/rev-c/`，使用该目录下的 `setup.ps1` 和生成器。
 
-## 交付与验证
+## Rev C-76 工程概览
 
-- [工程候选包](hardware/v1-usbc-9v/RevC-engineering.zip)包含 KiCad 工程、原理图、顶面位号图、制造和 SMT 文件、外壳、验收文档及检查报告。
-- [电路与阈值](docs/03-原理设计/20261211%20Rev%20C%20设计与阈值.md) · [打样与外壳](docs/05-PCB与下单/20261211%20Rev%20C%20打样与外壳.md) · [首件验收](docs/06-测试与验收/20261211%20Rev%20C%20首件验收.md) · [进度](PROGRESS.md)
-- [外壳 CAD](hardware/v1-usbc-9v/enclosure/rev-c.scad)、[装配预览](hardware/v1-usbc-9v/enclosure/rev-c-assembly.png)及两个可打印 STL 对应 56 × 30 mm 板。两枚螺钉固定 PCB，另两枚从侧面锁盖，四枚均为 M2.5 × 8 mm。旧 `release/` 和旧 KiCad 板不对应 Rev C。
+尚未打样或实测。首件计划不装 R20，先在受控台架上分别用假负载验证升压和输出保护。不能依据绿灯或 DRC 报告判断设备安全。
 
-## 在 Windows x64 复现
+[原理图 PDF](hardware/v1-usbc-9v/release/schematic.pdf) · [位号及测试点](hardware/v1-usbc-9v/release/assembly.svg) · [外壳模型](hardware/v1-usbc-9v/enclosure/) · [验收计划](docs/06-测试与验收/20261219%20测试与验收步骤.md) · [设计文档](docs/README.md)
 
-在仓库根目录运行以下 PowerShell 命令。首次运行需要 7-Zip、网络和本地磁盘空间。脚本从官方发布下载约 1.1 GB，验证 SHA-256，解包到 `.tools/`，以 KiCad 自带 Python 创建 `.venv/`。可用 `-SevenZip` 指定已有的 `7z.exe`。
+![Rev C-76 裸板顶视图，左侧 USB-C 输入，右侧 DC 输出](hardware/v1-usbc-9v/release/preview.png)
+
+## 适用边界
+
+| 项目 | 本版设计条件 |
+| --- | --- |
+| 输入 | 限已确认可持续提供 5 V、宣告至少 1.5 A 的 USB-C 充电宝。板上有两路 Rd，不识别电流广告或协商 PD，不能接固定高压或诱骗线 |
+| 输出 | 目标 9 V，5.5 × 2.1 mm 直通线。J2 的 3 脚接地、1 脚为正，2 脚留空。仍须实测插座与线缆远端的极性和机械配合 |
+| 设备 | 输入输出共地，限单块。排除中心正、12/18 V、需要交流或启动电流未知的设备。低负载下充电宝可能自动关机 |
+| 保护 | 输入串联保险、反向隔离二极管与限流开关，独立监视升压和输入欠压，输出 eFuse 分开切断。200 mA 是负载设计目标，过流锁断点待测 |
+
+## 查看工程
+
+- [KiCad 工程](hardware/v1-usbc-9v/V1_USBC_9V/) 包含原理图、双层板、规则和项目库。[设计源](hardware/v1-usbc-9v/generator/) 定义电路、封装与手工走线。
+- [审阅包](hardware/v1-usbc-9v/release/) 包含 Gerber、分孔钻孔、三套配对的 BOM/CPL、预览、检查报告和校验清单。请先读[板厂与装配复核](docs/05-PCB与下单/20261219%20制造与装配复核.md)。
+- [进度和阻断项](PROGRESS.md) 区分了静态检查、资料冲突和待实测项。
+
+## 从源码重建
+
+实测环境为 Debian 13、KiCad 9.0.2 及同版官方封装库，使用能导入 `pcbnew` 的 Python 3。构建无需 Java、Freerouting、pip 或联网。KiCad 10 和 Windows 的兼容路径尚未实机验证。
+
+```bash
+cd hardware/v1-usbc-9v/generator
+/usr/bin/python3 toolchain.py
+/usr/bin/python3 electrical_checks.py
+/usr/bin/python3 -m unittest discover -v
+/usr/bin/python3 build_all.py
+```
+
+Windows 安装带 Python 和官方封装库的 KiCad 后，从仓库根目录执行以下命令。默认只检查依赖和运行测试，`-Build` 追加整板重建。
 
 ```powershell
 .\setup.ps1
-.\.venv\Scripts\python.exe hardware/v1-usbc-9v/generator/build_all.py
+.\setup.ps1 -Build
+# 非标准安装路径示例
+.\setup.ps1 -KiCadBin 'D:\KiCad\9.0\bin' -Build
 ```
 
-设计和封装与已复核版本匹配时会回注该版 Freerouting 2.1.0 的参考会话，并重新执行所有校验。加 `--reroute` 可强制重新布线；`--record-route` 只在新走线通过完整检查后保存参考会话。每次构建都会在 `hardware/v1-usbc-9v/build/run-*/` 创建独立工程。打开其中的 `V1_USBC_9V/V1_USBC_9V.kicad_pro` 可查看原理图、PCB 和工程库。该目录还有 ERC、DRC 报告；`route/fr.log` 记录本次布线。网表、ERC、含原理图对比的 DRC 和文件导出都通过后，才会生成 `review-*/`，内含审阅用 Gerber、钻孔、BOM 与坐标。测试点属于裸铜焊盘，BOM 和坐标只收录实际器件。
+如需指定 CLI 或封装库，可设置 `KICAD_CLI`、`KICAD_FOOTPRINT_DIR`。单独执行 `release.py` 可复核现有工程并更新审阅包。构建和出包都先写入临时目录，通过后整目录替换生成物。**本地笔记、手改工程和实测记录请保存在这两个生成目录之外。** 每次生成的 UUID、时间戳和报告摘要会变化。
 
-已有工具链可用 `KICAD_CLI`、`KICAD10_FOOTPRINT_DIR`、`FREEROUTING_JAVA` 和 `FREEROUTING_JAR` 指定路径。运行构建的 Python 必须能导入 KiCad 10 的 `pcbnew`。本项目验证过的版本为 KiCad 10.0.8、Temurin JRE 21 和 Freerouting 2.1.0。依赖检查命令如下。
+可选外壳检查需要 OpenSCAD，运行 `python3 hardware/v1-usbc-9v/enclosure/check_fit.py`。模型尚未打印，图中只示意端口、灯位和装配方向。
 
-```powershell
-.\.venv\Scripts\python.exe hardware/v1-usbc-9v/generator/toolchain.py
-.\.venv\Scripts\python.exe hardware/v1-usbc-9v/generator/electrical_checks.py
-.\.venv\Scripts\python.exe hardware/v1-usbc-9v/generator/test_regressions.py -v
-```
-
-对某次构建单独运行 `check_netlist.py`、`geometry_check.py` 或 `release.py` 时，将 `PEDAL_BUILD_DIR` 设为该次 `run-*` 的完整路径。历史目录 `hardware/v1-usbc-9v/release/` 来自旧电路，不能用于本次设计。
+<img src="hardware/v1-usbc-9v/enclosure/exploded.jpg" width="500" alt="绝缘外壳、板卡及上盖的分解示意图">

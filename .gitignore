@@ -1,10 +1,14 @@
 __pycache__/
-.venv/
-.tools/
-hardware/*/build/
 *.pyc
 hardware/*/generator/_vendor/
 hardware/*/route/*.log
 hardware/*/route/*.ses
 hardware/*/route/*.dsn
 hardware/*/build.log
+*.kicad_prl
+*.kicad_sch.lck
+*.kicad_pcb.lck
+*-backups/
+hardware/*/.build-*/
+hardware/*/.review-*/
+hardware/*/.previous-*/
