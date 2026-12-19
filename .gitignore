@@ -1,4 +1,7 @@
 __pycache__/
+.venv/
+.tools/
+hardware/*/build/
 *.pyc
 hardware/*/generator/_vendor/
 hardware/*/route/*.log

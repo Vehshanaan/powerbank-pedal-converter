@@ -4,6 +4,7 @@
 退出码 0 = OK，1 = 不一致。
 """
 import os
+from pathlib import Path
 import re
 import sys
 
@@ -11,8 +12,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import design as D  # noqa: E402
 import klib  # noqa: E402
+import toolchain
 
-DEFAULT = os.path.normpath(os.path.join(HERE, "..", "V1_USBC_9V", "V1_USBC_9V_netlist.net"))
+DEFAULT = toolchain.NETLIST
 
 
 def _match_paren(text, start):
@@ -28,7 +30,7 @@ def _match_paren(text, start):
     return -1
 
 
-def parse_nets(text):
+def parse_nets(text, *, marked_nc_only=False):
     """返回 {网络名(去掉前导/): {(ref, pin)}}。"""
     m = re.search(r"^[ \t]*\(nets[ \t]*$", text, re.M)
     if not m:
@@ -44,8 +46,16 @@ def parse_nets(text):
         key = name.group(1).lstrip("/")
         nodes = {(a.group(1), a.group(2)) for a in
                  re.finditer(r'\(node\s*\(ref "([^"]+)"\)\s*\(pin "([^"]+)"\)', sub)}
+        if marked_nc_only and not (key.startswith("unconnected-") and len(nodes) == 1
+                                   and re.search(r'\(pintype "(?:[^"]+\+)?no_connect"\)', sub)):
+            continue
         nets.setdefault(key, set()).update(nodes)
     return nets
+
+
+def no_connect_names(path):
+    nets = parse_nets(path.read_text(encoding="utf-8"), marked_nc_only=True)
+    return {node: name for name, nodes in nets.items() for node in nodes}
 
 
 def expected_nets():
@@ -62,9 +72,8 @@ def expected_nets():
     return expected
 
 
-def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT
-    text = open(path, encoding="utf-8").read()
+def check(path):
+    text = Path(path).read_text(encoding="utf-8")
     found = parse_nets(text)
     expected = expected_nets()
     ok = True
@@ -73,13 +82,24 @@ def main():
         if got != want:
             ok = False
             print(f"MISMATCH {net}: missing {sorted(want - got)} extra {sorted(got - want)}")
+    libs = klib.Libraries()
+    all_pins = {(p["ref"], pin[0]) for p in D.PARTS for pin in libs.pins(p["lib"])}
+    unused = all_pins - set().union(*expected.values())
+    marked = parse_nets(text, marked_nc_only=True)
     for name, nodes in sorted(found.items()):
-        if name.startswith("unconnected-") or (name.startswith("Net-(") and name not in expected):
+        if name in expected:
+            continue
+        if name in marked and len(nodes) == 1 and nodes <= unused:
+            unused.difference_update(nodes)
+        else:
             ok = False
             print(f"STRAY {name}: {sorted(nodes)}")
+    if unused:
+        ok = False
+        print(f"MISSING no_connect: {sorted(unused)}")
     print(f"{'OK' if ok else 'FAILED'}: {len(expected)} nets / {len(found)} nets in netlist")
     return 0 if ok else 1
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(check(sys.argv[1] if len(sys.argv) > 1 else DEFAULT))

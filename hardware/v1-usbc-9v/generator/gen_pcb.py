@@ -1,98 +1,71 @@
-"""从 design.py 生成 KiCad PCB（.kicad_pcb），并用 Freerouting 自动布线。
+"""从 design.py 和封装库生成待布线的 KiCad PCB。
 
 流程：
   1. 解析 design.py 的器件表；按功能分区给出每个器件的位置与旋转。
   2. 加载封装（KiCad 官方库 / 立创库），把引用号、值、LCSC 写入字段。
   3. 每对 (ref, pin) 用网名建 NETINFO_ITEM 并设置到焊盘上 —— 连通性以本表为准，不依赖原理图标签。
   4. 校验：每个焊盘都有网络或属于"允许悬空"列表。
-  5. 导出 DSN -> Freerouting -> 回注 SES -> 覆铜 -> 保存。
+  5. 预布 CC 和补偿引线，保存工程。自动布线和铺铜由 build_all.py 执行。
 """
+import math
 import os
-import re
-import subprocess
 import sys
-import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import design as D  # noqa: E402
+import toolchain
+import footprints
+import check_netlist
 
 import pcbnew  # noqa: E402
 
-OUT = os.path.normpath(os.path.join(HERE, "..", "V1_USBC_9V"))
+OUT = toolchain.PROJECT
 PROJ = "V1_USBC_9V"
-FP_LIBS = r"D:/Tools/Other/kicad-libs/footprints"
-EASY = os.path.join(HERE, "libs", "easyeda_lcsc.pretty")
-FR = r"D:/Tools/Other/freerouting/cli/freerouting-cli.exe"
 MM = pcbnew.FromMM
 
-# 封装 -> 库目录
-FP_DIR = {
-    "R_0603_1608Metric": "Resistor_SMD.pretty",
-    "R_2512_6332Metric": "Resistor_SMD.pretty",
-    "C_0603_1608Metric": "Capacitor_SMD.pretty",
-    "C_0805_2012Metric": "Capacitor_SMD.pretty",
-    "C_1206_3216Metric": "Capacitor_SMD.pretty",
-    "Fuse_1812_4532Metric": "Fuse.pretty",
-    "D_SMA": "Diode_SMD.pretty",
-    "D_SMB": "Diode_SMD.pretty",
-    "D_SOD-123": "Diode_SMD.pretty",
-    "SOT-23": "Package_TO_SOT_SMD.pretty",
-    "SOIC-8_3.9x4.9mm_P1.27mm": "Package_SO.pretty",
-    "L_Bourns-SRN4018": "Inductor_SMD.pretty",
-    "LED_0603_1608Metric": "LED_SMD.pretty",
-    "TestPoint_Pad_D1.0mm": "TestPoint.pretty",
-}
-EASY_FP = {
-    "TYPE-C-31-M-12": "USB-C_SMD-TYPE-C-31-M-12_1",
-    "DC-005-TH": "DC-IN-TH_DC005",
-    "WSON-6-1EP_2x2mm_P0.65mm": "QFN-6_L2.0-W2.0-P0.65-TL-EP",
-}
 
-# 布局（mm，x, y, 旋转）。上排 y≈25 为主功率路径，下排 y≈52 为检测与控制。
+# 固定板框，原点为左上角。两个接口分别朝向短边。
+WIDTH, HEIGHT = 56.0, 30.0
 PLACE = {
-    "J1": (13, 28, 0),
-    # CC 下拉电阻贴近 J1 的 A5/B5 焊盘，短接到 GND，避免长距离并行
-    # CC 下拉横放在 J1 正上方，A5/B5 短距离上引，GND 直接落在 J1 外壳地焊盘之间
-    # R2 放在 B5(14.75,25.53) 正上方，CC2 只需一段垂直短线；R1 对应 A5
-    "R1": (11.75, 18.0, 90), "R2": (14.75, 18.5, 90),
-    "F1": (27, 25, 0), "D1": (36, 25, 0), "C1": (43, 25, 0), "C2": (46, 31, 0),
-    "Q1": (51, 25, 90), "R3": (51, 32, 0), "D2": (51, 38, 0),
-    "L1": (56, 25, 0), "D3": (63.5, 25, 0),
-    "U2": (56, 34.5, 0), "C3": (44, 34, 0), "C4": (47, 43, 0),
-    "R5": (61, 34, 90), "R4": (67, 37, 90), "R6": (61, 40, 0), "C7": (66, 40, 0), "C8": (70, 40, 0),
-    "Q6": (66, 30, 0),
-    "C5": (70, 25, 0), "C6": (75, 25, 0), "D6": (82.5, 25, 0),
-    "U3": (75, 31, 0), "R7": (75, 18, 0), "C9": (80, 18, 0),
-    "Q2": (92, 25, 0), "R21": (88, 33, 0), "D5": (92, 33, 90), "Q3": (96, 31, 0), "R23": (100, 31, 0), "R27": (104, 31, 0),
-    "F2": (98, 25, 0), "D7": (105.5, 25, 0), "C15": (111.5, 25, 0), "J2": (125, 25, 0),
-    # 下排：UV / OV / OC
-    "U4": (50, 58, 0), "C10": (41, 64, 90), "R8": (41, 57, 0), "R9": (41, 70, 0), "C11": (45.5, 70, 0),
-    "D4": (57.5, 58, 0), "R10": (57.5, 64, 0),
-    "R11": (66, 58, 0), "R12": (66, 64, 0), "C12": (70.5, 58, 0),
-    "R13": (45.5, 52, 90), "R14": (49.5, 52, 90), "R15": (53.5, 52, 90),
-    "U6": (82, 58, 0), "C13": (72, 64, 90), "R16": (87, 52, 0), "R17": (76, 52, 90), "R18": (91, 64, 0),
-    "R19": (86, 70, 0), "C14": (90.5, 70, 0), "R20": (95, 52, 0), "R28": (95, 58, 0),
-    "D8": (104, 52, 0), "R24": (76, 64, 0), "R25": (104, 58, 0),
-    "TP1": (100, 71, 0), "TP2": (104, 71, 0),
-    "D9": (30, 58, 0), "R26": (34, 58, 0), "D10": (30, 64, 0),
-}
-
-# 允许悬空的引脚（外壳、未用信号）
-NC_PINS = {
-    ("J1", "A5"), ("J1", "B5"), ("J1", "A6"), ("J1", "A7"), ("J1", "B6"), ("J1", "B7"),
-    ("J1", "A8"), ("J1", "B8"), ("J2", "3"), ("U3", "3"),
+    "H1": (3.5, 3.5, 0), "H2": (52.5, 26.5, 0),
+    "J1": (4.58, 15, 270), "J2": (44.5, 12.65, 180),
+    "R1": (10.4, 13.75, 0), "R2": (10.4, 16.75, 0),
+    "U5": (14.45, 16.55, 0), "U6": (4.5, 23.5, 0), "Q1": (6.3, 27.25, 180),
+    "R31": (8.9, 1.45, 0), "R32": (9.75, 11.5, 0), "R33": (3.3, 27.05, 90),
+    "R34": (10.25, 27.7, 0), "R35": (1.3, 22, 90), "R36": (13.1, 23.25, 90),
+    "C12": (10.1, 9.6, 0), "C13": (9.9, 20.7, 0),
+    "F1": (10.6, 5.1, 0), "D11": (17.7, 4.6, 180), "D1": (25.6, 3.25, 0),
+    "C1": (13.25, 10, 90), "U1": (16.55, 10.9, 0), "C2": (17.5, 13.6, 0),
+    "U2": (24, 15, 0), "L1": (25.475, 9.4, 0), "D3": (29, 15.65, 180),
+    "C3": (20.9, 8.45, 90), "C4": (24.2, 12.75, 180), "C5": (28, 18.65, 180),
+    "C6": (31.6, 20.5, 90), "D6": (29.9, 26.1, 180),
+    "R4": (20.5, 11.25, 0), "R5": (20.85, 13.15, 0), "R6": (20.8, 15, 180),
+    "C7": (18.6, 17.5, 90), "C8": (21.7, 17.55, 0),
+    "U3": (19.9, 23, 0), "C9": (23.05, 22.8, 90), "R7": (17.1, 20.3, 0),
+    "R8": (14.55, 20.05, 90), "R9": (17.75, 26.1, 0), "R10": (21.4, 26.1, 180),
+    "R11": (24, 26.05, 90),
+    "U4": (35.7, 13, 0), "C10": (32.05, 11.5, 90),
+    "R12": (34.1, 19.1, 90), "R13": (36.1, 19.6, 90),
+    "R14": (38.3, 19.6, 90), "R15": (40.1, 21.45, 90),
+    "R16": (36.4, 8.6, 0), "R17": (42.75, 22.5, 0), "R18": (42.65, 20.55, 0),
+    "C11": (37.05, 6.75, 0), "F2": (41.8, 6, 0),
+    "D7": (49.2, 4.9, 0), "C15": (47.3, 21.6, 0), "R19": (51.7, 8.15, 0),
+    "D9": (44.4, 24.25, 0), "R26": (44.4, 26.1, 0),
+    "D10": (36.2, 24, 0), "R27": (36.2, 26.1, 0),
+    "R20": (34.0, 5.75, 90), "TP5": (36.25, 3.15, 0),
+    "TP1": (32, 8.1, 0), "TP2": (50.8, 22, 0),
+    "TP3": (26.8, 23.1, 0), "TP4": (13.0, 2.0, 0),
 }
 
 
 def load_fp(name):
-    if name in EASY_FP:
-        p = os.path.join(EASY, EASY_FP[name] + ".kicad_mod")
-    else:
-        p = os.path.join(FP_LIBS, FP_DIR[name], name + ".kicad_mod")
-    fp = pcbnew.FootprintLoad(os.path.dirname(p), os.path.basename(p)[:-len(".kicad_mod")])
+    p = toolchain.PROJECT / "Pedal.pretty"
+    entry = footprints.name(name)
+    fp = pcbnew.FootprintLoad(str(p), entry)
     if fp is None:
         raise SystemExit(f"cannot load footprint {name} from {p}")
+    fp.SetFPID(pcbnew.LIB_ID("Pedal", entry))
     return fp
 
 
@@ -110,16 +83,9 @@ def build_board():
     ds = board.GetDesignSettings()
     ds.m_MinClearance = pcbnew.FromMM(0.15)
     ds.m_TrackMinWidth = pcbnew.FromMM(0.15)
-    try:
-        nc = board.GetDesignSettings().GetDefaultNetclass()
-        nc.SetClearance(pcbnew.FromMM(0.15))
-        nc.SetTrackWidth(pcbnew.FromMM(0.25))
-        nc.SetViaDiameter(pcbnew.FromMM(0.6))
-        nc.SetViaDrill(pcbnew.FromMM(0.3))
-    except Exception as e:  # noqa: BLE001
-        print("netclass warn:", e)
 
     nets = {}
+    nc_names = check_netlist.no_connect_names(toolchain.NETLIST)
     for name in D.POWER_NETS + sorted({n for p in D.PARTS for n in p["pins"].values()} - set(D.POWER_NETS)):
         ni = pcbnew.NETINFO_ITEM(board, name)
         board.Add(ni)
@@ -145,48 +111,99 @@ def build_board():
         fp = load_fp(p["unit"])
         fp.SetReference(ref)
         fp.SetValue(p["value"])
+        fp.SetField("LCSC", p["lcsc"])
+        fp.GetField("LCSC").SetVisible(False)
         fp.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y)))
         fp.SetOrientationDegrees(rot)
         board.Add(fp)          # 先加入板子，FindPadByNumber 才会作用于本实例
-        for pin, net in p["pins"].items():
-            pad = fp.FindPadByNumber(pin)
-            if pad is None:
-                raise SystemExit(f"{ref}: pad {pin} not found in {p['unit']}")
-            pad.SetNet(nets[net])
-
-    # 校验：每个焊盘都有网络，或在 NC 名单里
-    bad = []
-    for fp in board.GetFootprints():
-        nums = []
+        seen = set()
         for pad in fp.Pads():
-            if pad.GetNumber():
-                nums.append(pad.GetNumber())
-        for num in nums:
-            pad = fp.FindPadByNumber(num)
-            if pad.GetNetCode() == 0 and (fp.GetReference(), num) not in NC_PINS:
-                bad.append(f"{fp.GetReference()}.{num}")
-    if bad:
-        raise SystemExit("unassigned pads: " + ", ".join(bad))
+            num = pad.GetNumber()
+            if num in p["pins"]:
+                pad.SetNet(nets[p["pins"][num]])
+                seen.add(num)
+            elif (ref, num) in nc_names:
+                # KiCad 为带 no_connect 的引脚分配唯一名称，供原理图/PCB 对比。
+                nc = pcbnew.NETINFO_ITEM(board, nc_names[(ref, num)])
+                board.Add(nc)
+                pad.SetNet(nc)
+            elif num:
+                raise SystemExit(f"{ref}.{num}: unassigned pad")
+        missing = p["pins"].keys() - seen
+        if missing:
+            raise SystemExit(f"{ref}: missing pads {sorted(missing)}")
+    def route(ref, pin, other, terminal, width, corners=()):
+        start = board.FindFootprintByReference(ref).FindPadByNumber(pin)
+        end = board.FindFootprintByReference(other).FindPadByNumber(terminal)
+        if start.GetNetCode() != end.GetNetCode():
+            raise ValueError(f"预布线网络不符 {ref}.{pin} -> {other}.{terminal}")
+        points = [start.GetPosition(), *(pcbnew.VECTOR2I(MM(x), MM(y)) for x, y in corners), end.GetPosition()]
+        for a, b in zip(points, points[1:]):
+            track = pcbnew.PCB_TRACK(board)
+            track.SetLayer(pcbnew.F_Cu)
+            track.SetStart(a)
+            track.SetEnd(b)
+            track.SetWidth(MM(width))
+            track.SetNetCode(start.GetNetCode())
+            track.SetLocked(True)
+            board.Add(track)
+
+    route("J1", "A5", "R1", "1", 0.20)
+    route("J1", "B5", "R2", "1", 0.20)
+    route("U2", "2", "R6", "1", 0.20)
+    route("U2", "4", "D3", "2", 0.30)
+    route("L1", "2", "D3", "2", 0.40)
+    route("U1", "6", "C3", "1", 0.45, [(18.2375, 9.4)])
+    route("C3", "1", "L1", "1", 0.45)
+    route("L1", "1", "C4", "1", 0.35, [(23.95, 11.725)])
+    route("C4", "1", "U2", "6", 0.30)
+    route("D3", "1", "C5", "1", 0.45, [(31.0, 16.6)])
+    route("U2", "3", "U2", "7", 0.25)
+    route("U2", "3", "C5", "2", 0.35, [(22.97, 16.95), (24.67, 18.65)])
+    # 显式向 DSN 传递安装孔及板边铜禁布范围。
+    def keep_clear(points):
+        zone = pcbnew.ZONE(board)
+        zone.SetLayerSet(pcbnew.LSET.AllCuMask(2))
+        zone.SetIsRuleArea(True)
+        zone.SetDoNotAllowTracks(True)
+        zone.SetDoNotAllowVias(True)
+        zone.SetDoNotAllowZoneFills(True)
+        zone.SetDoNotAllowFootprints(False)
+        zone.SetDoNotAllowPads(False)
+        poly = zone.Outline()
+        poly.NewOutline()
+        for x, y in points:
+            poly.Append(MM(x), MM(y))
+        board.Add(zone)
+
+    for ref in ("H1", "H2"):
+        x, y, _ = PLACE[ref]
+        keep_clear([(x + 3 * math.cos(i * math.tau / 32), y + 3 * math.sin(i * math.tau / 32))
+                    for i in range(32)])
+    margin = 0.42
+    for x0, y0, x1, y1 in ((0, 0, WIDTH, margin), (0, HEIGHT-margin, WIDTH, HEIGHT),
+                           (0, margin, margin, HEIGHT-margin), (WIDTH-margin, margin, WIDTH, HEIGHT-margin)):
+        keep_clear([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
+    # EP 到底面 RTN 铜岛。焊盘内 0.30 mm 过孔需要填孔盖铜。
+    via_arrays = (("U4", "RTN", [(dx, dy) for dx in (-0.55, 0.55) for dy in (-0.75, 0.75)]),
+                  ("U2", "GND", [(0, -0.38), (0, 0.38)]))
+    for ref, net, offsets in via_arrays:
+        x, y, _ = PLACE[ref]
+        for dx, dy in offsets:
+            via = pcbnew.PCB_VIA(board)
+            via.SetPosition(pcbnew.VECTOR2I(MM(x + dx), MM(y + dy)))
+            via.SetWidth(MM(0.60))
+            via.SetDrill(MM(0.30))
+            via.SetNetCode(nets[net].GetNetCode())
+            via.SetLocked(True)
+            board.Add(via)
     add_outline(board)
     return board
 
 
 def add_outline(board):
-    """板框：覆盖所有封装包围盒并留 3mm 边距，圆角矩形（用直线段近似）。"""
-    box = None
-    for fp in board.GetFootprints():
-        bb = fp.GetBoundingBox(False, False)
-        if box is None:
-            box = [bb.GetPosition().x, bb.GetPosition().y,
-                   bb.GetPosition().x + bb.GetSize().x, bb.GetPosition().y + bb.GetSize().y]
-        else:
-            box[0] = min(box[0], bb.GetPosition().x)
-            box[1] = min(box[1], bb.GetPosition().y)
-            box[2] = max(box[2], bb.GetPosition().x + bb.GetSize().x)
-            box[3] = max(box[3], bb.GetPosition().y + bb.GetSize().y)
-    m = pcbnew.FromMM(3)
-    x0, y0 = (box[0] - m) // pcbnew.FromMM(1) * pcbnew.FromMM(1), (box[1] - m) // pcbnew.FromMM(1) * pcbnew.FromMM(1)
-    x1, y1 = (box[2] + m + pcbnew.FromMM(1) - 1) // pcbnew.FromMM(1) * pcbnew.FromMM(1), (box[3] + m + pcbnew.FromMM(1) - 1) // pcbnew.FromMM(1) * pcbnew.FromMM(1)
+    """口面距左右板边约 0.4 / 0.7 mm。"""
+    x0, y0, x1, y1 = 0, 0, MM(WIDTH), MM(HEIGHT)
     pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
     for i in range(4):
         seg = pcbnew.PCB_SHAPE(board)
@@ -200,7 +217,11 @@ def add_outline(board):
 
 
 def main():
-    os.makedirs(OUT, exist_ok=True)
+    if not toolchain.NETLIST.exists():
+        import gen_sch
+        gen_sch.main()
+    toolchain.prepare_project()
+    footprints.install()
     check_place()
     board = build_board()
     path = os.path.join(OUT, PROJ + ".kicad_pcb")
