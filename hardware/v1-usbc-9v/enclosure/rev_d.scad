@@ -1,4 +1,4 @@
-// Rev C-76 断电试装。XY 原点在 PCB 左下角，+Z 朝元件面，单位 mm。
+// Rev D 断电试装。XY 原点在 PCB 左下角，+Z 朝元件面，单位 mm。
 part = "exploded"; // [exploded,assembly,base,lid,interference]
 pcb_x = 76;
 pcb_y = 32;

@@ -3,15 +3,15 @@
     "GenerationSoftware": {
       "Vendor": "KiCad",
       "Application": "Pcbnew",
-      "Version": "9.0.2+dfsg-1"
+      "Version": "10.0.8"
     },
-    "CreationDate": "2026-12-19T22:34:33+00:00"
+    "CreationDate": "2026-12-21T23:47:43+08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "V1_USBC_9V",
       "GUID": "56315f55-5342-4435-9f39-562e6b696361",
-      "Revision": "rev?"
+      "Revision": "D"
     },
     "Size": {
       "X": 76.1,

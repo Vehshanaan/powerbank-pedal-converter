@@ -63,6 +63,15 @@ class ReleaseTests(unittest.TestCase):
 
         with patch.object(toolchain, "ROOT", self.root):
             release.main()
+            full = (package / "gerber" / f"{toolchain.PROJ}-F_Paste.gtp").read_text()
+            first = (package / "first-stencil" / "RevD-first-F_Paste.gtp").read_text()
+            self.assertNotIn("%TO.C,R20*%", first)
+            self.assertEqual(full.count("D03*") - first.count("D03*"), 2)
+            board = pcbnew.LoadBoard(str(pcb))
+            for damaged in (full.replace("R20*", "R21*"), full.replace("D03*", "D01*", 1),
+                            full.replace("%MOMM", "%MOIN"), first):
+                with self.assertRaisesRegex(ValueError, "钢网"):
+                    release._first_paste(damaged, board)
             original = pcb.read_bytes()
             saved = hashes()
             lines = (package / "SHA256SUMS").read_text(encoding="utf-8").splitlines()

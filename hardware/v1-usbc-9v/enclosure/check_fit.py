@@ -1,4 +1,4 @@
-"""用 OpenSCAD 检查 Rev C-76 试装壳。仅需 Python 标准库，不影响电路构建。"""
+"""用 OpenSCAD 检查 Rev D 试装壳。仅需 Python 标准库，不影响电路构建。"""
 import os
 from pathlib import Path
 import struct
@@ -12,7 +12,7 @@ def render(directory, part, *defines):
                "--export-format", "binstl", "-o", str(path), "-D", f'part="{part}"']
     for define in defines:
         command.extend(["-D", define])
-    result = subprocess.run([*command, str(Path(__file__).with_name("rev_c.scad"))],
+    result = subprocess.run([*command, str(Path(__file__).with_name("rev_d.scad"))],
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=180)
     log = result.stdout.decode("utf-8", errors="replace")
     if "WARNING:" in log or "ERROR:" in log:

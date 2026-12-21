@@ -11,6 +11,43 @@ import toolchain
 
 
 class Circuit(unittest.TestCase):
+    def test_cc_thresholds_both_orientations(self):
+        front, _ = electrical_checks.check()
+        for net in ("cc1_v", "cc2_v"):
+            lo, typ, hi = front[net]
+            self.assertAlmostEqual(typ, .657225)
+            self.assertGreater(lo, .61)
+            self.assertLess(hi, .70)
+        for pair in ((113, 113), (100, 130)):
+            with self.assertRaisesRegex(ValueError, "CC"):
+                electrical_checks.cc_window(*pair)
+
+    def test_cc_enable_and_clamp_faults(self):
+        parts = {p["ref"]: p for p in design.PARTS}
+        for ref, pin, wrong in (
+            ("U1", "3", "GND"), ("R44", "1", "VIN"), ("U5", "4", "TH1"),
+            ("U6", "6", "VIN"), ("U6", "1", "SENSE1"), ("R45", "1", "CC2"),
+            ("R43", "2", "REF2"), ("TP7", "1", "EF_FLT"), ("D4", "1", "GND"),
+        ):
+            with self.subTest(ref=ref), patch.dict(parts[ref]["pins"], {pin: wrong}):
+                with self.assertRaises(ValueError):
+                    electrical_checks.check()
+        for ref, wrong in (("U1", "TPS2553DBVR-1"), ("U1", "TPS2552DBVR"),
+                           ("U5", "TLV3012BIDBVR"), ("U6", "TLV3011IDBVR")):
+            with self.subTest(wrong=wrong), patch.dict(parts[ref], value=wrong):
+                with self.assertRaises(ValueError):
+                    electrical_checks.check()
+
+    def test_rev_d_boost_model(self):
+        front, _ = electrical_checks.check()
+        self.assertAlmostEqual(front["ccm_nominal_kHz_deg"][0], 15.12, places=2)
+        self.assertAlmostEqual(front["ccm_4u_kHz_deg"][1], 55.29, places=2)
+        bench = electrical_checks.boost_step_bench().splitlines()
+        for line in ("L1 lx sw 15u", "Cout cout 0 6.9u", "R5 vbst fb 63.4k",
+                     "R6 comp comp_rc 3.3k", "C7 comp_rc 0 10n"):
+            self.assertIn(line, bench)
+        self.assertFalse(any(line.startswith(("C8 ", "XU4 ")) for line in bench))
+
     def test_windows(self):
         front, efuse = electrical_checks.check()
         self.assertAlmostEqual(front["vbst"][1], 9.021, places=3)
@@ -49,6 +86,25 @@ class Circuit(unittest.TestCase):
 
 
 class Board(unittest.TestCase):
+    def test_same_net_via_in_mask_opening(self):
+        import gen_pcb
+        import geometry_check
+        board = gen_pcb.routed_board()
+        geometry_check._mechanical(board)
+        via = next(t for t in board.GetTracks()
+                   if isinstance(t, gen_pcb.pcb.PCB_VIA) and t.GetPosition() == gen_pcb.point(6.29, 10.55))
+        via.SetPosition(gen_pcb.point(7.25, 11.75))
+        with self.assertRaisesRegex(ValueError, "J1.4"):
+            geometry_check._mechanical(board)
+
+    def test_reject_narrow_usb_annulus_even_if_library_regresses(self):
+        import gen_pcb
+        import geometry_check
+        board = gen_pcb.Board().board
+        board.FindFootprintByReference("J1").FindPadByNumber("1").SetSize(gen_pcb.point(.9, 2))
+        with self.assertRaisesRegex(ValueError, "焊环"):
+            geometry_check._footprints(board, board)
+
     def test_board_faults(self):
         import pcbnew as pcb
         import geometry_check
@@ -78,7 +134,7 @@ class Board(unittest.TestCase):
                         board.FindFootprintByReference("D3").FindPadByNumber("1").SetNet(board.FindNet("SW"))
                     elif fault == "revision":
                         next(t for t in board.GetDrawings() if isinstance(t, pcb.PCB_TEXT)
-                             and "REV C-76" in t.GetText()).SetText("REV C")
+                             and "REV D" in t.GetText()).SetText("REV C")
                     with self.assertRaisesRegex(ValueError, expected):
                         geometry_check.check(board)
 

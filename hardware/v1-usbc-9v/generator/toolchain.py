@@ -46,7 +46,7 @@ def check():
     import design
     for part in design.PARTS:
         lib, name = design.footprint_id(part).split(":")
-        root = HERE / "libs/easyeda_lcsc.pretty" if lib == "RevC" else directory / (lib + ".pretty")
+        root = HERE / "libs/easyeda_lcsc.pretty" if lib == "RevD" else directory / (lib + ".pretty")
         if not (root / (name + ".kicad_mod")).is_file():
             raise FileNotFoundError(f"{part['ref']}: {root / name}.kicad_mod")
 

@@ -14,7 +14,7 @@ def draw(board, path):
     height = int(bottom + 228)
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 {height}" width="1680" height="{height}">',
-        '<title>Rev C-76 顶面位号图，仅供审阅。首件不装 R20。</title>',
+        '<title>Rev D 顶面位号图，仅供审阅。首件不装 R20。</title>',
         '<style>text{font-family:Arial,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}</style>',
         f'<rect width="1680" height="{height}" fill="#f7f8f6"/>',
     ]
@@ -33,7 +33,7 @@ def draw(board, path):
                      f'rx="{radius}" fill="{color}"/>')
 
     navy, gray, orange = "#112f3c", "#536b73", "#ffbd51"
-    label(80, 42, "USB-C  /  9 V DC     •     REV C-76", 19, gray)
+    label(80, 42, "USB-C  /  9 V DC     •     REV D", 19, gray)
     label(80, 91, "顶面装配定位图", 37, navy)
     label(380, 96, "正视元件面   ·   左侧 USB-C 输入   /   右侧 DC 输出", 21, gray)
     box(1254, 50, 346, 57, "#fae6e0", 8)

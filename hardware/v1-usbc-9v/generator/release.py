@@ -1,5 +1,6 @@
-"""仅为通过独立复核的 Rev C-76 工程生成审阅资料。任何失败都不得替换上一份包。"""
+"""仅为通过独立复核的 Rev D 工程生成审阅资料。任何失败都不得替换上一份包。"""
 import csv
+from collections import Counter
 import hashlib
 import json
 import math
@@ -96,7 +97,7 @@ def _reports(pcb, sch, reports):
     # 仅去掉本机工作目录，不把用户名、随机暂存路径写入资料。
     text = netlist.read_text(encoding="utf-8-sig")
     text = re.sub(r'\(source "[^"\n]*"\)', f'(source "{sch.name}")', text, count=1)
-    text = re.sub(r'\(uri "[^"\n]*[/\\]RevC\.kicad_sym"\)', '(uri "RevC.kicad_sym")', text)
+    text = re.sub(r'\(uri "[^"\n]*[/\\]RevD\.kicad_sym"\)', '(uri "RevD.kicad_sym")', text)
     netlist.write_text(text, encoding="utf-8")
     check_netlist.check(netlist)
 
@@ -104,6 +105,8 @@ def _reports(pcb, sch, reports):
 def _verify_gerbers(folder):
     job = _json(folder / f"{PROJ}-job.gbrjob")
     specs = job["GeneralSpecs"]
+    if specs["ProjectId"]["Revision"] != "D":
+        raise ValueError("Gerber job 缺少 Rev D 版本标记")
     if specs["LayerNumber"] != 2 or specs["BoardThickness"] != 1.6:
         raise ValueError("Gerber job 应为 1.6 mm 双层板")
     entries = job["FilesAttributes"]
@@ -177,12 +180,47 @@ def _verify_drill(path, holes):
         raise ValueError(f"{path.name} 钻孔缺失 {expected}")
 
 
+def _first_paste(text, board):
+    """限定 KiCad X2、mm 4.6、纯闪光的顶层锡膏，保留光圈和所有非 R20 指令。"""
+    if not all(marker in text for marker in ("%FSLAX46Y46*%", "%MOMM*%", "%TF.FileFunction,Paste,Top*%")):
+        raise ValueError("钢网单位或图层异常")
+    expected = Counter((fp.GetReference(), p.GetPosition().x, -p.GetPosition().y)
+                       for fp in board.GetFootprints() for p in fp.Pads() if p.IsOnLayer(pcbnew.F_Paste))
+
+    def flashes(source):
+        found = Counter()
+        ref = None
+        for line in source.splitlines():
+            if line.startswith("%TO.C,") and line.endswith("*%"):
+                ref = line[6:-2]
+            elif line == "%TD*%":
+                ref = None
+            elif line.startswith(("X", "Y", "G36", "G37")) or line.endswith(("D01*", "D02*", "D03*")):
+                match = re.fullmatch(r"X(-?\d+)Y(-?\d+)D03\*", line)
+                if not ref or not match:
+                    raise ValueError(f"钢网出现非预期开口 {line}")
+                found[ref, int(match[1]), int(match[2])] += 1
+        return found
+
+    if flashes(text) != expected:
+        raise ValueError("常规钢网与 PCB 的锡膏焊盘不符")
+    first, count = re.subn(r"(?m)^%TO.C,R20\*%\n(?:X-?\d+Y-?\d+D03\*\n){2}%TD\*%\n", "", text)
+    wanted = Counter({key: n for key, n in expected.items() if key[0] != "R20"})
+    if count != 1 or flashes(first) != wanted or sum(expected.values()) - sum(wanted.values()) != 2:
+        raise ValueError("首件钢网必须且只能去掉 R20 的两个开口")
+    return first
+
+
 def _fabrication(pcb, board, destination):
     folder = destination / "gerber"
     folder.mkdir()
     output = str(folder) + os.sep
     run("pcb", "export", "gerbers", "-l", ",".join(LAYERS), "-o", output, pcb)
     _verify_gerbers(folder)
+    stencil = destination / "first-stencil"
+    stencil.mkdir()
+    paste = (folder / f"{PROJ}-F_Paste.gtp").read_text(encoding="utf-8")
+    (stencil / "RevD-first-F_Paste.gtp").write_bytes(_first_paste(paste, board).encode("utf-8"))
     run("pcb", "export", "drill", "--format", "excellon", "--excellon-units", "mm",
         "--excellon-separate-th", "--excellon-oval-format", "alternate",
         "--generate-map", "--map-format", "pdf", "-o", output, pcb)
@@ -327,7 +365,7 @@ def _digest(path):
 
 
 def _manifest(destination, count, inputs):
-    (destination / "README.md").write_text(f"""# Rev C-76 设计审阅包 · 暂停投板
+    (destination / "README.md").write_text(f"""# Rev D 设计审阅包 · 暂停投板
 
 **请勿下单、上电或连接效果器。** 静态检查无法验证保护动作、实际极性、噪声、温升和器件选型。
 目标为 USB-C 5 V 输入、非隔离、9 V 中心负单口输出，额定负载目标上限 200 mA。
@@ -335,7 +373,8 @@ def _manifest(destination, count, inputs):
 - 完整装配表 {PROJ}-bom.csv 与 {PROJ}-cpl.csv 含 {count} 个位号，包含 J2 通孔件。
 - 常规 SMT 表文件名含 -smt-，共 {count - 1} 个位号，排除 J2。J1 信号脚贴片，外壳固定脚另需通孔焊接。
 - 首件 SMT 表文件名含 -first-，共 {count - 2} 个位号，同时排除 J2、R20。
-  **首件须留空 R20**，以便分开测试升压级和保护级。顶层钢网图仍含 R20 开口，需单独确认免印或遮蔽。
+  **首件须留空 R20**，以便分开测试升压级和保护级。对应钢网为 first-stencil/RevD-first-F_Paste.gtp，
+  已去掉 R20 的两个开口。gerber/ 内为含 R20 的常规版，严禁叠加两份锡膏层，须由装配方复核。
 - BOM 与 CPL 按同一变体配对。CPL 为 KiCad 绝对坐标，单位 mm，Y 轴向上，正面逆时针为正。
   尚需复核贴装库零度、取料中心、料号与极性，特别是 J1、J2、U2、U4、二极管及 LED。
 - gerber/ 内含双层铜、阻焊、丝印、顶层锡膏、板框、job、分开的 PTH 和 NPTH 钻孔文件。
@@ -343,13 +382,14 @@ def _manifest(destination, count, inputs):
 - assembly.svg 为位号索引，preview.pdf、bottom.pdf 为顶、底层走线，均从顶面俯视。
   preview.png 为 KiCad 顶视图，3D 模型可能不全。
   schematic.pdf 和 reports/ 下的 ERC、DRC 与独立网表仅供设计复核。
+- RevD-U2-load-step.cir 为 R20 留空的单级仿真输入，需另取 TI SLVM100A 模型。未运行整机仿真。
 - SHA256SUMS 覆盖本目录内除自身外的所有文件。在本目录执行 sha256sum -c SHA256SUMS 检查完整性。
   reports/inputs.sha256 为对应 KiCad 源文件摘要，需在工程目录下比对。
 
 放行前请按项目 docs/06-测试与验收/ 完成审核和受控假负载测试。不得用效果器直接试机。
 """, encoding="utf-8")
     (destination / "reports" / "inputs.sha256").write_text(
-        "".join(f"{digest}  {path.name}\n" for path, digest in inputs.items()), encoding="utf-8")
+        "".join(f"{digest}  {path.as_posix()}\n" for path, digest in inputs.items()), encoding="utf-8")
     files = sorted(p for p in destination.rglob("*") if p.is_file())
     (destination / "SHA256SUMS").write_text(
         "".join(f"{_digest(p)}  {p.relative_to(destination).as_posix()}\n" for p in files),
@@ -362,7 +402,9 @@ def export(project_dir: Path, destination: Path):
     if any(destination.iterdir()):
         raise ValueError(f"出包目录必须为空 {destination}")
     pcb, sch, pro, rules = (project_dir / f"{PROJ}.kicad_{ext}" for ext in ("pcb", "sch", "pro", "dru"))
-    inputs = {path: _digest(path) for path in (pcb, sch, pro, rules)}
+    inputs = {path: _digest(path) for path in (
+        pcb, sch, pro, rules, project_dir / "fp-lib-table", project_dir / "sym-lib-table",
+        project_dir / "RevD.kicad_sym", *sorted((project_dir / "RevD.pretty").glob("*.kicad_mod")))}
     _check_rules(pro, rules)
     electrical_checks.check()
     board = pcbnew.LoadBoard(str(pcb))
@@ -371,9 +413,10 @@ def export(project_dir: Path, destination: Path):
     count = _tables(pcb, board, destination)
     _fabrication(pcb, board, destination)
     _previews(pcb, sch, board, destination)
+    (destination / "RevD-U2-load-step.cir").write_text(electrical_checks.boost_step_bench(), encoding="ascii")
     if any(_digest(p) != digest for p, digest in inputs.items()):
         raise ValueError("出包期间工程已变更，拒绝混用不同版本")
-    _manifest(destination, count, inputs)
+    _manifest(destination, count, {p.relative_to(project_dir): d for p, d in inputs.items()})
 
 
 def main():

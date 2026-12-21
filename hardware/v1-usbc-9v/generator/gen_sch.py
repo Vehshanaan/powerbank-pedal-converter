@@ -1,4 +1,4 @@
-"""按 design.py 生成 Rev C-76 单页原理图、可编辑的项目符号库和库表。"""
+"""按 design.py 生成 Rev D 单页原理图、可编辑的项目符号库和库表。"""
 from pathlib import Path
 import uuid
 
@@ -48,12 +48,13 @@ class Sheet:
         if self.symbols.setdefault(s.name, s).render(True) != s.render(True):
             raise ValueError(f"{ref} 符号名冲突：{s.name}")
         self.items.append("\n".join([
-            f'(symbol (lib_id "RevC:{s.name}") (at {mm(x)} {mm(y)} 0) (unit 1)',
+            f'(symbol (lib_id "RevD:{s.name}") (at {mm(x)} {mm(y)} 0) (unit 1)',
             f'(exclude_from_sim no) (in_bom {s.in_bom}) (on_board yes) (dnp no) (uuid {D.symbol_uuid(ref)})',
             field("Reference", ref, x, y - s.margin),
             field("Value", p["value"], x, y + s.margin, s.name == "TP"),
             field("Footprint", D.footprint_id(p), x, y, True),
-            field("Datasheet", "", x, y, True),
+            field("Datasheet", f"https://www.lcsc.com/datasheet/{p['lcsc']}.pdf"
+                  if ref in ("J1", "J2") else "", x, y, True),
             field("LCSC", p["lcsc"], x, y, True),
             *(f'(pin "{pin.number}" (uuid {uid(f"pin/{ref}/{pin.number}")}))' for pin in s.pins),
             f'(instances (project "{PROJ}" (path "/{D.ROOT_UUID}" (reference "{ref}") (unit 1)))))',
@@ -87,16 +88,16 @@ class Sheet:
             raise ValueError(f"原理图漏放 {sorted(self.parts)}")
         path.parent.mkdir(parents=True, exist_ok=True)
         (path.parent / "sym-lib-table").write_text(
-            '(sym_lib_table (version 7)\n  (lib (name "RevC")(type "KiCad")'
-            '(uri "${KIPRJMOD}/RevC.kicad_sym")(options "")(descr ""))\n)\n', encoding="utf-8")
-        (path.parent / "RevC.kicad_sym").write_text("\n".join([
+            '(sym_lib_table (version 7)\n  (lib (name "RevD")(type "KiCad")'
+            '(uri "${KIPRJMOD}/RevD.kicad_sym")(options "")(descr ""))\n)\n', encoding="utf-8")
+        (path.parent / "RevD.kicad_sym").write_text("\n".join([
             '(kicad_symbol_lib (version 20231120) (generator "gen_sch")',
             *(s.render(False) for s in self.symbols.values()), ')\n',
         ]), encoding="utf-8")
         path.write_text("\n".join([
             '(kicad_sch (version 20231120) (generator "gen_sch")',
-            f'(uuid {D.ROOT_UUID}) (paper "A3")',
-            '(title_block (title "USB-C 5 V to 9 V pedal supply") (rev "C-76") '
+            f'(uuid {D.ROOT_UUID}) (paper "User" 420 362)',
+            '(title_block (title "USB-C 5 V to 9 V pedal supply") (rev "D") '
             '(comment 1 "Review only | Do not fabricate or connect pedals"))',
             '(lib_symbols', *(s.render(True) for s in self.symbols.values()), ')',
             *self.items, '(sheet_instances (path "/" (page "1")))\n)\n',
@@ -106,7 +107,7 @@ class Sheet:
 def generate(path):
     sheet = Sheet()
     sheet.caption(14, 17, "V1   /   USB-C  5 V    →    9 V DC   ·   单路 200 mA    ·    中心负极", 3)
-    sheet.caption(207, 17, "REV C-76    /    仅供审阅    ·    暂停投板和连接效果器", 2.25, "160 62 28")
+    sheet.caption(207, 17, "REV D    /    仅供审阅    ·    暂停投板和连接效果器", 2.25, "160 62 28")
 
     sheet.panel(14, 25, 110, 108, "01    USB-C 输入与限流")
     sheet.place("J1", 38, 56)
@@ -160,11 +161,23 @@ def generate(path):
     sheet.caption(231, 179, "核对线缆远端中心负极、外筒正极。", 1.7)
     sheet.caption(231, 186, "非隔离输出。指示灯不能代替测量。", 1.7)
 
-    sheet.panel(14, 198, 232, 219, "06    测试点与安装孔")
-    for i in range(1, 7):
-        sheet.place(f"TP{i}", 33 + (i - 1) * 26, 212)
+    sheet.place("D4", 293, 168)
+
+    sheet.panel(14, 198, 317, 247, "06    USB-C 电流广告判别    /    CC_OK_N 低有效")
+    for i, x in enumerate((44, 165)):
+        sheet.place(f"U{5+i}", x, 220)
+        sheet.place(f"R{45+i}", x, 238)
+        sheet.place(f"C{14+i}", x + 46, 238)
+        sheet.branch(f"R{40+2*i}", f"R{41+2*i}", x + 43, x + 77, 220)
+    sheet.place("R44", 286, 214)
+    sheet.caption(264, 225, "仅 5 V、1.5 A 或 3 A 广告。")
+    sheet.caption(264, 232, "U1 低有效，禁止换为 TPS2553。")
+    sheet.caption(264, 239, "无 PD 协商，无输入高压切断。")
+    sheet.panel(14, 250, 235, 272, "07    测试点与安装孔")
+    for i in range(1, 8):
+        sheet.place(f"TP{i}", 33 + (i - 1) * 24, 264)
     for i in range(1, 5):
-        sheet.place(f"H{i}", 180 + (i - 1) * 14, 210)
+        sheet.place(f"H{i}", 185 + (i - 1) * 14, 263)
     sheet.save(Path(path))
 
 
