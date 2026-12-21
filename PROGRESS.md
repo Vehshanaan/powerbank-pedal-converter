@@ -2,6 +2,14 @@
 
 2026-12-21 · **仅供审阅，暂停投板、上电与真实效果器联调。** [Issue #2](https://github.com/Vehshanaan/powerbank-pedal-converter/issues/2) 保持开放。合并基线 [f22dad4](https://github.com/Vehshanaan/powerbank-pedal-converter/tree/f22dad41d3567f19b713e6201459fc483f4d495c) 同时保存两份原工程。
 
+## 首板到手后
+
+2026-12-22 · 仍无实物数据。硬件基线为 [2b822d6](https://github.com/Vehshanaan/powerbank-pedal-converter/tree/2b822d6c12326564b85fe5bd501a090869266a28)。[本地仿真记录](hardware/v1-usbc-9v/simulation/)仅复核两路 CC 比较器与 U3 监控。ngspice 44.2 未正确执行 U1、U2 模型的门逻辑。升压阶跃、U4 保护、整板和真实供电链都待验证。
+
+1. **先断电核对实物。** 保留订单对应的提交、BOM/CPL、钢网与替代料记录。拍清正反面、REV D 丝印、R20、J2 和关键芯片，按[位号图](hardware/v1-usbc-9v/release/assembly.svg)和[验收计划 A1–A3](docs/06-测试与验收/20261221%20测试与验收步骤.md)核对。首件 R20 应留空，J2 是另装的直流输出座。若 R20 已装或连锡，先记录装配差异，不能按分段方案上电。
+2. **从未完成的验收项继续。** 复制[空白记录表](docs/06-测试与验收/20261221%20验收记录.csv)，按样品编号保存照片、读数和原始波形。保持仿真值和实测值分开。缺少限流源、独立保护、示波器或假负载时，先停在断电复查，可将板、订单和验收计划交由具备条件的工程师调试。
+3. **评审通过后分段验证。** 按计划先做 B（U4 输出保护）和 C（U2 升压），均通过后才装 R20，再做 D（整板）和 E（实际供电链）。R20 留空时，插 USB-C 测 J2 不能验证升压是否正常。首次上电不用充电宝或真实效果器。
+
 ## 取舍
 
 | 项目 | [C-76 · #4](https://github.com/Vehshanaan/powerbank-pedal-converter/tree/e658883) | [C · #3](variants/rev-c/PROGRESS.md) | Rev D |

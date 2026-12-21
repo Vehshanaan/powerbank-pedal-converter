@@ -1,0 +1,20 @@
+Rev D U3 TPS3700 with forced VIN and VBST, CTRL unloaded
+.include TPS3700_TRANS.LIB
+Vvin vin 0 PWL(0 3 1m 3 11m 4.5 40m 4.5 50m 3)
+Vbst vbst 0 PWL(0 9 12m 9 22m 10.2 24m 10.2 34m 9)
+XU3 vin uv ov ctrl ctrl 0 TPS3700_TRANS
+C2 vin 0 100n
+R7 vin ctrl 10k
+R8 vin uv 88.7k
+R9 uv 0 10k
+R31 ctrl uv 1meg
+R10 vbst ov 232k
+R30 ov 0 10k
+.tran 2u 52m 0 2u
+.meas tran in_up find v(vin) when v(ctrl)=2 rise=1 td=1m
+.meas tran boost_up find v(vbst) when v(ctrl)=2 fall=1 td=12m
+.meas tran boost_dn find v(vbst) when v(ctrl)=2 rise=1 td=24m
+.meas tran in_dn find v(vin) when v(ctrl)=2 fall=1 td=40m
+.meas tran enabled find v(ctrl) at=11.5m
+.meas tran gated find v(ctrl) at=23m
+.end

@@ -1,0 +1,29 @@
+Rev D CC compare, force CC pin voltages
+.include tlv3011b.lib
+Vf fused 0 PWL(0 0 50u 5)
+Vcc1 cc1 0 PWL(0 0.4 1m 0.4 2m 0.9 3m 0.9 4m 0.4)
+Vcc2 cc2 0 PWL(0 0 4m 0 5m 0.4 6m 0.9 7m 0.9 8m 0.4)
+R1 cc1 0 5.1k
+R2 cc2 0 5.1k
+R40 ref1 th1 113k
+R41 th1 0 127k
+R42 ref2 th2 113k
+R43 th2 0 127k
+R44 fused ok 10k
+R45 cc1 sense1 10k
+R46 cc2 sense2 10k
+C14 fused 0 100n
+C15 fused 0 100n
+XU5 th1 sense1 fused 0 ok ref1 TLV3011B
+XU6 th2 sense2 fused 0 ok ref2 TLV3011B
+.tran 1u 9m 0 1u
+.meas tran low1 find v(ok) at=0.9m
+.meas tran high1 find v(ok) at=2.9m
+.meas tran low2 find v(ok) at=4.9m
+.meas tran high2 find v(ok) at=6.9m
+.meas tran low3 find v(ok) at=8.9m
+.meas tran cc1rise find v(cc1) when v(ok)=2.5 fall=1 td=1m
+.meas tran cc1fall find v(cc1) when v(ok)=2.5 rise=1 td=3m
+.meas tran cc2rise find v(cc2) when v(ok)=2.5 fall=1 td=5m
+.meas tran cc2fall find v(cc2) when v(ok)=2.5 rise=1 td=7m
+.end

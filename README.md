@@ -7,6 +7,8 @@
 
 [原理图 PDF](hardware/v1-usbc-9v/release/schematic.pdf) · [位号和测试点](hardware/v1-usbc-9v/release/assembly.svg) · [KiCad 工程](hardware/v1-usbc-9v/V1_USBC_9V/) · [审阅包](hardware/v1-usbc-9v/release/) · [合并取舍与风险](PROGRESS.md) · [验收计划](docs/06-测试与验收/20261221%20测试与验收步骤.md)
 
+**首板到手后**先看[断电复查和待测项](PROGRESS.md#首板到手后)，另见[本地仿真与结果](hardware/v1-usbc-9v/simulation/)。首件 R20 留空时，USB-C 输入与 J2 之间的供电路径断开。
+
 ![Rev D 裸板，左侧 USB-C 输入，右侧中心负极 DC 输出](hardware/v1-usbc-9v/release/preview.png)
 
 ## 两个 Rev C 合到哪里了
