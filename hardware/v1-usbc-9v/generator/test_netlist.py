@@ -18,7 +18,7 @@ NC = '''(net (code "3") (name "unconnected-(J2-SW-Pad2)")
 CENTER = '(node (ref "J2") (pin "3") (pinfunction "CENTER") (pintype "passive"))'
 SAMPLE = f'''(export (version "E")
   (components
-    (comp (ref "J2") (value "DC005") (footprint "RevC:DC-IN-TH_DC005")
+    (comp (ref "J2") (value "DC005") (footprint "RevD:DC-IN-TH_DC005")
       (property (name "LCSC") (value "C431533"))
       (tstamps "{design.symbol_uuid("J2")}")))
   (nets
@@ -56,7 +56,7 @@ class NetlistTests(unittest.TestCase):
             (CENTER, CENTER.replace("passive", "passive+no_connect")),
             ("CENTER", "SLEEVE"),
             ("C431533", "C0"),
-            ("RevC:", "Other:"),
+            ("RevD:", "Other:"),
             (NC, NC + NC),
             (NC, NC + '(net (code "4") (name "EXTRA"))'),
             (NC, NC + ")"),

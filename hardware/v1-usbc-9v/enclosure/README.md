@@ -1,28 +1,28 @@
-# Rev C-76 外壳断电试装
+# Rev D 外壳断电试装
 
 **仅供尺寸复核。暂停投板、上电和接效果器。** 尚未打印或装配，带壳温升、阻燃、抗摔、抗拉扯、灯光辨识度和插拔寿命均待验证。端口保留直头包胶开口，无法防水、防尘或防止细小金属异物进入。
 
 ![上盖、示意 PCB 与下壳的分解图](exploded.jpg)
 
-上图根据 OpenSCAD 壳体和早期 KiCad 板面渲染。透明上盖朝向元件面，下壳承托 PCB。接口与指示灯仅示意位置，省略了其余电子元件及紧固件。当前丝印及测试点见 [REV C-76 定位图](../release/assembly.svg)。
+上图根据 OpenSCAD 壳体和早期 KiCad 板面渲染。透明上盖朝向元件面，下壳承托 PCB。接口与指示灯仅示意位置，省略了其余电子元件及紧固件。当前丝印及测试点见 [REV D 定位图](../release/assembly.svg)。
 
 ## 预览和导出
 
-用 OpenSCAD 打开 [rev_c.scad](rev_c.scad)。将 `part` 从 `exploded` 改成 `assembly` 查看合盖效果。两种预览均含示意板，不能直接打印。只有 `base` 和 `lid` 可单独导出，均已将外表面朝下、开口朝上放平。
+用 OpenSCAD 打开 [rev_d.scad](rev_d.scad)。将 `part` 从 `exploded` 改成 `assembly` 查看合盖效果。两种预览均含示意板，不能直接打印。只有 `base` 和 `lid` 可单独导出，均已将外表面朝下、开口朝上放平。
 
 在本目录执行下列命令。Windows 上可用 `openscad.com`，也可直接在 OpenSCAD 自定义面板选取部件，按 F6 渲染后导出，避免 PowerShell 引号转义问题。
 
 ```sh
 python3 check_fit.py
-openscad --hardwarnings -D 'part="base"' -o base.stl rev_c.scad
-openscad --hardwarnings -D 'part="lid"' -o lid.stl rev_c.scad
+openscad --hardwarnings -D 'part="base"' -o base.stl rev_d.scad
+openscad --hardwarnings -D 'part="lid"' -o lid.stl rev_d.scad
 ```
 
 确认切片软件按 mm 导入，关闭自动缩放。外壳用绝缘材料，透明上盖应能区分红、绿两灯。避免金属、含碳导电材料及金属镀层。打印样件只用于断电试装。
 
 ## 尺寸与紧固
 
-下表单位均为 mm。位置从元件面俯视，以 PCB 左上角为原点，向右、向下为正。OpenSCAD 采用左下角原点，故模型的 Y 坐标等于 `32 − PCB 的 Y`。接口尺寸依据[连接器复核与厂图](../../../docs/04-元件与BOM/20261219%20连接器复核.md)，开口及公差余量为本样件的设计选择。
+下表单位均为 mm。位置从元件面俯视，以 PCB 左上角为原点，向右、向下为正。OpenSCAD 采用左下角原点，故模型的 Y 坐标等于 `32 − PCB 的 Y`。接口尺寸依据[连接器复核与厂图](../../../docs/04-元件与BOM/20261221%20连接器复核.md)，开口及公差余量为本样件的设计选择。
 
 | 项目 | 设计值 | 试装时核对 |
 | --- | --- | --- |
@@ -46,6 +46,6 @@ OpenSCAD 2021.01 与 Python 标准库运行 [check_fit.py](check_fit.py) 通过�
 
 默认尺寸下，壳体、简化板框、两端插座、假定直头包胶、J2 焊点空间与螺杆之间的预设干涉检查未检出碰撞。将 USB 开口缩到 10 时可检出碰撞。接缝和下柱支承面在检查时避让 0.02 以消除重合面，实物导出保留原尺寸。
 
-另用 KiCad 9.0.2 的 `pcbnew` 核对了 Rev C-76 候选板的板框、板厚、四个安装孔、J1/J2 及 D9/D10 位置。四个安装孔中心到最近非安装孔封装包围盒的最小距离约 6.48，按 3 的预留半径检查通过。
+另用 KiCad 10.0.8 的 `pcbnew` 核对了 Rev D 候选板的板框、板厚、四个安装孔、J1/J2 及 D9/D10 位置。四个安装孔中心到最近非安装孔封装包围盒的最小距离约 3.095，按 3 的预留半径检查通过。
 
 脚本不读取 KiCad 文件，未模拟全部器件、制造公差叠加、线材弯折、螺钉预紧或变形。PCB、插座或线缆改动后需重核参数、预期尺寸及实装间隙。

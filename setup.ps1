@@ -7,7 +7,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $gen = Join-Path $PSScriptRoot 'hardware\v1-usbc-9v\generator'
 if (!$KiCadBin) {
-    $bins = foreach ($version in @('9.0','10.0')) {
+    $bins = foreach ($version in @('10.0','9.0')) {
         foreach ($dir in @($env:ProgramFiles, "$env:LOCALAPPDATA\Programs")) {
             Join-Path $dir "KiCad\$version\bin"
         }

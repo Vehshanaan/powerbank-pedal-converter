@@ -1,1155 +1,5627 @@
-(export (version "E")
-  (design
-    (source "V1_USBC_9V.kicad_sch")
-    (date "2026-12-19T22:34:32+0000")
-    (tool "Eeschema 9.0.2+dfsg-1")
-    (sheet (number "1") (name "/") (tstamps "/")
-      (title_block
-        (title "USB-C 5 V to 9 V pedal supply")
-        (company)
-        (rev "C-76")
-        (date)
-        (source "V1_USBC_9V.kicad_sch")
-        (comment (number "1") (value "Review only | Do not fabricate or connect pedals"))
-        (comment (number "2") (value ""))
-        (comment (number "3") (value ""))
-        (comment (number "4") (value ""))
-        (comment (number "5") (value ""))
-        (comment (number "6") (value ""))
-        (comment (number "7") (value ""))
-        (comment (number "8") (value ""))
-        (comment (number "9") (value "")))))
-  (components
-    (comp (ref "C1")
-      (value "1uF 50V")
-      (footprint "Capacitor_SMD:C_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C90540")
-        (field (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "C") (description ""))
-      (property (name "LCSC") (value "C90540"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "bd0b62cf-93bd-5bf8-a8b9-0e9f1c6ea694"))
-    (comp (ref "C2")
-      (value "100nF 50V")
-      (footprint "Capacitor_SMD:C_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C14663")
-        (field (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "C") (description ""))
-      (property (name "LCSC") (value "C14663"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "b60f321c-3a5a-507d-8d80-b51e41b4dc2b"))
-    (comp (ref "C3")
-      (value "4.7uF 50V")
-      (footprint "Capacitor_SMD:C_1206_3216Metric")
-      (fields
-        (field (name "LCSC") "C51205")
-        (field (name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "C") (description ""))
-      (property (name "LCSC") (value "C51205"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "c50302b7-8212-5f14-bac8-55fa5ff4fcfc"))
-    (comp (ref "C4")
-      (value "100nF 50V")
-      (footprint "Capacitor_SMD:C_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C14663")
-        (field (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "C") (description ""))
-      (property (name "LCSC") (value "C14663"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "5047a1c7-d59e-51b1-801e-432ae747643e"))
-    (comp (ref "C5")
-      (value "4.7uF 50V")
-      (footprint "Capacitor_SMD:C_1206_3216Metric")
-      (fields
-        (field (name "LCSC") "C51205")
-        (field (name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "C") (description ""))
-      (property (name "LCSC") (value "C51205"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "e3ea7af5-387d-55ff-8561-2f1c0fc9b46c"))
-    (comp (ref "C6")
-      (value "2.2uF 50V")
-      (footprint "Capacitor_SMD:C_1206_3216Metric")
-      (fields
-        (field (name "LCSC") "C50254")
-        (field (name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "C") (description ""))
-      (property (name "LCSC") (value "C50254"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "476e0974-ba61-5e41-944c-59c16fdc1840"))
-    (comp (ref "C7")
-      (value "10nF 50V")
-      (footprint "Capacitor_SMD:C_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C1589")
-        (field (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "C") (description ""))
-      (property (name "LCSC") (value "C1589"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "4ec349f7-4a5c-5178-8d70-0c81fb2b0f00"))
-    (comp (ref "C11")
-      (value "1uF 50V")
-      (footprint "Capacitor_SMD:C_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C90540")
-        (field (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "C") (description ""))
-      (property (name "LCSC") (value "C90540"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "fe942fce-1fef-5a93-bd89-f5a00f9ffb2e"))
-    (comp (ref "C12")
-      (value "220nF 25V")
-      (footprint "Capacitor_SMD:C_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C21120")
-        (field (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "C") (description ""))
-      (property (name "LCSC") (value "C21120"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "10d5ac6b-ad86-5bb5-8f67-bdd08b59b6c0"))
-    (comp (ref "C13")
-      (value "1uF 50V")
-      (footprint "Capacitor_SMD:C_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C90540")
-        (field (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "C") (description ""))
-      (property (name "LCSC") (value "C90540"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "53c629ea-b741-50ab-87b1-94c507e5cd4a"))
-    (comp (ref "D1")
-      (value "SS34")
-      (footprint "Diode_SMD:D_SMA")
-      (fields
-        (field (name "LCSC") "C8678")
-        (field (name "Footprint") "Diode_SMD:D_SMA")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "D") (description ""))
-      (property (name "LCSC") (value "C8678"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "35492b53-e87b-56ba-a05a-ec97f49cc1db"))
-    (comp (ref "D3")
-      (value "SS34")
-      (footprint "Diode_SMD:D_SMA")
-      (fields
-        (field (name "LCSC") "C8678")
-        (field (name "Footprint") "Diode_SMD:D_SMA")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "D") (description ""))
-      (property (name "LCSC") (value "C8678"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "baea6fc3-20e2-505e-a86c-8c4f2ee985a8"))
-    (comp (ref "D9")
-      (value "Green")
-      (footprint "LED_SMD:LED_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C12624")
-        (field (name "Footprint") "LED_SMD:LED_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "LED") (description ""))
-      (property (name "LCSC") (value "C12624"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "e53f7bbf-876e-5d65-9f2f-bc1d4e1d67fe"))
-    (comp (ref "D10")
-      (value "Red")
-      (footprint "LED_SMD:LED_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C2286")
-        (field (name "Footprint") "LED_SMD:LED_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "LED") (description ""))
-      (property (name "LCSC") (value "C2286"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "e63f026b-7171-5a78-8eeb-bc4c85643c7b"))
-    (comp (ref "F1")
-      (value "1206L110/12SLYR")
-      (footprint "Fuse:Fuse_1206_3216Metric")
-      (fields
-        (field (name "LCSC") "C2153837")
-        (field (name "Footprint") "Fuse:Fuse_1206_3216Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "F") (description ""))
-      (property (name "LCSC") (value "C2153837"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "ac08799c-b0f7-579f-b8d8-f7c8e74327d6"))
-    (comp (ref "H1")
-      (value "M2.5")
-      (footprint "MountingHole:MountingHole_2.7mm_M2.5")
-      (fields
-        (field (name "LCSC"))
-        (field (name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "HOLE") (description ""))
-      (property (name "LCSC") (value ""))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (property (name "exclude_from_bom"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "896f60b5-86cf-58fa-b9b5-492698d8179a"))
-    (comp (ref "H2")
-      (value "M2.5")
-      (footprint "MountingHole:MountingHole_2.7mm_M2.5")
-      (fields
-        (field (name "LCSC"))
-        (field (name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "HOLE") (description ""))
-      (property (name "LCSC") (value ""))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (property (name "exclude_from_bom"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "1a4e33b6-e69d-5b5e-b8e6-6be7502b8a7e"))
-    (comp (ref "H3")
-      (value "M2.5")
-      (footprint "MountingHole:MountingHole_2.7mm_M2.5")
-      (fields
-        (field (name "LCSC"))
-        (field (name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "HOLE") (description ""))
-      (property (name "LCSC") (value ""))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (property (name "exclude_from_bom"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "d5cd0dff-33a5-5055-b79d-3ef78189262d"))
-    (comp (ref "H4")
-      (value "M2.5")
-      (footprint "MountingHole:MountingHole_2.7mm_M2.5")
-      (fields
-        (field (name "LCSC"))
-        (field (name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "HOLE") (description ""))
-      (property (name "LCSC") (value ""))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (property (name "exclude_from_bom"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "0f048c13-3f2d-589d-9d7a-db3dee4d6f87"))
-    (comp (ref "J1")
-      (value "TYPE-C-31-M-12")
-      (footprint "RevC:USB-C_SMD-TYPE-C-31-M-12_1")
-      (fields
-        (field (name "LCSC") "C165948")
-        (field (name "Footprint") "RevC:USB-C_SMD-TYPE-C-31-M-12_1")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "USB") (description ""))
-      (property (name "LCSC") (value "C165948"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "b51f2277-8a53-574c-9d34-0329dcbc9fac"))
-    (comp (ref "J2")
-      (value "DC005")
-      (footprint "RevC:DC-IN-TH_DC005")
-      (fields
-        (field (name "LCSC") "C431533")
-        (field (name "Footprint") "RevC:DC-IN-TH_DC005")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "DC") (description ""))
-      (property (name "LCSC") (value "C431533"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "041b13a7-6c59-59c3-b7c8-568dac333fe7"))
-    (comp (ref "L1")
-      (value "15uH")
-      (footprint "Inductor_SMD:L_Sunlord_SWPA6045S")
-      (fields
-        (field (name "LCSC") "C83374")
-        (field (name "Footprint") "Inductor_SMD:L_Sunlord_SWPA6045S")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "L") (description ""))
-      (property (name "LCSC") (value "C83374"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "4376edaf-b929-5820-906f-f365f5d75709"))
-    (comp (ref "R1")
-      (value "5.1k")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C23186")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C23186"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "f66bf8b9-63d1-5b6c-9ad3-d18459c7dc9b"))
-    (comp (ref "R2")
-      (value "5.1k")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C23186")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C23186"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "b7214b32-76f9-5092-ac23-6fb522d03f52"))
-    (comp (ref "R3")
-      (value "27k")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C22967")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C22967"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "a65b2929-04b1-531e-bde3-8c8660ecfcfd"))
-    (comp (ref "R4")
-      (value "10k 0.1%")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C95204")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C95204"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "1fe77cb2-5395-5d9a-b7a6-f242c4df3f9a"))
-    (comp (ref "R5")
-      (value "63.4k 0.1%")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C326723")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C326723"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "f2f75f13-18ad-54b9-a1d9-d861ce96d033"))
-    (comp (ref "R6")
-      (value "3.3k")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C22978")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C22978"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "67e14720-5208-55ac-a794-cc7b6a7253a0"))
-    (comp (ref "R7")
-      (value "10k")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C25804")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C25804"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "2603002a-0528-5487-9ba0-6453ca55cf87"))
-    (comp (ref "R8")
-      (value "88.7k 0.1%")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C728599")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C728599"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "b7bb6113-5ef1-5816-a0c0-c3e343e2c81a"))
-    (comp (ref "R9")
-      (value "10k 0.1%")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C95204")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C95204"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "6ccefd6b-50d2-543b-b442-5b559c413d8a"))
-    (comp (ref "R10")
-      (value "232k 0.1%")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C861240")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C861240"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "6461e7ca-dcbd-53f4-86fd-6e02ed99747f"))
-    (comp (ref "R11")
-      (value "59k 0.1%")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C705787")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C705787"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "a569ad15-72e2-58a1-9133-cde1c5a9708b"))
-    (comp (ref "R12")
-      (value "10k 0.1%")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C95204")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C95204"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "341ca978-64a3-5d6d-aba0-ff2e96a11455"))
-    (comp (ref "R13")
-      (value "72k 0.1%")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C2828635")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C2828635"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "f35a5c0a-4172-5e64-a2ed-cb51eee59e8d"))
-    (comp (ref "R14")
-      (value "10k 0.1%")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C95204")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C95204"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "3918007c-08cc-572a-ae75-aa777deeb0c4"))
-    (comp (ref "R15")
-      (value "43k 0.1%")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C326726")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C326726"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "071a327c-b0e6-5268-82d2-a138bf9528d3"))
-    (comp (ref "R20")
-      (value "0R")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C21189")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C21189"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "d43f10a0-5eb9-5098-a8d5-1345ea1ed3fb"))
-    (comp (ref "R21")
-      (value "10k")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C25804")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C25804"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "1e471345-8a1f-583d-be80-bc676228ac1d"))
-    (comp (ref "R26")
-      (value "4.7k")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C23162")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C23162"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "d36b974f-ff14-5515-8790-9b69fa65c101"))
-    (comp (ref "R27")
-      (value "4.7k")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C23162")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C23162"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "e5459f5b-f3a7-5dc1-b139-c91719402fe5"))
-    (comp (ref "R30")
-      (value "10k 0.1%")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C95204")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C95204"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "1361365a-ff2d-5d5a-96b9-3ee05aa05466"))
-    (comp (ref "R31")
-      (value "1M")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field (name "LCSC") "C22935")
-        (field (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "R") (description ""))
-      (property (name "LCSC") (value "C22935"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "c45e6a6c-4d01-52df-8802-42061a16ca2e"))
-    (comp (ref "TP1")
-      (value "VBST")
-      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
-      (fields
-        (field (name "LCSC"))
-        (field (name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "TP") (description ""))
-      (property (name "LCSC") (value ""))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (property (name "exclude_from_bom"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "25257d33-ff55-553c-996a-95030b6265b3"))
-    (comp (ref "TP2")
-      (value "PEDAL_OUT")
-      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
-      (fields
-        (field (name "LCSC"))
-        (field (name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "TP") (description ""))
-      (property (name "LCSC") (value ""))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (property (name "exclude_from_bom"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "30b3c3dc-1eff-5783-beb8-6f47807d47ab"))
-    (comp (ref "TP3")
-      (value "GND")
-      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
-      (fields
-        (field (name "LCSC"))
-        (field (name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "TP") (description ""))
-      (property (name "LCSC") (value ""))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (property (name "exclude_from_bom"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "1301180b-c015-5542-8915-8d189d79dede"))
-    (comp (ref "TP4")
-      (value "VIN")
-      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
-      (fields
-        (field (name "LCSC"))
-        (field (name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "TP") (description ""))
-      (property (name "LCSC") (value ""))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (property (name "exclude_from_bom"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "3bca1899-3418-5251-988e-a64913f363b4"))
-    (comp (ref "TP5")
-      (value "EF_IN")
-      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
-      (fields
-        (field (name "LCSC"))
-        (field (name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "TP") (description ""))
-      (property (name "LCSC") (value ""))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (property (name "exclude_from_bom"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "3785d154-54bb-5342-bf0c-da590bb378c3"))
-    (comp (ref "TP6")
-      (value "EF_FLT")
-      (footprint "TestPoint:TestPoint_Pad_D1.5mm")
-      (fields
-        (field (name "LCSC"))
-        (field (name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "TP") (description ""))
-      (property (name "LCSC") (value ""))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (property (name "exclude_from_bom"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "7de3def6-b453-5ce4-af3d-adc972b3a441"))
-    (comp (ref "U1")
-      (value "TPS2553DBVR-1")
-      (footprint "Package_TO_SOT_SMD:SOT-23-6")
-      (fields
-        (field (name "LCSC") "C111738")
-        (field (name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "TPS2553") (description ""))
-      (property (name "LCSC") (value "C111738"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "7b58a8e2-0e61-55b6-a491-9b6340e0188c"))
-    (comp (ref "U2")
-      (value "TPS61170DRVR")
-      (footprint "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm")
-      (fields
-        (field (name "LCSC") "C15163")
-        (field (name "Footprint") "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "TPS61170") (description ""))
-      (property (name "LCSC") (value "C15163"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "6bcfa8ff-3f39-5ae1-b0e6-bd81cdd2ac9f"))
-    (comp (ref "U3")
-      (value "TPS3700DDCR")
-      (footprint "Package_TO_SOT_SMD:SOT-23-6")
-      (fields
-        (field (name "LCSC") "C33002")
-        (field (name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "TPS3700") (description ""))
-      (property (name "LCSC") (value "C33002"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "58ae5ef0-6722-55b4-a885-3305511ad438"))
-    (comp (ref "U4")
-      (value "TPS26601RHFR")
-      (footprint "Package_DFN_QFN:Texas_RHF0024A_VQFN-24-1EP_4x5mm_P0.5mm_EP2.65x3.65mm")
-      (fields
-        (field (name "LCSC") "C1849471")
-        (field (name "Footprint") "Package_DFN_QFN:Texas_RHF0024A_VQFN-24-1EP_4x5mm_P0.5mm_EP2.65x3.65mm")
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (libsource (lib "RevC") (part "TPS26601") (description ""))
-      (property (name "LCSC") (value "C1849471"))
-      (property (name "Sheetname") (value ""))
-      (property (name "Sheetfile") (value "V1_USBC_9V.kicad_sch"))
-      (sheetpath (names "/") (tstamps "/"))
-      (tstamps "7d31d2c0-fa35-5558-bb9a-bfdcb81dd4bd")))
-  (libparts
-    (libpart (lib "RevC") (part "C")
-      (fields
-        (field (name "Reference") "C")
-        (field (name "Value") "C")
-        (field (name "Footprint"))
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (pins
-        (pin (num "1") (name "") (type "passive"))
-        (pin (num "2") (name "") (type "passive"))))
-    (libpart (lib "RevC") (part "D")
-      (fields
-        (field (name "Reference") "D")
-        (field (name "Value") "D")
-        (field (name "Footprint"))
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (pins
-        (pin (num "1") (name "K") (type "passive"))
-        (pin (num "2") (name "A") (type "passive"))))
-    (libpart (lib "RevC") (part "DC")
-      (fields
-        (field (name "Reference") "J")
-        (field (name "Value") "DC")
-        (field (name "Footprint"))
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (pins
-        (pin (num "1") (name "SLEEVE") (type "passive"))
-        (pin (num "2") (name "SW") (type "passive"))
-        (pin (num "3") (name "CENTER") (type "passive"))))
-    (libpart (lib "RevC") (part "F")
-      (fields
-        (field (name "Reference") "F")
-        (field (name "Value") "F")
-        (field (name "Footprint"))
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (pins
-        (pin (num "1") (name "") (type "passive"))
-        (pin (num "2") (name "") (type "passive"))))
-    (libpart (lib "RevC") (part "HOLE")
-      (fields
-        (field (name "Reference") "H")
-        (field (name "Value") "HOLE")
-        (field (name "Footprint"))
-        (field (name "Datasheet"))
-        (field (name "Description"))))
-    (libpart (lib "RevC") (part "L")
-      (fields
-        (field (name "Reference") "L")
-        (field (name "Value") "L")
-        (field (name "Footprint"))
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (pins
-        (pin (num "1") (name "") (type "passive"))
-        (pin (num "2") (name "") (type "passive"))))
-    (libpart (lib "RevC") (part "LED")
-      (fields
-        (field (name "Reference") "D")
-        (field (name "Value") "LED")
-        (field (name "Footprint"))
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (pins
-        (pin (num "1") (name "K") (type "passive"))
-        (pin (num "2") (name "A") (type "passive"))))
-    (libpart (lib "RevC") (part "R")
-      (fields
-        (field (name "Reference") "R")
-        (field (name "Value") "R")
-        (field (name "Footprint"))
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (pins
-        (pin (num "1") (name "") (type "passive"))
-        (pin (num "2") (name "") (type "passive"))))
-    (libpart (lib "RevC") (part "TP")
-      (fields
-        (field (name "Reference") "TP")
-        (field (name "Value") "TP")
-        (field (name "Footprint"))
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (pins
-        (pin (num "1") (name "") (type "passive"))))
-    (libpart (lib "RevC") (part "TPS2553")
-      (fields
-        (field (name "Reference") "U")
-        (field (name "Value") "TPS2553")
-        (field (name "Footprint"))
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (pins
-        (pin (num "1") (name "IN") (type "input"))
-        (pin (num "2") (name "GND") (type "passive"))
-        (pin (num "3") (name "EN") (type "input"))
-        (pin (num "4") (name "FAULT") (type "open_collector"))
-        (pin (num "5") (name "ILIM") (type "passive"))
-        (pin (num "6") (name "OUT") (type "power_out"))))
-    (libpart (lib "RevC") (part "TPS26601")
-      (fields
-        (field (name "Reference") "U")
-        (field (name "Value") "TPS26601")
-        (field (name "Footprint"))
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (pins
-        (pin (num "1") (name "NC") (type "passive"))
-        (pin (num "2") (name "NC") (type "passive"))
-        (pin (num "3") (name "NC") (type "passive"))
-        (pin (num "4") (name "NC") (type "passive"))
-        (pin (num "5") (name "NC") (type "passive"))
-        (pin (num "6") (name "NC") (type "passive"))
-        (pin (num "7") (name "NC") (type "passive"))
-        (pin (num "8") (name "IN") (type "input"))
-        (pin (num "9") (name "IN") (type "input"))
-        (pin (num "10") (name "UVLO") (type "input"))
-        (pin (num "11") (name "NC") (type "passive"))
-        (pin (num "12") (name "OVP") (type "input"))
-        (pin (num "13") (name "MODE") (type "input"))
-        (pin (num "14") (name "SHDN") (type "input"))
-        (pin (num "15") (name "RTN") (type "passive"))
-        (pin (num "16") (name "NC") (type "passive"))
-        (pin (num "17") (name "GND") (type "passive"))
-        (pin (num "18") (name "IMON") (type "output"))
-        (pin (num "19") (name "ILIM") (type "passive"))
-        (pin (num "20") (name "dVdT") (type "passive"))
-        (pin (num "21") (name "NC") (type "passive"))
-        (pin (num "22") (name "FLT") (type "open_collector"))
-        (pin (num "23") (name "OUT") (type "power_out"))
-        (pin (num "24") (name "OUT") (type "passive"))
-        (pin (num "25") (name "EP") (type "passive"))))
-    (libpart (lib "RevC") (part "TPS3700")
-      (fields
-        (field (name "Reference") "U")
-        (field (name "Value") "TPS3700")
-        (field (name "Footprint"))
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (pins
-        (pin (num "1") (name "OUTA") (type "open_collector"))
-        (pin (num "2") (name "GND") (type "passive"))
-        (pin (num "3") (name "INA+") (type "input"))
-        (pin (num "4") (name "INB-") (type "input"))
-        (pin (num "5") (name "VDD") (type "power_in"))
-        (pin (num "6") (name "OUTB") (type "open_collector"))))
-    (libpart (lib "RevC") (part "TPS61170")
-      (fields
-        (field (name "Reference") "U")
-        (field (name "Value") "TPS61170")
-        (field (name "Footprint"))
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (pins
-        (pin (num "1") (name "FB") (type "input"))
-        (pin (num "2") (name "COMP") (type "output"))
-        (pin (num "3") (name "GND") (type "passive"))
-        (pin (num "4") (name "SW") (type "open_collector"))
-        (pin (num "5") (name "CTRL") (type "input"))
-        (pin (num "6") (name "VIN") (type "power_in"))
-        (pin (num "7") (name "EP") (type "passive"))))
-    (libpart (lib "RevC") (part "USB")
-      (fields
-        (field (name "Reference") "J")
-        (field (name "Value") "USB")
-        (field (name "Footprint"))
-        (field (name "Datasheet"))
-        (field (name "Description")))
-      (pins
-        (pin (num "1") (name "SH") (type "passive"))
-        (pin (num "2") (name "SH") (type "passive"))
-        (pin (num "3") (name "SH") (type "passive"))
-        (pin (num "4") (name "SH") (type "passive"))
-        (pin (num "A1B12") (name "GND") (type "passive"))
-        (pin (num "A4B9") (name "VBUS") (type "passive"))
-        (pin (num "A5") (name "CC1") (type "passive"))
-        (pin (num "A6") (name "DP1") (type "passive"))
-        (pin (num "A7") (name "DM1") (type "passive"))
-        (pin (num "A8") (name "SBU1") (type "passive"))
-        (pin (num "B1A12") (name "GND") (type "passive"))
-        (pin (num "B4A9") (name "VBUS") (type "passive"))
-        (pin (num "B5") (name "CC2") (type "passive"))
-        (pin (num "B6") (name "DP2") (type "passive"))
-        (pin (num "B7") (name "DM2") (type "passive"))
-        (pin (num "B8") (name "SBU2") (type "passive")))))
-  (libraries
-    (library (logical "RevC")
-      (uri "RevC.kicad_sym")))
-  (nets
-    (net (code "1") (name "BST_OV") (class "Default")
-      (node (ref "R10") (pin "2") (pintype "passive"))
-      (node (ref "R30") (pin "1") (pintype "passive"))
-      (node (ref "U3") (pin "4") (pinfunction "INB-") (pintype "input")))
-    (net (code "2") (name "CC1") (class "Default")
-      (node (ref "J1") (pin "A5") (pinfunction "CC1") (pintype "passive"))
-      (node (ref "R1") (pin "1") (pintype "passive")))
-    (net (code "3") (name "CC2") (class "Default")
-      (node (ref "J1") (pin "B5") (pinfunction "CC2") (pintype "passive"))
-      (node (ref "R2") (pin "1") (pintype "passive")))
-    (net (code "4") (name "COMP") (class "Default")
-      (node (ref "R6") (pin "1") (pintype "passive"))
-      (node (ref "U2") (pin "2") (pinfunction "COMP") (pintype "output")))
-    (net (code "5") (name "COMP_RC") (class "Default")
-      (node (ref "C7") (pin "1") (pintype "passive"))
-      (node (ref "R6") (pin "2") (pintype "passive")))
-    (net (code "6") (name "CTRL") (class "Default")
-      (node (ref "R31") (pin "1") (pintype "passive"))
-      (node (ref "R7") (pin "2") (pintype "passive"))
-      (node (ref "U2") (pin "5") (pinfunction "CTRL") (pintype "input"))
-      (node (ref "U3") (pin "1") (pinfunction "OUTA") (pintype "open_collector"))
-      (node (ref "U3") (pin "6") (pinfunction "OUTB") (pintype "open_collector")))
-    (net (code "7") (name "EF_DVDT") (class "Default")
-      (node (ref "C12") (pin "1") (pintype "passive"))
-      (node (ref "U4") (pin "20") (pinfunction "dVdT") (pintype "passive")))
-    (net (code "8") (name "EF_FLT") (class "Default")
-      (node (ref "D10") (pin "1") (pinfunction "K") (pintype "passive"))
-      (node (ref "TP6") (pin "1") (pintype "passive"))
-      (node (ref "U4") (pin "22") (pinfunction "FLT") (pintype "open_collector")))
-    (net (code "9") (name "EF_ILIM") (class "Default")
-      (node (ref "R15") (pin "1") (pintype "passive"))
-      (node (ref "U4") (pin "19") (pinfunction "ILIM") (pintype "passive")))
-    (net (code "10") (name "EF_IN") (class "Default")
-      (node (ref "C11") (pin "1") (pintype "passive"))
-      (node (ref "R11") (pin "1") (pintype "passive"))
-      (node (ref "R13") (pin "1") (pintype "passive"))
-      (node (ref "R20") (pin "2") (pintype "passive"))
-      (node (ref "R27") (pin "1") (pintype "passive"))
-      (node (ref "TP5") (pin "1") (pintype "passive"))
-      (node (ref "U4") (pin "8") (pinfunction "IN") (pintype "input"))
-      (node (ref "U4") (pin "9") (pinfunction "IN") (pintype "input")))
-    (net (code "11") (name "EF_OV") (class "Default")
-      (node (ref "R13") (pin "2") (pintype "passive"))
-      (node (ref "R14") (pin "1") (pintype "passive"))
-      (node (ref "U4") (pin "12") (pinfunction "OVP") (pintype "input")))
-    (net (code "12") (name "EF_UV") (class "Default")
-      (node (ref "R11") (pin "2") (pintype "passive"))
-      (node (ref "R12") (pin "1") (pintype "passive"))
-      (node (ref "U4") (pin "10") (pinfunction "UVLO") (pintype "input")))
-    (net (code "13") (name "FB") (class "Default")
-      (node (ref "R4") (pin "1") (pintype "passive"))
-      (node (ref "R5") (pin "2") (pintype "passive"))
-      (node (ref "U2") (pin "1") (pinfunction "FB") (pintype "input")))
-    (net (code "14") (name "FUSED") (class "Default")
-      (node (ref "C1") (pin "1") (pintype "passive"))
-      (node (ref "D1") (pin "1") (pinfunction "K") (pintype "passive"))
-      (node (ref "U1") (pin "1") (pinfunction "IN") (pintype "input"))
-      (node (ref "U1") (pin "3") (pinfunction "EN") (pintype "input")))
-    (net (code "15") (name "FUSE_OUT") (class "Default")
-      (node (ref "D1") (pin "2") (pinfunction "A") (pintype "passive"))
-      (node (ref "F1") (pin "2") (pintype "passive")))
-    (net (code "16") (name "GND") (class "Default")
-      (node (ref "C1") (pin "2") (pintype "passive"))
-      (node (ref "C11") (pin "2") (pintype "passive"))
-      (node (ref "C12") (pin "2") (pintype "passive"))
-      (node (ref "C13") (pin "2") (pintype "passive"))
-      (node (ref "C2") (pin "2") (pintype "passive"))
-      (node (ref "C3") (pin "2") (pintype "passive"))
-      (node (ref "C4") (pin "2") (pintype "passive"))
-      (node (ref "C5") (pin "2") (pintype "passive"))
-      (node (ref "C6") (pin "2") (pintype "passive"))
-      (node (ref "C7") (pin "2") (pintype "passive"))
-      (node (ref "D9") (pin "1") (pinfunction "K") (pintype "passive"))
-      (node (ref "J1") (pin "1") (pinfunction "SH") (pintype "passive"))
-      (node (ref "J1") (pin "2") (pinfunction "SH") (pintype "passive"))
-      (node (ref "J1") (pin "3") (pinfunction "SH") (pintype "passive"))
-      (node (ref "J1") (pin "4") (pinfunction "SH") (pintype "passive"))
-      (node (ref "J1") (pin "A1B12") (pinfunction "GND") (pintype "passive"))
-      (node (ref "J1") (pin "B1A12") (pinfunction "GND") (pintype "passive"))
-      (node (ref "J2") (pin "3") (pinfunction "CENTER") (pintype "passive"))
-      (node (ref "R1") (pin "2") (pintype "passive"))
-      (node (ref "R12") (pin "2") (pintype "passive"))
-      (node (ref "R14") (pin "2") (pintype "passive"))
-      (node (ref "R15") (pin "2") (pintype "passive"))
-      (node (ref "R2") (pin "2") (pintype "passive"))
-      (node (ref "R21") (pin "2") (pintype "passive"))
-      (node (ref "R3") (pin "2") (pintype "passive"))
-      (node (ref "R30") (pin "2") (pintype "passive"))
-      (node (ref "R4") (pin "2") (pintype "passive"))
-      (node (ref "R9") (pin "2") (pintype "passive"))
-      (node (ref "TP3") (pin "1") (pintype "passive"))
-      (node (ref "U1") (pin "2") (pinfunction "GND") (pintype "passive"))
-      (node (ref "U2") (pin "3") (pinfunction "GND") (pintype "passive"))
-      (node (ref "U2") (pin "7") (pinfunction "EP") (pintype "passive"))
-      (node (ref "U3") (pin "2") (pinfunction "GND") (pintype "passive"))
-      (node (ref "U4") (pin "15") (pinfunction "RTN") (pintype "passive"))
-      (node (ref "U4") (pin "17") (pinfunction "GND") (pintype "passive"))
-      (node (ref "U4") (pin "25") (pinfunction "EP") (pintype "passive")))
-    (net (code "17") (name "IN_ILIM") (class "Default")
-      (node (ref "R3") (pin "1") (pintype "passive"))
-      (node (ref "U1") (pin "5") (pinfunction "ILIM") (pintype "passive")))
-    (net (code "18") (name "IN_UV") (class "Default")
-      (node (ref "R31") (pin "2") (pintype "passive"))
-      (node (ref "R8") (pin "2") (pintype "passive"))
-      (node (ref "R9") (pin "1") (pintype "passive"))
-      (node (ref "U3") (pin "3") (pinfunction "INA+") (pintype "input")))
-    (net (code "19") (name "LED_FLT") (class "Default")
-      (node (ref "D10") (pin "2") (pinfunction "A") (pintype "passive"))
-      (node (ref "R27") (pin "2") (pintype "passive")))
-    (net (code "20") (name "LED_OUT") (class "Default")
-      (node (ref "D9") (pin "2") (pinfunction "A") (pintype "passive"))
-      (node (ref "R26") (pin "2") (pintype "passive")))
-    (net (code "21") (name "PEDAL_OUT") (class "Default")
-      (node (ref "C13") (pin "1") (pintype "passive"))
-      (node (ref "J2") (pin "1") (pinfunction "SLEEVE") (pintype "passive"))
-      (node (ref "R21") (pin "1") (pintype "passive"))
-      (node (ref "R26") (pin "1") (pintype "passive"))
-      (node (ref "TP2") (pin "1") (pintype "passive"))
-      (node (ref "U4") (pin "23") (pinfunction "OUT") (pintype "power_out"))
-      (node (ref "U4") (pin "24") (pinfunction "OUT") (pintype "passive")))
-    (net (code "22") (name "SW") (class "Default")
-      (node (ref "D3") (pin "2") (pinfunction "A") (pintype "passive"))
-      (node (ref "L1") (pin "2") (pintype "passive"))
-      (node (ref "U2") (pin "4") (pinfunction "SW") (pintype "open_collector")))
-    (net (code "23") (name "VBST") (class "Default")
-      (node (ref "C5") (pin "1") (pintype "passive"))
-      (node (ref "C6") (pin "1") (pintype "passive"))
-      (node (ref "D3") (pin "1") (pinfunction "K") (pintype "passive"))
-      (node (ref "R10") (pin "1") (pintype "passive"))
-      (node (ref "R20") (pin "1") (pintype "passive"))
-      (node (ref "R5") (pin "1") (pintype "passive"))
-      (node (ref "TP1") (pin "1") (pintype "passive")))
-    (net (code "24") (name "VBUS") (class "Default")
-      (node (ref "F1") (pin "1") (pintype "passive"))
-      (node (ref "J1") (pin "A4B9") (pinfunction "VBUS") (pintype "passive"))
-      (node (ref "J1") (pin "B4A9") (pinfunction "VBUS") (pintype "passive")))
-    (net (code "25") (name "VIN") (class "Default")
-      (node (ref "C2") (pin "1") (pintype "passive"))
-      (node (ref "C3") (pin "1") (pintype "passive"))
-      (node (ref "C4") (pin "1") (pintype "passive"))
-      (node (ref "L1") (pin "1") (pintype "passive"))
-      (node (ref "R7") (pin "1") (pintype "passive"))
-      (node (ref "R8") (pin "1") (pintype "passive"))
-      (node (ref "TP4") (pin "1") (pintype "passive"))
-      (node (ref "U1") (pin "6") (pinfunction "OUT") (pintype "power_out"))
-      (node (ref "U2") (pin "6") (pinfunction "VIN") (pintype "power_in"))
-      (node (ref "U3") (pin "5") (pinfunction "VDD") (pintype "power_in")))
-    (net (code "26") (name "unconnected-(J1-DM1-PadA7)") (class "Default")
-      (node (ref "J1") (pin "A7") (pinfunction "DM1") (pintype "passive+no_connect")))
-    (net (code "27") (name "unconnected-(J1-DM2-PadB7)") (class "Default")
-      (node (ref "J1") (pin "B7") (pinfunction "DM2") (pintype "passive+no_connect")))
-    (net (code "28") (name "unconnected-(J1-DP1-PadA6)") (class "Default")
-      (node (ref "J1") (pin "A6") (pinfunction "DP1") (pintype "passive+no_connect")))
-    (net (code "29") (name "unconnected-(J1-DP2-PadB6)") (class "Default")
-      (node (ref "J1") (pin "B6") (pinfunction "DP2") (pintype "passive+no_connect")))
-    (net (code "30") (name "unconnected-(J1-SBU1-PadA8)") (class "Default")
-      (node (ref "J1") (pin "A8") (pinfunction "SBU1") (pintype "passive+no_connect")))
-    (net (code "31") (name "unconnected-(J1-SBU2-PadB8)") (class "Default")
-      (node (ref "J1") (pin "B8") (pinfunction "SBU2") (pintype "passive+no_connect")))
-    (net (code "32") (name "unconnected-(J2-SW-Pad2)") (class "Default")
-      (node (ref "J2") (pin "2") (pinfunction "SW") (pintype "passive+no_connect")))
-    (net (code "33") (name "unconnected-(U1-FAULT-Pad4)") (class "Default")
-      (node (ref "U1") (pin "4") (pinfunction "FAULT") (pintype "open_collector+no_connect")))
-    (net (code "34") (name "unconnected-(U4-IMON-Pad18)") (class "Default")
-      (node (ref "U4") (pin "18") (pinfunction "IMON") (pintype "output+no_connect")))
-    (net (code "35") (name "unconnected-(U4-MODE-Pad13)") (class "Default")
-      (node (ref "U4") (pin "13") (pinfunction "MODE") (pintype "input+no_connect")))
-    (net (code "36") (name "unconnected-(U4-NC-Pad1)") (class "Default")
-      (node (ref "U4") (pin "1") (pinfunction "NC") (pintype "passive+no_connect")))
-    (net (code "37") (name "unconnected-(U4-NC-Pad2)") (class "Default")
-      (node (ref "U4") (pin "2") (pinfunction "NC") (pintype "passive+no_connect")))
-    (net (code "38") (name "unconnected-(U4-NC-Pad3)") (class "Default")
-      (node (ref "U4") (pin "3") (pinfunction "NC") (pintype "passive+no_connect")))
-    (net (code "39") (name "unconnected-(U4-NC-Pad4)") (class "Default")
-      (node (ref "U4") (pin "4") (pinfunction "NC") (pintype "passive+no_connect")))
-    (net (code "40") (name "unconnected-(U4-NC-Pad5)") (class "Default")
-      (node (ref "U4") (pin "5") (pinfunction "NC") (pintype "passive+no_connect")))
-    (net (code "41") (name "unconnected-(U4-NC-Pad6)") (class "Default")
-      (node (ref "U4") (pin "6") (pinfunction "NC") (pintype "passive+no_connect")))
-    (net (code "42") (name "unconnected-(U4-NC-Pad7)") (class "Default")
-      (node (ref "U4") (pin "7") (pinfunction "NC") (pintype "passive+no_connect")))
-    (net (code "43") (name "unconnected-(U4-NC-Pad11)") (class "Default")
-      (node (ref "U4") (pin "11") (pinfunction "NC") (pintype "passive+no_connect")))
-    (net (code "44") (name "unconnected-(U4-NC-Pad16)") (class "Default")
-      (node (ref "U4") (pin "16") (pinfunction "NC") (pintype "passive+no_connect")))
-    (net (code "45") (name "unconnected-(U4-NC-Pad21)") (class "Default")
-      (node (ref "U4") (pin "21") (pinfunction "NC") (pintype "passive+no_connect")))
-    (net (code "46") (name "unconnected-(U4-SHDN-Pad14)") (class "Default")
-      (node (ref "U4") (pin "14") (pinfunction "SHDN") (pintype "input+no_connect")))))
+(export
+	(version "E")
+	(design
+		(source "V1_USBC_9V.kicad_sch")
+		(date "2026-12-21T23:47:42")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "USB-C 5 V to 9 V pedal supply")
+				(company)
+				(rev "D")
+				(date)
+				(source "V1_USBC_9V.kicad_sch")
+				(comment
+					(number "1")
+					(value "Review only | Do not fabricate or connect pedals")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "1uF 50V")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C90540")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C90540")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6356446a-accc-51bd-b451-683c91745eee")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "100nF 50V")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "01a96606-9238-5a6a-86fb-085ddf5ac0dd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "4.7uF 50V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields
+				(field
+					(name "LCSC") "C51205")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C51205")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "27b9257c-0b9f-55cb-af5a-ebe79a3cfe74")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "100nF 50V")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f9276e47-9d98-5679-a256-08749e0c04b2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "4.7uF 50V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields
+				(field
+					(name "LCSC") "C51205")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C51205")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ad3d1c76-4c83-5b2c-ad76-cf1a01391234")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "2.2uF 50V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields
+				(field
+					(name "LCSC") "C50254")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C50254")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "020e49ba-15ff-5542-b7d8-5c3f1900205e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "10nF 50V")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C1589")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C1589")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ab5da090-8e70-5c63-bfff-08251fd3c7ee")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C11")
+			(value "1uF 50V")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C90540")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C90540")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "882baaa5-dcbb-5ee3-b920-1ad0c58f2d75")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C12")
+			(value "220nF 25V")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C21120")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C21120")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e3980843-e5e9-5f78-8c83-e2dd7d5c22df")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C13")
+			(value "1uF 50V")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C90540")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C90540")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "aa977d7a-d31e-50e3-9a24-92e1efd3865a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C14")
+			(value "100nF 50V")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b84a7d30-3dbc-5903-9b30-e02dc9e4ea3d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C15")
+			(value "100nF 50V")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "53af08b1-c234-54ff-8d75-416096d007b1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "SS34")
+			(footprint "Diode_SMD:D_SMA")
+			(fields
+				(field
+					(name "LCSC") "C8678")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "D")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C8678")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b6dd0735-5746-5da0-931e-a3a6ec8d38ef")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D3")
+			(value "SS34")
+			(footprint "Diode_SMD:D_SMA")
+			(fields
+				(field
+					(name "LCSC") "C8678")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "D")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C8678")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fc5b6013-937a-5334-b754-681c15e3a7bd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D4")
+			(value "SS34")
+			(footprint "Diode_SMD:D_SMA")
+			(fields
+				(field
+					(name "LCSC") "C8678")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "D")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C8678")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c0c80946-80d6-5433-9bf0-06e8689e5e2d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D9")
+			(value "Green")
+			(footprint "LED_SMD:LED_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C12624")
+				(field
+					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "LED")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C12624")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "37c36aed-0bc0-56e0-b622-91d3b83b0367")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D10")
+			(value "Red")
+			(footprint "LED_SMD:LED_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C2286")
+				(field
+					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "LED")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C2286")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1e53804b-d7d7-5b46-a7cb-15aaef791b5a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F1")
+			(value "1206L110/12SLYR")
+			(footprint "Fuse:Fuse_1206_3216Metric")
+			(fields
+				(field
+					(name "LCSC") "C2153837")
+				(field
+					(name "Footprint") "Fuse:Fuse_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "F")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C2153837")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0483b844-7a97-53cd-8ffc-31d4539c9dd1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "H1")
+			(value "M2.5")
+			(footprint "MountingHole:MountingHole_2.7mm_M2.5")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "HOLE")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c9ddd42e-f5ef-511e-af40-20ce6ce05f21")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H2")
+			(value "M2.5")
+			(footprint "MountingHole:MountingHole_2.7mm_M2.5")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "HOLE")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e34b6dcc-c22b-507e-8bee-a0610a692c1c")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H3")
+			(value "M2.5")
+			(footprint "MountingHole:MountingHole_2.7mm_M2.5")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "HOLE")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2a2a2f8b-ebd1-5278-b3bd-a6d670988ff6")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H4")
+			(value "M2.5")
+			(footprint "MountingHole:MountingHole_2.7mm_M2.5")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "HOLE")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d945b035-5fec-5b0f-8281-85dba1df10c6")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "TYPE-C-31-M-12")
+			(footprint "RevD:USB-C_SMD-TYPE-C-31-M-12_1")
+			(datasheet "https://www.lcsc.com/datasheet/C165948.pdf")
+			(fields
+				(field
+					(name "LCSC") "C165948")
+				(field
+					(name "Footprint") "RevD:USB-C_SMD-TYPE-C-31-M-12_1")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/C165948.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "USB")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C165948")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d1c31dc7-24eb-5ac5-a79a-2f2d493a0dfb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "A6")
+						)
+						(pin
+							(num "B6")
+						)
+						(pin
+							(num "A7")
+						)
+						(pin
+							(num "B7")
+						)
+						(pin
+							(num "A8")
+						)
+						(pin
+							(num "B8")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "A4B9")
+						)
+						(pin
+							(num "B4A9")
+						)
+						(pin
+							(num "A5")
+						)
+						(pin
+							(num "B5")
+						)
+						(pin
+							(num "A1B12")
+						)
+						(pin
+							(num "B1A12")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "DC005")
+			(footprint "RevD:DC-IN-TH_DC005")
+			(datasheet "https://www.lcsc.com/datasheet/C431533.pdf")
+			(fields
+				(field
+					(name "LCSC") "C431533")
+				(field
+					(name "Footprint") "RevD:DC-IN-TH_DC005")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/C431533.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "DC")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C431533")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e6f9a9f7-dc73-5363-88c9-5104911f95b4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L1")
+			(value "15uH")
+			(footprint "Inductor_SMD:L_Sunlord_SWPA6045S")
+			(fields
+				(field
+					(name "LCSC") "C83374")
+				(field
+					(name "Footprint") "Inductor_SMD:L_Sunlord_SWPA6045S")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "L")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C83374")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ae440dc2-bc08-5a50-89dc-2d6956ed286d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "5.1k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C23186")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C23186")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dd3a8680-7e75-5537-8945-c32a0de92457")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "5.1k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C23186")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C23186")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ad31b24e-04d0-5d6f-836a-5295d3cee477")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "27k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C22967")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C22967")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "157338c2-5882-54dc-830d-4ce69ce21408")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "10k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C95204")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C95204")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "be51327e-2c08-51f1-80a8-ef497aa78acc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "63.4k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C326723")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C326723")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "cea6bf68-1b37-5f59-814c-21f1a8774420")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "3.3k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C22978")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C22978")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9a9b3fb7-502f-5eaf-ad53-e5842d3c199b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25804")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25804")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "040184fd-8db5-50c0-ad17-323f4d2fd41d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R8")
+			(value "88.7k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C728599")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C728599")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3ac73b04-c5bd-50a8-be2d-6404648b9f19")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R9")
+			(value "10k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C95204")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C95204")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4aabe73e-7ae7-5926-b6f1-413939c41b63")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R10")
+			(value "232k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C861240")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C861240")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "cd2a9484-a652-55ac-a08c-26d064970eec")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R11")
+			(value "59k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C705787")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C705787")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "20170864-2cf1-58a0-a33b-29ecfdbb32a9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R12")
+			(value "10k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C95204")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C95204")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0fa36fe1-736f-5cc4-a9fd-58396b5c211a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R13")
+			(value "72k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C2828635")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C2828635")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f165498d-3e18-5459-94e1-0dbc0267b767")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R14")
+			(value "10k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C95204")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C95204")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dbaddc36-d9fa-5adf-8f82-fb7cb145167e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R15")
+			(value "43k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C326726")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C326726")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c9e8c0b2-742c-5146-a302-268250c8a2b4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R20")
+			(value "0R")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C21189")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3fe29ef8-1583-554f-b077-1a51099244c9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R21")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25804")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25804")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "61b4e7ed-c4c6-58d7-8259-35d83883e502")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R26")
+			(value "4.7k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C23162")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C23162")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8d6c133a-161a-5e03-8929-c747f30bd1e5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R27")
+			(value "4.7k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C23162")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C23162")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "03798a1c-25aa-5d12-bc86-1519f4aa314d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R30")
+			(value "10k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C95204")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C95204")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b2a34be3-e58b-56cf-aeff-5d717273503e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R31")
+			(value "1M")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C22935")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C22935")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8d6c902a-8a28-513c-aff7-0a233773f4da")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R40")
+			(value "113k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C861633")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C861633")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "919cc379-1bbf-5191-84b0-a13df9f650ab")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R41")
+			(value "127k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C705805")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C705805")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8d501d96-4080-5091-9864-68dea53b5826")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R42")
+			(value "113k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C861633")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C861633")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3d0e3c9b-5f69-5617-b3f9-1e428197eacb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R43")
+			(value "127k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C705805")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C705805")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4e6ece11-0a34-5a5e-9fe5-d01012ae1258")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R44")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25804")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25804")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a1f0fe61-fba3-500a-be89-b95a7342a21a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R45")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25804")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25804")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bb6a3982-4cfd-5183-b5f5-40a33121a1f7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R46")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25804")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25804")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "811f102b-b66b-599f-b210-ad526d81301a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP1")
+			(value "VBST")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "TP")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "83d864c2-9240-5e09-abfb-21808dd69b33")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP2")
+			(value "PEDAL_OUT")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "TP")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "30bbf500-3f25-5336-90ff-6f4bdae00174")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP3")
+			(value "GND")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "TP")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a8eb06cf-7ef4-5619-8afd-c98ab4a0688d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP4")
+			(value "VIN")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "TP")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7e236d62-5ad3-5d06-a904-996cd77a8ea8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP5")
+			(value "EF_IN")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "TP")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "86398a86-e59a-5c0d-95cb-75fb13e79ef3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP6")
+			(value "EF_FLT")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "TP")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a7760de6-6cdd-5a2f-b21b-061e2f1e57cb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP7")
+			(value "CC_OK_N")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "TP")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1ca5f4c9-c843-5aa4-a49e-c91dbd47eeef")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "TPS2552DBVR-1")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(fields
+				(field
+					(name "LCSC") "C140331")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "TPS2552")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C140331")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "85fcf10e-5fa1-5f10-98e6-9496ede70e43")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "TPS61170DRVR")
+			(footprint "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm")
+			(fields
+				(field
+					(name "LCSC") "C15163")
+				(field
+					(name "Footprint") "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "TPS61170")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C15163")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "adbbf18e-cf89-5f8b-afb6-0bd69232e1f5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "TPS3700DDCR")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(fields
+				(field
+					(name "LCSC") "C33002")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "TPS3700")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C33002")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a8c52e04-049f-5cf7-8f0b-0560b44af1a8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U4")
+			(value "TPS26601RHFR")
+			(footprint "Package_DFN_QFN:Texas_RHF0024A_VQFN-24-1EP_4x5mm_P0.5mm_EP2.65x3.65mm")
+			(fields
+				(field
+					(name "LCSC") "C1849471")
+				(field
+					(name "Footprint") "Package_DFN_QFN:Texas_RHF0024A_VQFN-24-1EP_4x5mm_P0.5mm_EP2.65x3.65mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "TPS26601")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C1849471")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "12289607-2d8e-508c-b18a-c6ac69bbee6a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "21")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U5")
+			(value "TLV3011BIDBVR")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(fields
+				(field
+					(name "LCSC") "C20345920")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "TLV3011B")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C20345920")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "87475004-4f8a-5b15-b28b-b856c2373e4c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U6")
+			(value "TLV3011BIDBVR")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(fields
+				(field
+					(name "LCSC") "C20345920")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "RevD")
+				(part "TLV3011B")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C20345920")
+			)
+			(property
+				(name "Sheetname")
+				(value "V1_USBC_9V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "V1_USBC_9V.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "250ae78a-5028-5e8e-a252-59de55e03808")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "RevD")
+			(part "C")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "RevD")
+			(part "D")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "RevD")
+			(part "DC")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "DC")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "SLEEVE")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "SW")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "CENTER")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "RevD")
+			(part "F")
+			(fields
+				(field
+					(name "Reference") "F")
+				(field
+					(name "Value") "F")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "RevD")
+			(part "HOLE")
+			(fields
+				(field
+					(name "Reference") "H")
+				(field
+					(name "Value") "HOLE")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+		)
+		(libpart
+			(lib "RevD")
+			(part "L")
+			(fields
+				(field
+					(name "Reference") "L")
+				(field
+					(name "Value") "L")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "RevD")
+			(part "LED")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "LED")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "RevD")
+			(part "R")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "RevD")
+			(part "TLV3011B")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TLV3011B")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "OUT")
+					(type "open_collector")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "IN+")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "IN-")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "REF")
+					(type "output")
+				)
+				(pin
+					(num "6")
+					(name "V+")
+					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "RevD")
+			(part "TP")
+			(fields
+				(field
+					(name "Reference") "TP")
+				(field
+					(name "Value") "TP")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "RevD")
+			(part "TPS2552")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPS2552")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IN")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "EN_N")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "FAULT")
+					(type "open_collector")
+				)
+				(pin
+					(num "5")
+					(name "ILIM")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "OUT")
+					(type "power_out")
+				)
+			)
+		)
+		(libpart
+			(lib "RevD")
+			(part "TPS26601")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPS26601")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "IN")
+					(type "input")
+				)
+				(pin
+					(num "9")
+					(name "IN")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "UVLO")
+					(type "input")
+				)
+				(pin
+					(num "11")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "OVP")
+					(type "input")
+				)
+				(pin
+					(num "13")
+					(name "MODE")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "SHDN")
+					(type "input")
+				)
+				(pin
+					(num "15")
+					(name "RTN")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "17")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "18")
+					(name "IMON")
+					(type "output")
+				)
+				(pin
+					(num "19")
+					(name "ILIM")
+					(type "passive")
+				)
+				(pin
+					(num "20")
+					(name "dVdT")
+					(type "passive")
+				)
+				(pin
+					(num "21")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "22")
+					(name "FLT")
+					(type "open_collector")
+				)
+				(pin
+					(num "23")
+					(name "OUT")
+					(type "power_out")
+				)
+				(pin
+					(num "24")
+					(name "OUT")
+					(type "passive")
+				)
+				(pin
+					(num "25")
+					(name "EP")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "RevD")
+			(part "TPS3700")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPS3700")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "OUTA")
+					(type "open_collector")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "INA+")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "INB-")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "OUTB")
+					(type "open_collector")
+				)
+			)
+		)
+		(libpart
+			(lib "RevD")
+			(part "TPS61170")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPS61170")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "FB")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "COMP")
+					(type "output")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "SW")
+					(type "open_collector")
+				)
+				(pin
+					(num "5")
+					(name "CTRL")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "7")
+					(name "EP")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "RevD")
+			(part "USB")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "USB")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "SH")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "SH")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "SH")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "SH")
+					(type "passive")
+				)
+				(pin
+					(num "A1B12")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "A4B9")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "A5")
+					(name "CC1")
+					(type "passive")
+				)
+				(pin
+					(num "A6")
+					(name "DP1")
+					(type "passive")
+				)
+				(pin
+					(num "A7")
+					(name "DM1")
+					(type "passive")
+				)
+				(pin
+					(num "A8")
+					(name "SBU1")
+					(type "passive")
+				)
+				(pin
+					(num "B1A12")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "B4A9")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "B5")
+					(name "CC2")
+					(type "passive")
+				)
+				(pin
+					(num "B6")
+					(name "DP2")
+					(type "passive")
+				)
+				(pin
+					(num "B7")
+					(name "DM2")
+					(type "passive")
+				)
+				(pin
+					(num "B8")
+					(name "SBU2")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "RevD")
+			(uri "RevD.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "BST_OV")
+			(class "Default")
+			(node
+				(ref "R10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R30")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "4")
+				(pinfunction "INB-_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "2")
+			(name "CC1")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "A5")
+				(pinfunction "CC1_A5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R45")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "CC2")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "B5")
+				(pinfunction "CC2_B5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R46")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "CC_OK_N")
+			(class "Default")
+			(node
+				(ref "R44")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "EN_N_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "1")
+				(pinfunction "OUT_1")
+				(pintype "open_collector")
+			)
+			(node
+				(ref "U6")
+				(pin "1")
+				(pinfunction "OUT_1")
+				(pintype "open_collector")
+			)
+		)
+		(net
+			(code "5")
+			(name "COMP")
+			(class "Default")
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "COMP_2")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "6")
+			(name "COMP_RC")
+			(class "Default")
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "CTRL")
+			(class "Default")
+			(node
+				(ref "R31")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "5")
+				(pinfunction "CTRL_5")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "OUTA_1")
+				(pintype "open_collector")
+			)
+			(node
+				(ref "U3")
+				(pin "6")
+				(pinfunction "OUTB_6")
+				(pintype "open_collector")
+			)
+		)
+		(net
+			(code "8")
+			(name "EF_DVDT")
+			(class "Default")
+			(node
+				(ref "C12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "20")
+				(pinfunction "dVdT_20")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "EF_FLT")
+			(class "Default")
+			(node
+				(ref "D10")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "22")
+				(pinfunction "FLT_22")
+				(pintype "open_collector")
+			)
+		)
+		(net
+			(code "10")
+			(name "EF_ILIM")
+			(class "Default")
+			(node
+				(ref "R15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "19")
+				(pinfunction "ILIM_19")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "EF_IN")
+			(class "Default")
+			(node
+				(ref "C11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R20")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R27")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "8")
+				(pinfunction "IN_8")
+				(pintype "input")
+			)
+			(node
+				(ref "U4")
+				(pin "9")
+				(pinfunction "IN_9")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "12")
+			(name "EF_OV")
+			(class "Default")
+			(node
+				(ref "R13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "12")
+				(pinfunction "OVP_12")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "13")
+			(name "EF_UV")
+			(class "Default")
+			(node
+				(ref "R11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "10")
+				(pinfunction "UVLO_10")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "14")
+			(name "FB")
+			(class "Default")
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "FB_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "15")
+			(name "FUSED")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R44")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "IN_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "6")
+				(pinfunction "V+_6")
+				(pintype "input")
+			)
+			(node
+				(ref "U6")
+				(pin "6")
+				(pinfunction "V+_6")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "16")
+			(name "FUSE_OUT")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "F1")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D9")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "SH_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "SH_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "3")
+				(pinfunction "SH_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "4")
+				(pinfunction "SH_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "A1B12")
+				(pinfunction "GND_A1B12")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "B1A12")
+				(pinfunction "GND_B1A12")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "CENTER_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R21")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R30")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R41")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R43")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "7")
+				(pinfunction "EP_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "15")
+				(pinfunction "RTN_15")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "17")
+				(pinfunction "GND_17")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "25")
+				(pinfunction "EP_25")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "IN_ILIM")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "ILIM_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "IN_UV")
+			(class "Default")
+			(node
+				(ref "R31")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "INA+_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "20")
+			(name "LED_FLT")
+			(class "Default")
+			(node
+				(ref "D10")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R27")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "LED_OUT")
+			(class "Default")
+			(node
+				(ref "D9")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R26")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "PEDAL_OUT")
+			(class "Default")
+			(node
+				(ref "C13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "SLEEVE_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R21")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R26")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "23")
+				(pinfunction "OUT_23")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U4")
+				(pin "24")
+				(pinfunction "OUT_24")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "REF1")
+			(class "Default")
+			(node
+				(ref "R40")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "5")
+				(pinfunction "REF_5")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "24")
+			(name "REF2")
+			(class "Default")
+			(node
+				(ref "R42")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "5")
+				(pinfunction "REF_5")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "25")
+			(name "SENSE1")
+			(class "Default")
+			(node
+				(ref "R45")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "4")
+				(pinfunction "IN-_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "26")
+			(name "SENSE2")
+			(class "Default")
+			(node
+				(ref "R46")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "4")
+				(pinfunction "IN-_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "27")
+			(name "SW")
+			(class "Default")
+			(node
+				(ref "D3")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "SW_4")
+				(pintype "open_collector")
+			)
+		)
+		(net
+			(code "28")
+			(name "TH1")
+			(class "Default")
+			(node
+				(ref "R40")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R41")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "3")
+				(pinfunction "IN+_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "29")
+			(name "TH2")
+			(class "Default")
+			(node
+				(ref "R42")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R43")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pinfunction "IN+_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "30")
+			(name "VBST")
+			(class "Default")
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R20")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "31")
+			(name "VBUS")
+			(class "Default")
+			(node
+				(ref "F1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "A4B9")
+				(pinfunction "VBUS_A4B9")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "B4A9")
+				(pinfunction "VBUS_B4A9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "32")
+			(name "VIN")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "OUT_6")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U2")
+				(pin "6")
+				(pinfunction "VIN_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "5")
+				(pinfunction "VDD_5")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "33")
+			(name "unconnected-(J1-DM1-PadA7)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "A7")
+				(pinfunction "DM1_A7")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "34")
+			(name "unconnected-(J1-DM2-PadB7)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "B7")
+				(pinfunction "DM2_B7")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "35")
+			(name "unconnected-(J1-DP1-PadA6)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "A6")
+				(pinfunction "DP1_A6")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "36")
+			(name "unconnected-(J1-DP2-PadB6)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "B6")
+				(pinfunction "DP2_B6")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "37")
+			(name "unconnected-(J1-SBU1-PadA8)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "A8")
+				(pinfunction "SBU1_A8")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "38")
+			(name "unconnected-(J1-SBU2-PadB8)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "B8")
+				(pinfunction "SBU2_B8")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "39")
+			(name "unconnected-(J2-SW-Pad2)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "SW_2")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "40")
+			(name "unconnected-(U1-FAULT-Pad4)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "FAULT_4")
+				(pintype "open_collector+no_connect")
+			)
+		)
+		(net
+			(code "41")
+			(name "unconnected-(U4-IMON-Pad18)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "18")
+				(pinfunction "IMON_18")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "42")
+			(name "unconnected-(U4-MODE-Pad13)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "13")
+				(pinfunction "MODE_13")
+				(pintype "input+no_connect")
+			)
+		)
+		(net
+			(code "43")
+			(name "unconnected-(U4-NC-Pad1)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "1")
+				(pinfunction "NC_1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "44")
+			(name "unconnected-(U4-NC-Pad2)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "2")
+				(pinfunction "NC_2")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "45")
+			(name "unconnected-(U4-NC-Pad3)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "3")
+				(pinfunction "NC_3")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "46")
+			(name "unconnected-(U4-NC-Pad4)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "4")
+				(pinfunction "NC_4")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "47")
+			(name "unconnected-(U4-NC-Pad5)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "5")
+				(pinfunction "NC_5")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "48")
+			(name "unconnected-(U4-NC-Pad6)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "6")
+				(pinfunction "NC_6")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "49")
+			(name "unconnected-(U4-NC-Pad7)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "7")
+				(pinfunction "NC_7")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "50")
+			(name "unconnected-(U4-NC-Pad11)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "11")
+				(pinfunction "NC_11")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "51")
+			(name "unconnected-(U4-NC-Pad16)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "16")
+				(pinfunction "NC_16")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "52")
+			(name "unconnected-(U4-NC-Pad21)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "21")
+				(pinfunction "NC_21")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "53")
+			(name "unconnected-(U4-SHDN-Pad14)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "14")
+				(pinfunction "SHDN_14")
+				(pintype "input+no_connect")
+			)
+		)
+	)
+)

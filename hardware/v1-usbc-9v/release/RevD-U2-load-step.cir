@@ -1,0 +1,22 @@
+Rev D U2 only, R20 open, 5-200-5 mA nominal
+* Supply TI SLVM100A separately. Approximate D3 and ESR. No protection model.
+.include TPS61170_TRANS.lib
+Vvin vin 0 4.5
+Vctrl ctrl 0 PWL(0 0 5u 0 6u 4.5)
+Rcoil vin lx 0.088
+L1 lx sw 15u
+D3 sw vbst schottky
+.model schottky d(is=8u n=1.12 rs=0.042 cjo=250p)
+Rcap vbst cout 0.01
+Cout cout 0 6.9u
+R5 vbst fb 63.4k
+R4 fb 0 10k
+R6 comp comp_rc 3.3k
+C7 comp_rc 0 10n
+Rlight vbst 0 1.8k
+Istep vbst 0 PWL(0 0 8.5m 0 8.51m .195 10m .195 10.01m 0)
+XU2 vin ctrl comp 0 fb sw 0 TPS61170_TRANS PARAMS: FAST_MODE=0
+.options reltol=0.001 abstol=10n vntol=10u itl1=1500 itl4=100 method=trap
+.save time v(vbst) v(fb) v(comp) i(l1) v(sw)
+.tran 20n 12m 0 20n
+.end

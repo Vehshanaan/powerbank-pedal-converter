@@ -1,6 +1,6 @@
 # Repository Guidelines
 
-以下路径和构建命令适用于 76 × 32 mm 的 Rev C-76。56 × 30 mm 的 Rev C 位于 [variants/rev-c/](variants/rev-c/AGENTS.md)，在该目录下按其独立说明构建。两套工程的源文件、走线、外壳、制造数据和测试记录不得混用。
+以下路径和构建命令适用于 76 × 32 mm 的 Rev D。56 × 30 mm 的 Rev C 位于 [variants/rev-c/](variants/rev-c/AGENTS.md)，在该目录下按其独立说明构建。两套工程的源文件、走线、外壳、制造数据和测试记录不得混用。
 
 ## 项目目标
 
@@ -15,12 +15,12 @@
 - `docs/07-评审/`：独立评审的原始意见与处理结论。
 - `hardware/v1-usbc-9v/generator/`：**设计源与构建脚本**（唯一真相）。
 - `hardware/v1-usbc-9v/V1_USBC_9V/`：生成的 KiCad 工程和工程级符号、封装库。
-- `hardware/v1-usbc-9v/release/`：审阅包，含制造资料和 reports/。Rev C-76 暂停投板。
+- `hardware/v1-usbc-9v/release/`：审阅包，含制造资料、首件专用钢网 first-stencil/ 和 reports/。Rev D 暂停投板。
 - `hardware/v1-usbc-9v/enclosure/`：绝缘外壳参数模型及干涉检查。
 
 ## 构建命令
 
-必须用 KiCad 自带 Python（有 pcbnew）：
+已验证 KiCad 10.0.8。必须用 KiCad 自带 Python（有 pcbnew）：
 
 ```bash
 cd hardware/v1-usbc-9v/generator
@@ -28,7 +28,7 @@ cd hardware/v1-usbc-9v/generator
 /usr/bin/python3 build_all.py
 ```
 
-在 Windows 上从仓库根目录运行 `.\setup.ps1 -Build`。Rev C-76 使用 layout.py 中逐段指定的走线，不再运行自动布线。按设计源重新生成图板，ERC、DRC、原理图一致性必须 0 异常，网表、孔位、图层、物料及坐标均需核对后才能更新审阅包。
+在 Windows 上从仓库根目录运行 `.\setup.ps1 -Build`。Rev D 使用 layout.py 中逐段指定的走线，不再运行自动布线。按设计源重新生成图板，ERC、DRC、原理图一致性必须 0 异常，网表、孔位、图层、物料及坐标均需核对后才能更新审阅包。
 
 单独步骤：
 

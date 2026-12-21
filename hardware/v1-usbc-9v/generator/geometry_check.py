@@ -1,5 +1,6 @@
 """在 KiCad DRC 之外，检查实际板子的层叠、机械尺寸、焊盘、走线和地铜。"""
 from collections import Counter
+import math
 from pathlib import Path
 import sys
 
@@ -37,7 +38,7 @@ def _footprints(board, reference):
                 or fp.GetValue() != part["value"] or fp.GetPosition() != template.GetPosition()
                 or (fp.GetOrientationDegrees() - template.GetOrientationDegrees()) % 360):
             raise ValueError(f"{ref} 封装、面别、位置、角度或元件值异常")
-        if part["lcsc"] and (not fp.HasFieldByName("LCSC") or fp.GetFieldText("LCSC") != part["lcsc"]):
+        if part["lcsc"] and (fp.GetFieldText("LCSC") != part["lcsc"]):
             raise ValueError(f"{ref} PCB 料号异常")
         if _pads(fp) != _pads(template):
             raise ValueError(f"{ref} 焊盘、引脚网络或钻孔与源封装不符")
@@ -51,6 +52,41 @@ def _footprints(board, reference):
             if (pad.GetAttribute() != pcb.PAD_ATTRIB_PTH or pad.GetDrillShape() != pcb.PAD_DRILL_SHAPE_OBLONG
                     or xy(pad.GetDrillSize()) != (MM(w), MM(h))):
                 raise ValueError(f"{ref}.{n} 镀槽应为 {w} × {h} mm")
+            ring = .25 if ref == "J1" else .40
+            if xy(pad.GetSize()) != (MM(w + 2 * ring), MM(h + 2 * ring)):
+                raise ValueError(f"{ref}.{n} 焊环应为 {ring} mm")
+
+
+def _mechanical(board):
+    """单独检查同网过孔与开窗的距离，DRC 允许同网重叠。"""
+    def distance(point, box):
+        x, y = xy(point)
+        a, b = xy(box.GetPosition())
+        w, h = xy(box.GetSize())
+        return math.hypot(max(0, a - x, x - a - w), max(0, b - y, y - b - h))
+
+    parts = [fp for fp in board.GetFootprints() if not fp.GetReference().startswith("H")]
+    for ref in ("H1", "H2", "H3", "H4"):
+        center = board.FindFootprintByReference(ref).GetPosition()
+        for fp in parts:
+            if distance(center, fp.GetBoundingBox(False, False)) < MM(3):
+                raise ValueError(f"{fp.GetReference()} 侵入 {ref} 上盖立柱预留区")
+    openings = [(fp.GetReference(), pad) for fp in parts for pad in fp.Pads()
+                if pad.IsOnLayer(pcb.F_Mask)]
+    thermal = Counter()
+    for via in board.GetTracks():
+        if not isinstance(via, pcb.PCB_VIA):
+            continue
+        for ref, pad in openings:
+            gap = distance(via.GetPosition(), pad.GetBoundingBox()) - via.GetDrillValue() / 2
+            if gap < MM(.10):
+                pin = f"{ref}.{pad.GetNumber()}"
+                if (pin not in ("U2.7", "U4.25") or via.GetDrillValue() != MM(.2)
+                        or via.GetNetname() != "GND" or gap >= 0):
+                    raise ValueError(f"过孔靠近或进入 {pin} 阻焊开窗")
+                thermal[pin] += 1
+    if thermal != {"U2.7": 2, "U4.25": 4}:
+        raise ValueError(f"裸焊盘散热过孔数量错误 {thermal}")
 
 
 def _edges(board):
@@ -110,11 +146,12 @@ def check(board):
     def labels(source):
         return Counter((t.GetText(), t.GetLayer(), xy(t.GetPosition())) for t in source.GetDrawings()
                        if isinstance(t, pcb.PCB_TEXT))
-    if labels(board) != labels(reference):
+    if board.GetTitleBlock().GetRevision() != "D" or labels(board) != labels(reference):
         raise ValueError("丝印与布局源不符，请核对版本、测试点及极性")
     if _edges(board) != _edges(reference):
-        raise ValueError("板框与 Rev C-76 不一致")
+        raise ValueError("板框与 Rev D 不一致")
     _footprints(board, reference)
+    _mechanical(board)
     if _tracks(board) != _tracks(reference):
         raise ValueError("走线或过孔与布局源不一致，请核对 U2/U4 六处散热过孔")
     _zones(board)
@@ -123,4 +160,4 @@ def check(board):
 if __name__ == "__main__":
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / PROJ / (PROJ + ".kicad_pcb")
     check(pcb.LoadBoard(str(path.resolve())))
-    print("Rev C-76 几何复核通过。请另行运行 release.py 检查 DRC 和原理图一致性。")
+    print("Rev D 几何复核通过。请另行运行 release.py 检查 DRC 和原理图一致性。")

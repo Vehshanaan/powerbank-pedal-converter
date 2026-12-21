@@ -1,7 +1,7 @@
-"""Rev C-76 的 USB 输入保护、升压与独立监控。由 design.py 组合进整板。"""
+"""Rev D 的 USB 输入保护、升压与独立监控。由 design.py 组合进整板。"""
 
 PIN_NAMES = {
-    "U1": {"1": "IN", "2": "GND", "3": "EN", "4": "FAULT", "5": "ILIM", "6": "OUT"},
+    "U1": {"1": "IN", "2": "GND", "3": "EN_N", "4": "FAULT", "5": "ILIM", "6": "OUT"},
     "U2": {"1": "FB", "2": "COMP", "3": "GND", "4": "SW", "5": "CTRL", "6": "VIN", "7": "EP"},
     "U3": {"1": "OUTA", "2": "GND", "3": "INA+", "4": "INB-", "5": "VDD", "6": "OUTB"},
 }
@@ -21,8 +21,8 @@ def add_boost(P):
       **{"1": "VBUS", "2": "FUSE_OUT"})
     P("D1", "SS34", "SELF:D", "D_SMA", "C8678", **{"1": "FUSED", "2": "FUSE_OUT"})
     cap("C1", "1uF 50V", "C90540", "FUSED")
-    P("U1", "TPS2553DBVR-1", "SELF:TPS2553", "SOT-23-6", "C111738",
-      **{"1": "FUSED", "2": "GND", "3": "FUSED", "5": "IN_ILIM", "6": "VIN"})
+    P("U1", "TPS2552DBVR-1", "SELF:TPS2552", "SOT-23-6", "C140331",
+      **{"1": "FUSED", "2": "GND", "3": "CC_OK_N", "5": "IN_ILIM", "6": "VIN"})
     resistor("R3", "27k", "C22967", "IN_ILIM", "GND")
 
     P("U2", "TPS61170DRVR", "SELF:TPS61170", "WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm", "C15163",
@@ -56,7 +56,7 @@ def check_boost(parts):
     for net, expected in {
         "VBUS": "J1.A4B9 J1.B4A9 F1.1",
         "FUSE_OUT": "F1.2 D1.2",
-        "FUSED": "D1.1 C1.1 U1.1 U1.3",
+        "FUSED": "D1.1 C1.1 U1.1 U5.6 U6.6 C14.1 C15.1 R44.1",
         "IN_ILIM": "U1.5 R3.1",
         "VIN": "U1.6 U2.6 U3.5 C2.1 C3.1 C4.1 L1.1 R7.1 R8.1 TP4.1",
         "SW": "U2.4 L1.2 D3.2",
@@ -85,7 +85,7 @@ def check_boost(parts):
     # 电流与温漂预算只适用于核对过的物料。不同型号需重算。
     for refs, value, code in (
         ("F1", "1206L110/12SLYR", "C2153837"), ("D1 D3", "SS34", "C8678"),
-        ("U1", "TPS2553DBVR-1", "C111738"), ("U2", "TPS61170DRVR", "C15163"),
+        ("U1", "TPS2552DBVR-1", "C140331"), ("U2", "TPS61170DRVR", "C15163"),
         ("U3", "TPS3700DDCR", "C33002"), ("L1", "15uH", "C83374"),
         ("R3", "27k", "C22967"), ("R4 R9 R30", "10k 0.1%", "C95204"),
         ("R5", "63.4k 0.1%", "C326723"), ("R6", "3.3k", "C22978"),
@@ -123,7 +123,7 @@ def check_boost(parts):
         feedback = top / resistance("R31", s)
         fall.append((down * (1 + top / bottom + feedback) + bias) / (1 + ratio * feedback))
 
-    # TPS2553 手册式 (1)–(3)。满载按 210 mA、80% 升压效率、1 MHz、有效 10 µH。
+    # TPS2552-1 手册式 (1)–(3)。满载按 210 mA、80% 升压效率、1 MHz、有效 10 µH。
     ilim = tuple(k / (resistance("R3", s) / 1000) ** power
                  for s, k, power in ((1, 25.230, 1.016), (0, 23.950, .977), (-1, 22.980, .94)))
     current = vbst[2] * .210 / (.80 * fall[0])

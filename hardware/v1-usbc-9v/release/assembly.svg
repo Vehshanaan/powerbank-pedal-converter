@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1023" width="1680" height="1023">
-<title>Rev C-76 顶面位号图，仅供审阅。首件不装 R20。</title>
+<title>Rev D 顶面位号图，仅供审阅。首件不装 R20。</title>
 <style>text{font-family:Arial,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}</style>
 <rect width="1680" height="1023" fill="#f7f8f6"/>
-<text transform="translate(80.0 42.0) rotate(0)" y="6.6" font-size="19" fill="#536b73" font-weight="bold" text-anchor="start">USB-C  /  9 V DC     •     REV C-76</text>
+<text transform="translate(80.0 42.0) rotate(0)" y="6.6" font-size="19" fill="#536b73" font-weight="bold" text-anchor="start">USB-C  /  9 V DC     •     REV D</text>
 <text transform="translate(80.0 91.0) rotate(0)" y="12.9" font-size="37" fill="#112f3c" font-weight="bold" text-anchor="start">顶面装配定位图</text>
 <text transform="translate(380.0 96.0) rotate(0)" y="7.3" font-size="21" fill="#536b73" font-weight="bold" text-anchor="start">正视元件面   ·   左侧 USB-C 输入   /   右侧 DC 输出</text>
 <rect x="1254.0" y="50.0" width="346.0" height="57.0" rx="8" fill="#fae6e0"/>
@@ -38,9 +38,9 @@
 <text transform="translate(380.6 415.7) rotate(0)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">C1</text>
 </g>
 <g id="C11"><title>C11 · 1uF 50V</title>
-<rect x="1010.3" y="403.2" width="19.0" height="18.0" rx="2" fill="#517889"/>
-<rect x="1010.3" y="372.2" width="19.0" height="18.0" rx="2" fill="#517889"/>
-<text transform="translate(1019.8 396.7) rotate(-90)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">C11</text>
+<rect x="1004.3" y="403.2" width="19.0" height="18.0" rx="2" fill="#517889"/>
+<rect x="1004.3" y="372.2" width="19.0" height="18.0" rx="2" fill="#517889"/>
+<text transform="translate(1013.8 396.7) rotate(-90)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">C11</text>
 </g>
 <g id="C12"><title>C12 · 220nF 25V</title>
 <rect x="1178.1" y="486.1" width="19.0" height="18.0" rx="2" fill="#517889"/>
@@ -51,6 +51,16 @@
 <rect x="1180.1" y="408.2" width="19.0" height="18.0" rx="2" fill="#517889"/>
 <rect x="1180.1" y="377.2" width="19.0" height="18.0" rx="2" fill="#517889"/>
 <text transform="translate(1189.5 401.7) rotate(-90)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">C13</text>
+</g>
+<g id="C14"><title>C14 · 100nF 50V</title>
+<rect x="347.1" y="194.4" width="19.0" height="18.0" rx="2" fill="#517889"/>
+<rect x="347.1" y="225.4" width="19.0" height="18.0" rx="2" fill="#517889"/>
+<text transform="translate(356.6 218.9) rotate(-90)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">C14</text>
+</g>
+<g id="C15"><title>C15 · 100nF 50V</title>
+<rect x="228.3" y="736.7" width="19.0" height="18.0" rx="2" fill="#517889"/>
+<rect x="228.3" y="705.8" width="19.0" height="18.0" rx="2" fill="#517889"/>
+<text transform="translate(237.8 730.2) rotate(-90)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">C15</text>
 </g>
 <g id="C2"><title>C2 · 100nF 50V</title>
 <rect x="511.9" y="604.9" width="18.0" height="19.0" rx="2" fill="#517889"/>
@@ -100,6 +110,12 @@
 <circle cx="820.0" cy="394.7" r="3" fill="#ff895d"/>
 <text transform="translate(780.1 394.7) rotate(0)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">D3</text>
 </g>
+<g id="D4"><title>D4 · SS34</title>
+<rect x="1116.6" y="336.8" width="49.9" height="36.0" rx="2" fill="#517889"/>
+<rect x="1036.7" y="336.8" width="49.9" height="36.0" rx="2" fill="#517889"/>
+<circle cx="1141.6" cy="354.7" r="3" fill="#ff895d"/>
+<text transform="translate(1101.7 354.7) rotate(0)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">D4</text>
+</g>
 <g id="D9"><title>D9 · Green</title>
 <rect x="1266.4" y="245.4" width="17.5" height="19.0" rx="2" fill="#517889"/>
 <rect x="1235.0" y="245.4" width="17.5" height="19.0" rx="2" fill="#517889"/>
@@ -129,10 +145,10 @@
 </g>
 <g id="J1"><title>J1 · TYPE-C-31-M-12</title>
 <rect x="65.2" y="372.2" width="171.8" height="204.7" rx="5" fill="#245065"/>
-<rect x="186.7" y="552.0" width="39.9" height="18.0" rx="2" fill="#517889"/>
-<rect x="106.2" y="552.0" width="34.0" height="18.0" rx="2" fill="#517889"/>
-<rect x="106.2" y="379.2" width="34.0" height="18.0" rx="2" fill="#517889"/>
-<rect x="186.7" y="379.2" width="39.9" height="18.0" rx="2" fill="#517889"/>
+<rect x="184.7" y="550.0" width="43.9" height="22.0" rx="2" fill="#517889"/>
+<rect x="104.2" y="550.0" width="38.0" height="22.0" rx="2" fill="#517889"/>
+<rect x="104.2" y="377.2" width="38.0" height="22.0" rx="2" fill="#517889"/>
+<rect x="184.7" y="377.2" width="43.9" height="22.0" rx="2" fill="#517889"/>
 <rect x="207.6" y="404.7" width="22.8" height="12.0" rx="2" fill="#517889"/>
 <rect x="207.6" y="420.6" width="22.8" height="12.0" rx="2" fill="#517889"/>
 <rect x="207.6" y="446.6" width="22.8" height="6.0" rx="2" fill="#517889"/>
@@ -219,9 +235,9 @@
 <text transform="translate(1259.4 310.8) rotate(0)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">R26</text>
 </g>
 <g id="R27"><title>R27 · 4.7k</title>
-<rect x="1085.2" y="301.3" width="16.0" height="19.0" rx="2" fill="#517889"/>
-<rect x="1118.1" y="301.3" width="16.0" height="19.0" rx="2" fill="#517889"/>
-<text transform="translate(1109.6 310.8) rotate(0)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">R27</text>
+<rect x="1067.2" y="285.3" width="16.0" height="19.0" rx="2" fill="#517889"/>
+<rect x="1100.2" y="285.3" width="16.0" height="19.0" rx="2" fill="#517889"/>
+<text transform="translate(1091.7 294.8) rotate(0)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">R27</text>
 </g>
 <g id="R3"><title>R3 · 27k</title>
 <rect x="496.0" y="480.1" width="19.0" height="16.0" rx="2" fill="#517889"/>
@@ -242,6 +258,41 @@
 <rect x="636.8" y="501.0" width="16.0" height="19.0" rx="2" fill="#517889"/>
 <rect x="603.8" y="501.0" width="16.0" height="19.0" rx="2" fill="#517889"/>
 <text transform="translate(628.3 510.5) rotate(0)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">R4</text>
+</g>
+<g id="R40"><title>R40 · 113k 0.1%</title>
+<rect x="305.2" y="266.4" width="16.0" height="19.0" rx="2" fill="#517889"/>
+<rect x="272.2" y="266.4" width="16.0" height="19.0" rx="2" fill="#517889"/>
+<text transform="translate(296.7 275.8) rotate(0)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">R40</text>
+</g>
+<g id="R41"><title>R41 · 127k 0.1%</title>
+<rect x="228.3" y="247.4" width="19.0" height="16.0" rx="2" fill="#517889"/>
+<rect x="228.3" y="214.4" width="19.0" height="16.0" rx="2" fill="#517889"/>
+<text transform="translate(237.8 238.9) rotate(-90)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">R41</text>
+</g>
+<g id="R42"><title>R42 · 113k 0.1%</title>
+<rect x="272.2" y="663.8" width="16.0" height="19.0" rx="2" fill="#517889"/>
+<rect x="305.2" y="663.8" width="16.0" height="19.0" rx="2" fill="#517889"/>
+<text transform="translate(296.7 673.3) rotate(0)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">R42</text>
+</g>
+<g id="R43"><title>R43 · 127k 0.1%</title>
+<rect x="360.1" y="721.8" width="19.0" height="16.0" rx="2" fill="#517889"/>
+<rect x="360.1" y="754.7" width="19.0" height="16.0" rx="2" fill="#517889"/>
+<text transform="translate(369.6 746.2) rotate(-90)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">R43</text>
+</g>
+<g id="R44"><title>R44 · 10k</title>
+<rect x="371.1" y="457.1" width="19.0" height="16.0" rx="2" fill="#517889"/>
+<rect x="371.1" y="490.1" width="19.0" height="16.0" rx="2" fill="#517889"/>
+<text transform="translate(380.6 481.6) rotate(-90)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">R44</text>
+</g>
+<g id="R45"><title>R45 · 10k</title>
+<rect x="276.2" y="388.2" width="16.0" height="19.0" rx="2" fill="#517889"/>
+<rect x="309.2" y="388.2" width="16.0" height="19.0" rx="2" fill="#517889"/>
+<text transform="translate(300.7 397.7) rotate(0)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">R45</text>
+</g>
+<g id="R46"><title>R46 · 10k</title>
+<rect x="271.2" y="555.0" width="19.0" height="16.0" rx="2" fill="#517889"/>
+<rect x="271.2" y="587.9" width="19.0" height="16.0" rx="2" fill="#517889"/>
+<text transform="translate(280.7 579.4) rotate(-90)" y="5.2" font-size="15" fill="white" font-weight="bold" text-anchor="middle">R46</text>
 </g>
 <g id="R5"><title>R5 · 63.4k 0.1%</title>
 <rect x="603.8" y="465.1" width="16.0" height="19.0" rx="2" fill="#517889"/>
@@ -292,7 +343,11 @@
 <circle cx="1239.5" cy="590.4" r="16.0" fill="#73e9c6"/>
 <text transform="translate(1239.5 590.4) rotate(0)" y="4.2" font-size="12" fill="#112f3c" font-weight="bold" text-anchor="middle">TP6</text>
 </g>
-<g id="U1"><title>U1 · TPS2553DBVR-1</title>
+<g id="TP7"><title>TP7 · CC_OK_N</title>
+<circle cx="380.6" cy="538.5" r="16.0" fill="#73e9c6"/>
+<text transform="translate(380.6 538.5) rotate(0)" y="4.2" font-size="12" fill="#112f3c" font-weight="bold" text-anchor="middle">TP7</text>
+</g>
+<g id="U1"><title>U1 · TPS2552DBVR-1</title>
 <rect x="424.5" y="409.7" width="26.5" height="12.0" rx="2" fill="#517889"/>
 <rect x="424.5" y="428.6" width="26.5" height="12.0" rx="2" fill="#517889"/>
 <rect x="424.5" y="447.6" width="26.5" height="12.0" rx="2" fill="#517889"/>
@@ -352,25 +407,48 @@
 <circle cx="1129.6" cy="415.7" r="3" fill="#ff895d"/>
 <text transform="translate(1099.7 454.6) rotate(0)" y="6.6" font-size="19" fill="white" font-weight="bold" text-anchor="middle">U4</text>
 </g>
+<g id="U5"><title>U5 · TLV3011BIDBVR</title>
+<rect x="260.8" y="197.9" width="26.5" height="12.0" rx="2" fill="#517889"/>
+<rect x="260.8" y="216.9" width="26.5" height="12.0" rx="2" fill="#517889"/>
+<rect x="260.8" y="235.9" width="26.5" height="12.0" rx="2" fill="#517889"/>
+<rect x="306.2" y="235.9" width="26.5" height="12.0" rx="2" fill="#517889"/>
+<rect x="306.2" y="216.9" width="26.5" height="12.0" rx="2" fill="#517889"/>
+<rect x="306.2" y="197.9" width="26.5" height="12.0" rx="2" fill="#517889"/>
+<circle cx="274.0" cy="203.9" r="3" fill="#ff895d"/>
+<text transform="translate(296.7 222.9) rotate(0)" y="6.6" font-size="19" fill="white" font-weight="bold" text-anchor="middle">U5</text>
+</g>
+<g id="U6"><title>U6 · TLV3011BIDBVR</title>
+<rect x="306.2" y="739.2" width="26.5" height="12.0" rx="2" fill="#517889"/>
+<rect x="306.2" y="720.3" width="26.5" height="12.0" rx="2" fill="#517889"/>
+<rect x="306.2" y="701.3" width="26.5" height="12.0" rx="2" fill="#517889"/>
+<rect x="260.8" y="701.3" width="26.5" height="12.0" rx="2" fill="#517889"/>
+<rect x="260.8" y="720.3" width="26.5" height="12.0" rx="2" fill="#517889"/>
+<rect x="260.8" y="739.2" width="26.5" height="12.0" rx="2" fill="#517889"/>
+<circle cx="319.4" cy="745.2" r="3" fill="#ff895d"/>
+<text transform="translate(296.7 726.2) rotate(0)" y="6.6" font-size="19" fill="white" font-weight="bold" text-anchor="middle">U6</text>
+</g>
 <text transform="translate(80.0 840.2) rotate(0)" y="6.6" font-size="19" fill="#536b73" font-weight="bold" text-anchor="start">测试点</text>
 <rect x="215.0" y="822.2" width="63.0" height="36.0" rx="5" fill="#c2f3e5"/>
 <text transform="translate(246.0 839.2) rotate(0)" y="5.9" font-size="17" fill="#112f3c" font-weight="bold" text-anchor="middle">TP1</text>
 <text transform="translate(291.0 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">VBST</text>
-<rect x="445.0" y="822.2" width="63.0" height="36.0" rx="5" fill="#c2f3e5"/>
-<text transform="translate(476.0 839.2) rotate(0)" y="5.9" font-size="17" fill="#112f3c" font-weight="bold" text-anchor="middle">TP2</text>
-<text transform="translate(521.0 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">PEDAL_OUT</text>
-<rect x="675.0" y="822.2" width="63.0" height="36.0" rx="5" fill="#c2f3e5"/>
-<text transform="translate(706.0 839.2) rotate(0)" y="5.9" font-size="17" fill="#112f3c" font-weight="bold" text-anchor="middle">TP3</text>
-<text transform="translate(751.0 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">GND</text>
-<rect x="905.0" y="822.2" width="63.0" height="36.0" rx="5" fill="#c2f3e5"/>
-<text transform="translate(936.0 839.2) rotate(0)" y="5.9" font-size="17" fill="#112f3c" font-weight="bold" text-anchor="middle">TP4</text>
-<text transform="translate(981.0 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">VIN</text>
-<rect x="1135.0" y="822.2" width="63.0" height="36.0" rx="5" fill="#c2f3e5"/>
-<text transform="translate(1166.0 839.2) rotate(0)" y="5.9" font-size="17" fill="#112f3c" font-weight="bold" text-anchor="middle">TP5</text>
-<text transform="translate(1211.0 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">EF_IN</text>
-<rect x="1365.0" y="822.2" width="63.0" height="36.0" rx="5" fill="#c2f3e5"/>
-<text transform="translate(1396.0 839.2) rotate(0)" y="5.9" font-size="17" fill="#112f3c" font-weight="bold" text-anchor="middle">TP6</text>
-<text transform="translate(1441.0 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">EF_FLT</text>
+<rect x="412.1" y="822.2" width="63.0" height="36.0" rx="5" fill="#c2f3e5"/>
+<text transform="translate(443.1 839.2) rotate(0)" y="5.9" font-size="17" fill="#112f3c" font-weight="bold" text-anchor="middle">TP2</text>
+<text transform="translate(488.1 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">PEDAL_OUT</text>
+<rect x="609.3" y="822.2" width="63.0" height="36.0" rx="5" fill="#c2f3e5"/>
+<text transform="translate(640.3 839.2) rotate(0)" y="5.9" font-size="17" fill="#112f3c" font-weight="bold" text-anchor="middle">TP3</text>
+<text transform="translate(685.3 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">GND</text>
+<rect x="806.4" y="822.2" width="63.0" height="36.0" rx="5" fill="#c2f3e5"/>
+<text transform="translate(837.4 839.2) rotate(0)" y="5.9" font-size="17" fill="#112f3c" font-weight="bold" text-anchor="middle">TP4</text>
+<text transform="translate(882.4 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">VIN</text>
+<rect x="1003.6" y="822.2" width="63.0" height="36.0" rx="5" fill="#c2f3e5"/>
+<text transform="translate(1034.6 839.2) rotate(0)" y="5.9" font-size="17" fill="#112f3c" font-weight="bold" text-anchor="middle">TP5</text>
+<text transform="translate(1079.6 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">EF_IN</text>
+<rect x="1200.7" y="822.2" width="63.0" height="36.0" rx="5" fill="#c2f3e5"/>
+<text transform="translate(1231.7 839.2) rotate(0)" y="5.9" font-size="17" fill="#112f3c" font-weight="bold" text-anchor="middle">TP6</text>
+<text transform="translate(1276.7 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">EF_FLT</text>
+<rect x="1397.9" y="822.2" width="63.0" height="36.0" rx="5" fill="#c2f3e5"/>
+<text transform="translate(1428.9 839.2) rotate(0)" y="5.9" font-size="17" fill="#112f3c" font-weight="bold" text-anchor="middle">TP7</text>
+<text transform="translate(1473.9 839.2) rotate(0)" y="6.3" font-size="18" fill="#112f3c" font-weight="bold" text-anchor="start">CC_OK_N</text>
 <rect x="80.0" y="883.2" width="1520.0" height="2.0" rx="3" fill="#d7e0e0"/>
 <rect x="80.0" y="912.2" width="180.0" height="46.0" rx="5" fill="#ffbd51"/>
 <text transform="translate(170.0 934.2) rotate(0)" y="7.3" font-size="21" fill="#112f3c" font-weight="bold" text-anchor="middle">首件留空 R20</text>
